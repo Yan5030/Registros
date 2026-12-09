@@ -1,0 +1,4018 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sistema de Gestión de Registros Escolares — Escuela N.º 301</title>
+    <style>
+      :root {
+        --bg-page: #f4f6f9;
+        --bg-card: #ffffff;
+        --bg-subtle: #f8fafc;
+        --border-soft: #dce3ec;
+        --border-mid: #cbd5e1;
+        --navy-dark: #0f294a;
+        --navy-main: #1e3a8a;
+        --navy-accent: #1d4ed8;
+        --text-main: #1e293b;
+        --text-muted: #475569;
+        --text-light: #64748b;
+
+        /* Badges de estado alineados con los prototipos */
+        --st-borrador-bg: #fef3c7;
+        --st-borrador-fg: #92400e;
+        --st-borrador-bd: #fcd34d;
+
+        --st-enviada-bg: #dbeafe;
+        --st-enviada-fg: #1e40af;
+        --st-enviada-bd: #93c5fd;
+
+        --st-validada-bg: #dcfce7;
+        --st-validada-fg: #166534;
+        --st-validada-bd: #86efac;
+
+        --st-devuelta-bg: #fee2e2;
+        --st-devuelta-fg: #991b1b;
+        --st-devuelta-bd: #fca5a5;
+
+        --st-aprobada-bg: #e0e7ff;
+        --st-aprobada-fg: #1e1b4b;
+        --st-aprobada-bd: #a5b4fc;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Inter', 'Segoe UI', Roboto, -apple-system,
+          BlinkMacSystemFont, sans-serif;
+        background-color: var(--bg-page);
+        color: var(--text-main);
+        line-height: 1.55;
+        font-size: 14px;
+      }
+
+      /* Encabezado institucional */
+      .site-header {
+        background: linear-gradient(
+          135deg,
+          var(--navy-dark) 0%,
+          var(--navy-main) 100%
+        );
+        color: #ffffff;
+        padding: 20px 24px;
+        border-bottom: 3px solid #3b82f6;
+      }
+
+      .header-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .header-kicker {
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #bfdbfe;
+        font-weight: 600;
+        margin-bottom: 4px;
+      }
+
+      .header-title {
+        margin: 0;
+        font-size: 22px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+
+      .header-subtitle {
+        margin: 4px 0 0;
+        font-size: 13px;
+        color: #e2e8f0;
+      }
+
+      .header-meta {
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        border-radius: 8px;
+        padding: 10px 14px;
+        font-size: 12px;
+        line-height: 1.45;
+      }
+
+      /* Navegación superior fija */
+      .top-nav {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background-color: #ffffff;
+        border-bottom: 1px solid var(--border-soft);
+        box-shadow: 0 2px 6px rgba(15, 41, 74, 0.05);
+      }
+
+      .nav-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 8px 16px;
+        display: flex;
+        gap: 6px;
+        overflow-x: auto;
+        scrollbar-width: thin;
+      }
+
+      .nav-btn {
+        appearance: none;
+        border: 1px solid transparent;
+        background: transparent;
+        color: var(--text-muted);
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 8px 13px;
+        border-radius: 6px;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: all 0.15s ease;
+      }
+
+      .nav-btn:hover {
+        background-color: #eff6ff;
+        color: var(--navy-main);
+      }
+
+      .nav-btn.active {
+        background-color: var(--navy-main);
+        color: #ffffff;
+        border-color: var(--navy-main);
+      }
+
+      /* Contenedor principal */
+      .main-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px 16px 40px;
+      }
+
+      .section-panel {
+        display: none;
+      }
+
+      .section-panel.active {
+        display: block;
+      }
+
+      .section-banner {
+        background: var(--bg-card);
+        border: 1px solid var(--border-soft);
+        border-left: 5px solid var(--navy-main);
+        border-radius: 8px;
+        padding: 18px 22px;
+        margin-bottom: 18px;
+        box-shadow: 0 1px 3px rgba(15, 41, 74, 0.04);
+      }
+
+      .section-banner h2 {
+        margin: 0 0 6px;
+        font-size: 20px;
+        color: var(--navy-dark);
+      }
+
+      .section-banner p {
+        margin: 0;
+        color: var(--text-muted);
+      }
+
+      /* Tarjetas */
+      .card {
+        background: var(--bg-card);
+        border: 1px solid var(--border-soft);
+        border-radius: 8px;
+        padding: 18px 20px;
+        margin-bottom: 16px;
+        box-shadow: 0 1px 3px rgba(15, 41, 74, 0.04);
+      }
+
+      .card h3 {
+        margin: 0 0 10px;
+        font-size: 16px;
+        color: var(--navy-dark);
+        border-bottom: 1px solid #eef2f6;
+        padding-bottom: 6px;
+      }
+
+      .card h4 {
+        margin: 14px 0 6px;
+        font-size: 14px;
+        color: var(--navy-main);
+      }
+
+      /* Grillas */
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .grid-4 {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      @media (max-width: 960px) {
+        .grid-4 {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .grid-3 {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 680px) {
+        .grid-4,
+        .grid-3,
+        .grid-2 {
+          grid-template-columns: 1fr;
+        }
+        .header-title {
+          font-size: 18px;
+        }
+      }
+
+      /* KPIs */
+      .kpi-box {
+        background: var(--bg-card);
+        border: 1px solid var(--border-soft);
+        border-radius: 8px;
+        padding: 14px 16px;
+      }
+
+      .kpi-label {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--text-light);
+      }
+
+      .kpi-value {
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--navy-dark);
+        margin: 4px 0 2px;
+      }
+
+      .kpi-sub {
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+
+      /* Badges de estado */
+      .badge {
+        display: inline-block;
+        padding: 3px 9px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 700;
+        border: 1px solid transparent;
+      }
+
+      .b-borrador {
+        background: var(--st-borrador-bg);
+        color: var(--st-borrador-fg);
+        border-color: var(--st-borrador-bd);
+      }
+      .b-enviada {
+        background: var(--st-enviada-bg);
+        color: var(--st-enviada-fg);
+        border-color: var(--st-enviada-bd);
+      }
+      .b-validada {
+        background: var(--st-validada-bg);
+        color: var(--st-validada-fg);
+        border-color: var(--st-validada-bd);
+      }
+      .b-devuelta {
+        background: var(--st-devuelta-bg);
+        color: var(--st-devuelta-fg);
+        border-color: var(--st-devuelta-bd);
+      }
+      .b-aprobada {
+        background: var(--st-aprobada-bg);
+        color: var(--st-aprobada-fg);
+        border-color: var(--st-aprobada-bd);
+      }
+
+      /* Tablas */
+      .table-wrap {
+        width: 100%;
+        overflow-x: auto;
+        border: 1px solid var(--border-soft);
+        border-radius: 6px;
+        background: #ffffff;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+      }
+
+      th,
+      td {
+        padding: 10px 12px;
+        text-align: left;
+        border-bottom: 1px solid #e2e8f0;
+        vertical-align: top;
+      }
+
+      th {
+        background-color: #f1f5f9;
+        color: var(--navy-dark);
+        font-weight: 700;
+      }
+
+      tr:last-child td {
+        border-bottom: none;
+      }
+
+      /* Contenedores de diagramas y prototipos */
+      .visual-box {
+        border: 1px solid var(--border-soft);
+        background: var(--bg-subtle);
+        border-radius: 8px;
+        padding: 14px;
+        margin: 10px 0 14px;
+        text-align: center;
+      }
+
+      .visual-box img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 4px;
+        border: 1px solid var(--border-mid);
+        background: #ffffff;
+      }
+
+      .caption {
+        margin-top: 8px;
+        font-size: 12px;
+        color: var(--text-muted);
+        font-style: italic;
+      }
+
+      .proto-link-bar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        background: #eff6ff;
+        border: 1px solid #bfdbfe;
+        border-radius: 6px;
+        padding: 10px 14px;
+        margin-top: 10px;
+        font-size: 13px;
+      }
+
+      .btn-link {
+        display: inline-block;
+        background-color: var(--navy-main);
+        color: #ffffff;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 12px;
+        padding: 7px 12px;
+        border-radius: 5px;
+      }
+
+      .btn-link:hover {
+        background-color: var(--navy-dark);
+      }
+
+      /* Selector interno de Casos de Uso */
+      .cu-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 16px;
+      }
+
+      .cu-tab-btn {
+        appearance: none;
+        border: 1px solid var(--border-mid);
+        background: #ffffff;
+        color: var(--navy-dark);
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 700;
+        padding: 9px 14px;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+
+      .cu-tab-btn.active {
+        background: var(--navy-main);
+        color: #ffffff;
+        border-color: var(--navy-main);
+      }
+
+      .cu-content {
+        display: none;
+      }
+
+      .cu-content.active {
+        display: block;
+      }
+
+      .rn-pill {
+        display: inline-block;
+        background: #eff6ff;
+        color: var(--navy-main);
+        border: 1px solid #bfdbfe;
+        border-radius: 5px;
+        padding: 3px 8px;
+        font-size: 12px;
+        font-weight: 700;
+        margin-right: 6px;
+        margin-bottom: 6px;
+      }
+
+      .contract-box {
+        background: #f8fafc;
+        border: 1px solid var(--border-mid);
+        border-left: 4px solid var(--navy-accent);
+        border-radius: 6px;
+        padding: 14px 16px;
+        margin-top: 8px;
+      }
+
+      /* Gantt 13 semanas */
+      .gantt-table th,
+      .gantt-table td {
+        padding: 7px 6px;
+        font-size: 11px;
+        text-align: center;
+      }
+
+      .gantt-table th:first-child,
+      .gantt-table td:first-child {
+        text-align: left;
+        font-size: 12px;
+        min-width: 240px;
+      }
+
+      .g-bar {
+        display: block;
+        height: 14px;
+        border-radius: 3px;
+        width: 100%;
+      }
+
+      .g-f1 {
+        background: #1e3a8a;
+      }
+      .g-f2 {
+        background: #2563eb;
+      }
+      .g-f3 {
+        background: #0284c7;
+      }
+      .g-f4 {
+        background: #0f766e;
+      }
+
+      ul,
+      ol {
+        margin: 6px 0 10px;
+        padding-left: 20px;
+      }
+
+      li {
+        margin-bottom: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <div>
+          <div class="header-kicker">
+            Trabajo Final Integrador · Análisis de Sistemas de Información
+          </div>
+          <h1 class="header-title">
+            Sistema de Gestión de Registros Escolares
+          </h1>
+          <p class="header-subtitle">
+            Escuela N.º 301 Capital Federal (Nivel Primario)
+          </p>
+        </div>
+        <div class="header-meta">
+          <div>
+            <strong>Autores:</strong> Claverie Matías, Moroni Paula, Alvarez
+            Yanina, Miranda Elio
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <nav class="top-nav" aria-label="Secciones del proyecto">
+      <div class="nav-inner">
+        <button class="nav-btn active" data-target="sec-inicio">
+          1. Inicio
+        </button>
+        <button class="nav-btn" data-target="sec-empresa">
+          2. Documento Empresa
+        </button>
+        <button class="nav-btn" data-target="sec-vision">
+          3. Documento Visión
+        </button>
+        <button class="nav-btn" data-target="sec-especificacion">
+          4. Documento Especificación Complementaria
+        </button>
+        <button class="nav-btn" data-target="sec-casos-uso">
+          5. Casos de Uso (CU-01 a CU-05)
+        </button>
+        <button class="nav-btn" data-target="sec-dominio">
+          6. Modelo de Dominio
+        </button>
+        <button class="nav-btn" data-target="sec-estados">
+          7. Transición de Estados
+        </button>
+        <button class="nav-btn" data-target="sec-viabilidad">
+          8. Informe de Viabilidad
+        </button>
+      </div>
+    </nav>
+
+    <main class="main-container">
+      <!-- ========================================================== -->
+      <!-- 1. INICIO                                                  -->
+      <!-- ========================================================== -->
+      <section id="sec-inicio" class="section-panel active">
+        <div class="section-banner">
+          <h2>1. Inicio · Resumen Ejecutivo del Proyecto</h2>
+          <p>
+            Trabajo final integrador correspondiente a la catedra Analisis de
+            Sistemas de la Informacion (Comision 2k06), orientado a la
+            transformacion digital integral del proceso de registros de notas
+            escolares y elaboracion de informes
+          </p>
+        </div>
+
+        <div class="grid-4" style="margin-bottom: 16px">
+          <div class="kpi-box">
+            <div class="kpi-label">Casos de Uso Troncales</div>
+            <div class="kpi-value">5 (CU-01 a CU-05)</div>
+            <div class="kpi-sub">
+              Carga, validación, devolución, reportes y aprobación
+            </div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Reglas de Dominio</div>
+            <div class="kpi-value">4 (RN-01 a RN-04)</div>
+            <div class="kpi-sub">
+              Completitud, 100% validación, observaciones y formato CABA
+            </div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Plazo de Ejecución</div>
+            <div class="kpi-value">13 Semanas</div>
+            <div class="kpi-sub">
+              4 fases del marco de planificación y seguimiento
+            </div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Inversión Estimada</div>
+            <div class="kpi-value">$ 17.575.000</div>
+            <div class="kpi-sub">
+              Hardware, licencias, desarrollo y personal (ARS)
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Actores del Sistema</h3>
+            <ul>
+              <li>
+                <strong>Docente (Grado y Materias Especiales):</strong> Registra
+                calificaciones cuantitativas, conceptos cualitativos,
+                asistencias/inasistencias y observaciones pedagógicas de los
+                alumnos a su cargo en estado <em>En borrador</em> o
+                <em>Devuelta para corrección</em>, y cierra/envía la planilla al
+                cumplirse RN-01.
+              </li>
+              <li>
+                <strong>Personal de Secretaría:</strong> Audita las planillas
+                enviadas, valida o devuelve con observaciones obligatorias
+                (RN-03), consolida estadísticas y genera los reportes
+                trimestrales oficiales cuando se alcanza el 100% de validación
+                (RN-02 y RN-04).
+              </li>
+              <li>
+                <strong>Dirección / Vicedirección:</strong> Supervisa el paquete
+                de reportes remitido, realiza observaciones menores si
+                corresponde o aprueba formalmente con sello/firma digital para
+                cierre inmutable y exportación en PDF y CSV.
+              </li>
+            </ul>
+            <div style="margin-top: 10px">
+              <span class="badge b-borrador">En Borrador</span>
+              <span class="badge b-enviada">Enviada</span>
+              <span class="badge b-validada">Validada</span>
+              <span class="badge b-devuelta">Devuelta</span>
+              <span class="badge b-aprobada">Aprobada / Inmutable</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Organizacion del proyecto</h3>
+            <p>
+              El proyecto organiza la ingeniería de requisitos y el análisis
+              orientado a objetos en iteraciones alineadas con las fases del
+              Proceso Unificado:
+            </p>
+            <ul>
+              <li>
+                <strong>Fase de Inicio:</strong> Definición del alcance,
+                documento de Visión, Especificación Complementaria (RN-01 a
+                RN-04), especificación formal de los 5 Casos de Uso, Diagrama
+                General de Casos de Uso y prototipos no operacionales de
+                validación.
+              </li>
+              <li>
+                <strong>Fase de Elaboración:</strong> Construcción del Modelo de
+                Dominio conceptual, Diagramas de Secuencia del Sistema (DSS),
+                Contratos de Operaciones del Sistema, Diagrama de Transición de
+                Estados de <code>PlanillaTrimestral</code> y Modelo de Análisis.
+              </li>
+              <li>
+                <strong>Viabilidad y Planificación:</strong> Evaluación técnica,
+                económica, operacional, matriz de riesgos, cronograma de 13
+                semanas y matriz de seguimiento por disciplinas y fases.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================== -->
+      <!-- 2. EMPRESA                                                 -->
+      <!-- ========================================================== -->
+      <section id="sec-empresa" class="section-panel">
+        <div class="section-banner">
+          <h2>2. Documento de la Empresa · Escuela N.º 301 Capital Federal</h2>
+          <p>
+            Contexto institucional, misión, visión, objetivos, delimitación del
+            alcance, estructura organizacional y modelado del proceso de
+            negocio.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>1. Introducción Institucional</h3>
+          <p>
+            <strong>Historia de la Organización:</strong> La Escuela N.º 301
+            Capital Federal es una institución educativa de nivel primario con
+            una trayectoria de 103 años al servicio de la comunidad, dedicada a
+            la formación académica, social y humana de niños y niñas en edad
+            escolar e incorporando progresivamente herramientas tecnológicas
+            para mejorar la gestión institucional y la calidad educativa.
+          </p>
+          <p>
+            <strong>Misión:</strong> Revisar y repensar la escuela que tenemos,
+            nos permite proyectarnos hacia una buena escuela, en la que
+            brindemos espacios de vínculos, oportunidades, entramar lazos, de
+            sostener los procesos de enseñanza y de aprendizaje, garantizando a
+            todos los estudiantes trayectorias escolares completas y continuas
+            potenciadas por programas nacionales-provinciales que generan
+            condiciones pedagógicas-materiales-humano que enriquecen nuestro
+            proyecto educativo institucional.
+          </p>
+          <p>
+            <strong>Visión:</strong> Formar niños y niñas mediante un enfoque
+            que respete la dignidad de la persona como un ser integral,
+            promoviendo el desarrollo pleno de las capacidades intelectuales,
+            sociales y espirituales en un marco de libertad, responsabilidad y
+            solidaridad, y brindándoles herramientas para insertarse con éxito
+            en la sociedad.
+          </p>
+          <div class="grid-2">
+            <div>
+              <h4>Objetivos Institucionales</h4>
+              <ul>
+                <li>
+                  Asegurar una educación de calidad con igualdad de
+                  posibilidades y oportunidades.
+                </li>
+                <li>Garantizar la inclusión educativa de nuestros alumnos.</li>
+                <li>
+                  Atender integralmente las necesidades de los actores
+                  institucionales aprovechando los recursos materiales, sociales
+                  y comunitarios.
+                </li>
+                <li>
+                  Fortalecer los procesos de enseñanza y aprendizaje mediante la
+                  transformación digital, garantizando una educación de calidad
+                  adaptada a las demandas actuales.
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h4>Valores Institucionales</h4>
+              <p>
+                Gestión institucional democrática, regida por principios de
+                participación, colaboración y cooperación en un proceso de
+                desarrollo, donde el conjunto de decisiones se ejecuten para el
+                cumplimiento de los objetivos educativos, promoviendo el trabajo
+                colaborativo, el acompañamiento constante del personal, la
+                mejora continua y el cumplimiento de responsabilidades
+                institucionales.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>2. Límite y Alcance del Sistema de Estudio</h3>
+          <p>
+            <strong>Sistema de Estudio:</strong> Sistema de Gestión de Registros
+            Escolares.
+          </p>
+          <p>
+            <strong>Límite del Sistema:</strong> Comprende las actividades
+            relacionadas con el registro de calificaciones, carga de aspectos
+            cualitativos y cuantitativos de los alumnos, consolidación de
+            información académica y generación de reportes institucionales.
+            Interactúa con docentes, secretaría y dirección permitiendo
+            compartir información académica de manera centralizada.
+          </p>
+          <div class="grid-2">
+            <div>
+              <h4>Alcance del Proceso</h4>
+              <p>
+                Comienza cuando los docentes registran las calificaciones y
+                observaciones pedagógicas de los alumnos. Posteriormente la
+                información es validada y consolidada por secretaría, que genera
+                reportes e informes institucionales para dirección. Finaliza con
+                la emisión de reportes académicos y estadísticos utilizados para
+                la gestión institucional y para responder requerimientos de
+                supervisión y organismos educativos.
+              </p>
+            </div>
+            <div>
+              <h4>Fuera del Alcance</h4>
+              <ul>
+                <li>Gestión contable.</li>
+                <li>Liquidación de haberes.</li>
+                <li>Compras institucionales.</li>
+                <li>Mantenimiento edilicio.</li>
+                <li>Gestión de proveedores.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- REEMPLAZAR_URL_DIAGRAMA_EMPRESA_LIMITE_ALCANCE -->
+          <div class="visual-box">
+            <img
+              src="imagenes/limite.png"
+              alt="Figura 1: Límite y alcance del Sistema de Gestión de Registros Escolares"
+            />
+            <div class="caption">
+              Figura 1. Límite y alcance del Sistema de Gestión de Registros
+              Escolares (Escuela N.º 301 Capital Federal).
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>3. Organigrama y Proceso de Negocio</h3>
+          <p>
+            <strong>Organigrama:</strong> Estructura organizacional jerárquica
+            funcional encabezada por Dirección y Vice Dirección, con Secretaría,
+            Docentes de Grado, Docentes Especiales y Personal Auxiliar
+            (identificando las áreas involucradas en el sistema de información).
+          </p>
+          <p>
+            <strong
+              >Descripción del Proceso de Negocio ("Gestión de Registros
+              Escolares"):</strong
+            >
+            Se activa de manera trimestral al alcanzar la fecha de cierre de
+            ciclo (Fin Trimestre) con el objetivo de generar reportes
+            consolidados para la dirección y supervisión institucional. Los
+            docentes recopilan y asientan calificaciones, evaluaciones
+            cualitativas y observaciones pedagógicas; Secretaría consolida los
+            datos recibidos, realiza controles administrativos y genera reportes
+            e informes institucionales; finalmente la información queda a
+            disposición de la dirección/supervisión para seguimiento académico y
+            toma de decisiones, superando dificultades de documentación en
+            papel, duplicación de tareas, errores de carga y falta de
+            digitalización integral.
+          </p>
+
+          <!-- REEMPLAZAR_URL_DIAGRAMA_EMPRESA_ORGANIGRAMA -->
+          <div class="visual-box">
+            <img
+              src="imagenes/organigrama.png"
+              alt="Figura 2: Organigrama de la Escuela N.º 301 Capital Federal"
+            />
+            <div class="caption">
+              Figura 2. Organigrama de la Escuela N.º 301 Capital Federal (áreas
+              involucradas en el sistema de información).
+            </div>
+          </div>
+
+          <!-- REEMPLAZAR_URL_DIAGRAMA_EMPRESA_BPD -->
+          <div class="visual-box">
+            <img
+              src="imagenes/bpd.png"
+              alt="Figura 3: Diagrama de Proceso de Negocio (BPD) Gestión de Registros Escolares"
+            />
+            <div class="caption">
+              Figura 3. Diagrama de Proceso de Negocio (BPD) — Gestión de
+              Registros Escolares.
+            </div>
+          </div>
+
+          <!-- REEMPLAZAR_URL_DIAGRAMA_EMPRESA_MODELO_NEGOCIO -->
+          <div class="visual-box">
+            <img
+              src="imagenes/diagramadenegocio.png"
+              alt="Figura 4: Diagrama de Proceso de Negocio (Entradas, Recursos, Metas y Salidas)"
+            />
+            <div class="caption">
+              Figura 4. Diagrama de Proceso de Negocio — Entradas
+              (&lt;&lt;supply&gt;&gt;, &lt;&lt;input&gt;&gt;), proceso
+              (&lt;&lt;process&gt;&gt;), meta (&lt;&lt;goal&gt;&gt;) y salidas
+              (&lt;&lt;outcome&gt;&gt;).
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================== -->
+      <!-- 3. VISIÓN                                                  -->
+      <!-- ========================================================== -->
+      <section id="sec-vision" class="section-panel">
+        <div class="section-banner">
+          <h2>3. Documento de Visión</h2>
+          <p>
+            Propósito, alcance, problema/oportunidad, actores involucrados
+            (stakeholders y usuarios), visión general del producto y
+            características principales del sistema.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>1. Introducción y Visión General del Producto</h3>
+          <p>
+            <strong>Propósito:</strong> Comunicar de manera concisa las grandes
+            ideas acerca de por qué se propuso el proyecto del Sistema de
+            Gestión de Registros Escolares, cuáles son los problemas actuales de
+            la Escuela N.º 301 Capital Federal, quiénes son las personas
+            involucradas, qué necesitan y cuál es la apariencia y funcionalidad
+            de la solución propuesta, sirviendo como base contractual para los
+            requisitos técnicos.
+          </p>
+          <p>
+            <strong>Visión General del Producto:</strong> Solución informática
+            diseñada para informatizar el flujo administrativo-pedagógico de la
+            Escuela N.º 301 Capital Federal, migrando desde un esquema
+            fragmentado en papel hacia un entorno centralizado que optimiza la
+            carga de notas, la validación de datos por secretaría y la
+            confección automatizada de informes trimestrales requeridos por los
+            directivos y el Ministerio de Educación.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>2. Orientación: Problema, Oportunidad e Impacto</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width: 24%">Aspecto</th>
+                  <th>Detalle</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>El problema / oportunidad</strong></td>
+                  <td>
+                    <ul>
+                      <li>
+                        Registro de calificaciones, asistencias, evaluaciones
+                        cualitativas y observaciones mediante diferentes
+                        planillas.
+                      </li>
+                      <li>
+                        Recopilación y consolidación manual de la información
+                        por parte de Secretaría.
+                      </li>
+                      <li>
+                        Realización manual de cálculos y elaboración del informe
+                        trimestral requerido por el Ministerio de Educación.
+                      </li>
+                      <li>
+                        Posibilidad de errores y duplicación de tareas durante
+                        la recopilación, procesamiento y elaboración del
+                        informe.
+                      </li>
+                    </ul>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Afecta a</strong></td>
+                  <td>
+                    <ul>
+                      <li>Docentes.</li>
+                      <li>Personal de Secretaría.</li>
+                      <li>Dirección y Supervisión institucional.</li>
+                    </ul>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Una adecuada solución sería</strong></td>
+                  <td>
+                    <ul>
+                      <li>
+                        Centralizar en un sistema la información de
+                        calificaciones, asistencias, evaluaciones cualitativas y
+                        observaciones registradas por las docentes.
+                      </li>
+                      <li>
+                        Automatizar el procesamiento de la información y los
+                        cálculos necesarios para la elaboración del informe
+                        trimestral.
+                      </li>
+                      <li>
+                        Generar automáticamente el informe de acuerdo con el
+                        formato establecido por el Ministerio de Educación.
+                      </li>
+                      <li>
+                        Permitir que Secretaría corrobore y valide la
+                        información antes de la presentación del informe.
+                      </li>
+                    </ul>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>El impacto / beneficio sería</strong></td>
+                  <td>
+                    <ul>
+                      <li>
+                        Reducir las tareas manuales de recopilación,
+                        consolidación y procesamiento de la información.
+                      </li>
+                      <li>
+                        Disminuir la posibilidad de errores en los cálculos y en
+                        la elaboración del informe.
+                      </li>
+                      <li>
+                        Reducir el tiempo necesario para obtener el informe
+                        trimestral.
+                      </li>
+                      <li>
+                        Facilitar a Secretaría el control y validación de la
+                        información antes de su presentación.
+                      </li>
+                      <li>
+                        Centralizar la información académica y pedagógica
+                        utilizada para la elaboración de los informes.
+                      </li>
+                    </ul>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>3.1 Personal Involucrado (No Usuarios)</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Nombre</th>
+                    <th>Rol / Descripción</th>
+                    <th>Responsabilidades</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Claverie Matías</td>
+                    <td>Arquitecto de Software</td>
+                    <td>Diseño y creación de la Base de datos.</td>
+                  </tr>
+                  <tr>
+                    <td>Moroni Paula</td>
+                    <td>Desarrolladora</td>
+                    <td>Creación de Interface (Frontend).</td>
+                  </tr>
+                  <tr>
+                    <td>Alvarez Yanina</td>
+                    <td>Desarrolladora</td>
+                    <td>
+                      Programación de Funciones e Integración de Reglas de
+                      Dominio.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Miranda Elio</td>
+                    <td>QA tester</td>
+                    <td>Testeo de la aplicación.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>3.2 Resumen de Usuarios</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Usuario</th>
+                    <th>Descripción / Validación</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Karina Mbael Ruda Zamora(Secretaria)</td>
+                    <td>
+                      Usuario encargado de validar los prototipos de entrada y
+                      salida.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Silvia Gonzalez (Docente)</td>
+                    <td>Prueba y validación de Interface.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>5. Resumen de las Características del Sistema de Información</h3>
+          <div class="grid-3">
+            <div>
+              <h4>5.1 Centralización y Registro Académico</h4>
+              <p>
+                Permite a los docentes ingresar y almacenar de manera unificada
+                las calificaciones, asistencias, evaluaciones cualitativas y
+                observaciones de los estudiantes, evitando la dispersión en
+                múltiples planillas.
+              </p>
+            </div>
+            <div>
+              <h4>5.2 Validación y Control de Secretaría</h4>
+              <p>
+                Brinda herramientas para que el personal de secretaría revise,
+                consolide y valide los registros enviados por el equipo docente
+                antes de procesarlos.
+              </p>
+            </div>
+            <div>
+              <h4>
+                5.3 Generación Automatizada de Reportes e Informes Trimestrales
+              </h4>
+              <p>
+                Automatiza el procesamiento de datos y cálculos estadísticos
+                para emitir de forma rápida y sin errores los informes
+                institucionales solicitados por la dirección y los organismos de
+                supervisión.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================== -->
+      <!-- 4. ESPECIFICACIÓN COMPLEMENTARIA                           -->
+      <!-- ========================================================== -->
+      <section id="sec-especificacion" class="section-panel">
+        <div class="section-banner">
+          <h2>4. Especificación Complementaria</h2>
+          <p>
+            Restricciones del dominio del problema, reglas del dominio (RN-01 a
+            RN-04) y descripción detallada de las 4 etapas del proceso de
+            gestión de registros escolares.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>1. Propósito y Alcance de la Especificación Complementaria</h3>
+          <p>
+            Describe información adicional del dominio del problema para el
+            Sistema de Gestión de Registros Escolares de la Escuela N.º 301
+            Capital Federal, considerada como restricciones impuestas al sistema
+            de información: reglas de negocio, políticas y normas de la
+            institución educativa, cuestiones legales, uso de licencias y
+            estándares técnicos requeridos.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>2. Reglas del Dominio (Reglas de Negocio)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width: 10%">Id</th>
+                  <th style="width: 48%">Regla</th>
+                  <th style="width: 14%">Grado de variación</th>
+                  <th style="width: 28%">Origen</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>RN-01</strong></td>
+                  <td>
+                    <strong>Obligatoriedad de registros completos:</strong> Los
+                    docentes de grado y especiales deben registrar las
+                    calificaciones cuantitativas, evaluaciones cualitativas y
+                    observaciones pedagógicas de todos los alumnos a su cargo al
+                    finalizar cada período trimestral.
+                  </td>
+                  <td>Bajo</td>
+                  <td>
+                    Normativa interna de la institución educativa y
+                    requerimientos del Ministerio de Educación.
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>RN-02</strong></td>
+                  <td>
+                    <strong>Validación previa de Secretaría:</strong> Ningún
+                    reporte trimestral o estadístico institucional puede ser
+                    publicado o remitido a la Dirección o a organismos de
+                    supervisión sin la revisión y validación previa por parte
+                    del personal de Secretaría.
+                  </td>
+                  <td>Medio</td>
+                  <td>
+                    Política administrativa interna de control de calidad de
+                    datos.
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>RN-03</strong></td>
+                  <td>
+                    <strong>Iteración de corrección de registros:</strong> Si el
+                    personal de Secretaría detecta inconsistencias o errores
+                    durante la validación de las planillas cargadas por los
+                    docentes, los registros deben ser devueltos al docente
+                    responsable para su revisión y corrección antes de la
+                    consolidación definitiva.
+                  </td>
+                  <td>Medio</td>
+                  <td>Procedimiento administrativo escolar.</td>
+                </tr>
+                <tr>
+                  <td><strong>RN-04</strong></td>
+                  <td>
+                    <strong>Formato de informes ministeriales:</strong> Los
+                    reportes académicos y estadísticos finales generados por el
+                    sistema deben ajustarse rigurosamente a las estructuras
+                    formales y lineamientos exigidos por los organismos de
+                    supervisión del Ministerio de Educación.
+                  </td>
+                  <td>Bajo</td>
+                  <td>Requerimientos legales y normativos externos.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>3.1 Descripción del Proceso de Gestión de Registros Escolares</h3>
+          <ol>
+            <li>
+              <strong
+                >Registro Docente (Docentes de Grado y Especiales):</strong
+              >
+              Al finalizar el período trimestral, los docentes registran
+              calificaciones cuantitativas, evaluaciones cualitativas y
+              observaciones pedagógicas de cada alumno a su cargo mediante una
+              planilla digital estandarizada disponible en smartphones, tablets
+              y computadoras, verificando que la totalidad de los alumnos
+              cuenten con notas y conceptos cargados antes de enviar o cerrar su
+              planilla.
+            </li>
+            <li>
+              <strong
+                >Consolidación y Control Administrativo (Personal de
+                Secretaría):</strong
+              >
+              Tras el envío, Secretaría accede a los datos centralizados, revisa
+              coherencia, consistencia e integridad, automatiza cálculos
+              estadísticos (promedios, porcentajes de rendimiento, etc.) y, ante
+              anomalías o datos erróneos, rechaza o devuelve el registro al
+              docente responsable indicando las observaciones pertinentes para
+              su inmediata corrección.
+            </li>
+            <li>
+              <strong
+                >Elaboración y Emisión de Reportes (Personal de
+                Secretaría):</strong
+              >
+              Superada la validación de los registros de todo el
+              establecimiento, Secretaría elabora y genera los reportes
+              institucionales trimestrales y estadísticos configurados según las
+              estructuras formales exigidas internamente y por los organismos de
+              supervisión del Ministerio de Educación.
+            </li>
+            <li>
+              <strong
+                >Revisión, Supervisión y Aprobación Final (Dirección y
+                Vicedirección):</strong
+              >
+              Los reportes consolidados son remitidos digitalmente a Dirección y
+              Vicedirección para evaluación formal del rendimiento general y
+              adecuación pedagógica. Si hay observaciones, pueden devolverse a
+              Secretaría para ajustes menores; una vez conformes, se aprueba
+              institucionalmente, se formaliza la publicación y se envían los
+              informes finales requeridos por la supervisión y organismos
+              educativos externos.
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ========================================================== -->
+      <!-- 5. CASOS DE USO (CU-01 a CU-05)                            -->
+      <!-- ========================================================== -->
+      <section id="sec-casos-uso" class="section-panel">
+        <div class="section-banner">
+          <h2>5. Casos de Uso (CU-01 a CU-05)</h2>
+          <p>
+            Especificación completa de cada caso de uso, reglas de dominio
+            vinculadas, contrato de operación asociado, diagrama de secuencia y
+            prototipo no operacional correspondiente.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Diagrama General de Casos de Uso (UML 2.5)</h3>
+          <!-- REEMPLAZAR_URL_DIAGRAMA_CASOS_DE_USO -->
+          <div class="visual-box">
+            <img
+              src="https://res.cloudinary.com/dfymlpent/image/upload/v1796850840/diagramacasosdeuso.png"
+              alt="Diagrama General de Casos de Uso (UML 2.5) — Escuela N.º 301"
+            />
+            <div class="caption">
+              Diagrama General de Casos de Uso (UML 2.5) — Sistema de Gestión de
+              Registros Escolares de la Escuela N.º 301. La relación
+              &lt;&lt;extend&gt;&gt; indica que CU-03 extiende condicionalmente
+              a CU-02 [si se detectan inconsistencias] (RN-03).
+            </div>
+          </div>
+          <div class="proto-link-bar">
+            <span
+              ><strong
+                >Repositorio de Prototipos No Operacionales (Google
+                Sites):</strong
+              ></span
+            >
+            <a
+              class="btn-link"
+              href="https://sites.google.com/d/15_N7EKOLtOQVm6UXbLfngjZEs-kXht6h/p/1Qh0XzIn_TER2UbribDV1W10NircxaCph/edit"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Abrir Google Sites de Prototipos</a
+            >
+          </div>
+        </div>
+
+        <div class="cu-tabs" role="tablist">
+          <button class="cu-tab-btn active" data-cu="cu-01">
+            CU-01: Gestionar Registro
+          </button>
+          <button class="cu-tab-btn" data-cu="cu-02">
+            CU-02: Validar y Consolidar
+          </button>
+          <button class="cu-tab-btn" data-cu="cu-03">
+            CU-03: Devolver Registros
+          </button>
+          <button class="cu-tab-btn" data-cu="cu-04">
+            CU-04: Generar Reportes
+          </button>
+          <button class="cu-tab-btn" data-cu="cu-05">
+            CU-05: Aprobar Reportes Finales
+          </button>
+        </div>
+
+        <!-- ==================== CU-01 ==================== -->
+        <div id="cu-01" class="cu-content active">
+          <div class="card">
+            <h3>CU-01: Gestionar Registro de Calificaciones y Asistencias</h3>
+            <div style="margin-bottom: 10px">
+              <span class="rn-pill"
+                >RN-01: Obligatoriedad de registros completos</span
+              >
+              <span class="rn-pill"
+                >RN-03: Iteración de corrección (reenvío de devueltas)</span
+              >
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width: 26%">Atributo de Especificación</th>
+                    <th>Detalle Formal del Caso de Uso</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>1. Nombre</strong></td>
+                    <td>
+                      CU-01: Gestionar Registro de Calificaciones y Asistencias
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><strong>2. Actor Principal (y Secundarios)</strong></td>
+                    <td>
+                      Actor Principal: Docente (Docentes de Grado y Docentes de
+                      Materias Especiales).
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><strong>3. Precondiciones</strong></td>
+                    <td>
+                      <ul>
+                        <li>
+                          El Docente posee credenciales activas y se encuentra
+                          autenticado en el sistema.
+                        </li>
+                        <li>
+                          El período trimestral correspondiente está habilitado
+                          para carga en el calendario escolar.
+                        </li>
+                        <li>
+                          El Docente tiene asignados formalmente uno o más
+                          grados/secciones o áreas curriculares con su nómina de
+                          alumnos matriculados.
+                        </li>
+                        <li>
+                          La planilla trimestral se encuentra en estado
+                          <span class="badge b-borrador">En borrador</span> o
+                          <span class="badge b-devuelta"
+                            >Devuelta para corrección</span
+                          >.
+                        </li>
+                      </ul>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>4. Postcondiciones (Garantía de Éxito)</strong>
+                    </td>
+                    <td>
+                      <ul>
+                        <li>
+                          <strong>Éxito parcial (guardado de borrador):</strong>
+                          Los datos ingresados persisten de forma segura en la
+                          base de datos bajo el estado
+                          <span class="badge b-borrador">En borrador</span>,
+                          permitiendo futuras ediciones.
+                        </li>
+                        <li>
+                          <strong>Éxito definitivo (cierre y envío):</strong> Se
+                          verifica el cumplimiento integral de RN-01; la
+                          planilla queda almacenada con marca de tiempo, cambia
+                          su estado a
+                          <span class="badge b-enviada"
+                            >Enviada a Secretaría</span
+                          >, se bloquea su edición para el Docente y se notifica
+                          al Personal de Secretaría.
+                        </li>
+                      </ul>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong
+                        >5. Escenario Principal de Éxito (Flujo Básico)</strong
+                      >
+                    </td>
+                    <td>
+                      <ol>
+                        <li>
+                          El Docente ingresa al módulo de gestión académica
+                          desde su dispositivo y selecciona el período
+                          trimestral y el grado/materia a su cargo.
+                        </li>
+                        <li>
+                          El sistema despliega la planilla digital estandarizada
+                          con la nómina activa de alumnos y sus campos
+                          habilitados.
+                        </li>
+                        <li>
+                          El Docente registra para cada alumno las
+                          calificaciones cuantitativas, las evaluaciones
+                          conceptuales cualitativas, el cómputo de
+                          asistencias/inasistencias y las observaciones
+                          pedagógicas pertinentes.
+                        </li>
+                        <li>
+                          El Docente solicita guardar el progreso como borrador
+                          parcial mientras completa la evaluación del curso.
+                        </li>
+                        <li>
+                          El sistema almacena los datos ingresados, actualiza la
+                          fecha de última modificación y confirma el guardado
+                          parcial.
+                        </li>
+                        <li>El docente finaliza el registro de la planilla.</li>
+                        <li>
+                          El sistema ejecuta la validación automática de
+                          completitud verificando que todos los alumnos tengan
+                          notas cuantitativas, conceptos cualitativos,
+                          asistencias y observaciones cargadas (RN-01).
+                        </li>
+                        <li>
+                          El sistema solicita confirmación explícita del cierre
+                          definitivo advirtiendo el bloqueo posterior de
+                          edición.
+                        </li>
+                        <li>El Docente confirma el envío definitivo.</li>
+                        <li>
+                          El sistema cambia el estado de la planilla a "Enviada
+                          a Secretaría", bloquea los campos contra
+                          modificaciones, registra la pista de auditoría
+                          (usuario, fecha y hora) y emite una notificación hacia
+                          Secretaría.
+                        </li>
+                      </ol>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong
+                        >6. Extensiones (Flujos Alternativos y
+                        Excepciones)</strong
+                      >
+                    </td>
+                    <td>
+                      <ul>
+                        <li>
+                          <strong
+                            >*a. Pérdida de conectividad durante el guardado o
+                            envío:</strong
+                          >
+                          1. El sistema informa el error de transmisión sin
+                          corromper los datos previos y habilita el reintento
+                          una vez restablecida la conexión.
+                        </li>
+                        <li>
+                          <strong
+                            >2a. Planilla en estado "Devuelta para corrección"
+                            (RN-03):</strong
+                          >
+                          1. El sistema muestra de forma destacada las
+                          observaciones obligatorias registradas por Secretaría
+                          y habilita la edición de los campos. 2. El Docente
+                          corrige los datos señalados y continúa en el paso 6
+                          para reenviar la planilla.
+                        </li>
+                        <li>
+                          <strong
+                            >3a. Ingreso de calificación fuera de escala
+                            reglamentaria:</strong
+                          >
+                          1. El sistema detecta un valor numérico o conceptual
+                          inválido según la normativa de Nivel Primario, rechaza
+                          el dato en el campo y solicita un valor dentro del
+                          rango permitido.
+                        </li>
+                        <li>
+                          <strong
+                            >7a. Incumplimiento de completitud de registros
+                            (Violación de RN-01):</strong
+                          >
+                          1. El sistema detecta alumnos con calificaciones,
+                          conceptos, asistencias u observaciones vacías. 2. El
+                          sistema cancela el cierre definitivo, resalta
+                          visualmente los alumnos y campos incompletos e informa
+                          al Docente que debe completar el 100% de la nómina
+                          antes de enviar.
+                        </li>
+                        <li>
+                          <strong
+                            >9a. El Docente cancela la confirmación de
+                            envío:</strong
+                          >
+                          1. El sistema mantiene la planilla en estado "En
+                          borrador" con los datos previamente guardados y
+                          permite continuar editando.
+                        </li>
+                      </ul>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>7. Requisitos Especiales (No Funcionales)</strong>
+                    </td>
+                    <td>
+                      <ul>
+                        <li>
+                          <strong>Usabilidad responsiva:</strong> Interfaz
+                          adaptable (Responsive Web Design) operable sin pérdida
+                          de funcionalidad en pantallas de escritorio, tablets y
+                          smartphones.
+                        </li>
+                        <li>
+                          <strong>Integridad transaccional:</strong> El cierre y
+                          bloqueo de la planilla debe ejecutarse como una
+                          transacción atómica (ACID) para evitar envíos
+                          parciales.
+                        </li>
+                        <li>
+                          <strong>Auditabilidad:</strong> Registro inalterable
+                          de autor, sello de tiempo (timestamp) y versión de
+                          cada borrador guardado y envío definitivo.
+                        </li>
+                        <li>
+                          <strong>Disponibilidad:</strong> Disponibilidad
+                          operativa del 99,5% durante las ventanas de cierre
+                          trimestral definidas por la escuela.
+                        </li>
+                      </ul>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong
+                        >8. Lista de Tecnología y Variaciones de Datos</strong
+                      >
+                    </td>
+                    <td>
+                      <ul>
+                        <li>
+                          <strong>Dispositivos soportados:</strong> Computadoras
+                          de escritorio/notebooks (Windows, Linux, macOS),
+                          tablets y teléfonos inteligentes (Android, iOS).
+                        </li>
+                        <li>
+                          <strong>Protocolos de comunicación:</strong> HTTPS
+                          sobre TLS 1.2/1.3 con autenticación basada en tokens
+                          de sesión seguros.
+                        </li>
+                        <li>
+                          <strong>Variaciones de datos de entrada:</strong>
+                          Escala numérica cuantitativa (1 a 10), escala
+                          conceptual cualitativa institucional, enteros no
+                          negativos para asistencias/inasistencias y texto libre
+                          estructurado para observaciones pedagógicas.
+                        </li>
+                      </ul>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h4>Contrato de Operación Asociado (CU-01)</h4>
+            <div class="contract-box">
+              <p>
+                <strong>Operación:</strong>
+                <code
+                  >enviarPlanillaTrimestral (idPlanilla: Identificador)</code
+                >
+                · <strong>Referencias:</strong> CU-01 / RN-01
+              </p>
+              <p>
+                <strong>Precondiciones:</strong> El Docente se encuentra
+                autenticado y formalmente asignado al curso y área curricular.
+                La instancia de <code>PlanillaTrimestral</code> existe en el
+                sistema en estado "Borrador" o "Devuelta". El 100% de los
+                alumnos matriculados en el <code>GradoSeccion</code> poseen
+                registros completos y válidos de <code>Calificación</code>,
+                <code>Asistencia</code> y
+                <code>ObservacionPedagogica</code> (Validación RN-01).
+              </p>
+              <p><strong>Postcondiciones:</strong></p>
+              <ul>
+                <li>
+                  <strong>Modificación de atributos:</strong> El atributo
+                  <code>estado</code> de la <code>PlanillaTrimestral</code> fue
+                  modificado a "Enviada"; el atributo
+                  <code>fechaEnvio</code> fue registrado con la marca temporal
+                  actual.
+                </li>
+                <li>
+                  <strong>Formación de asociaciones:</strong> Se asoció la
+                  <code>PlanillaTrimestral</code> con la bandeja de revisión y
+                  auditoría del <code>PersonalSecretaria</code>.
+                </li>
+              </ul>
+            </div>
+
+            <h4>Diagrama de Secuencia del Sistema (CU-01)</h4>
+            <!-- REEMPLAZAR_URL_DIAGRAMA_SECUENCIA_CU01 -->
+            <div class="visual-box">
+              <img
+                src="https://res.cloudinary.com/dfymlpent/image/upload/v1796849469/diagramadesecuencia1.png"
+                alt="Diagrama de Secuencia CU-01: Carga y Envío de Planilla de Calificaciones y Asistencias"
+              />
+              <div class="caption">
+                Diagrama de Secuencia del Sistema — CU-01: Carga y Envío de
+                Planilla de Calificaciones y Asistencias (validación RN-01).
+              </div>
+            </div>
+
+            <h4>Prototipo No Operacional Correspondiente (CU-01)</h4>
+            <p>
+              Carga de calificaciones y asistencias en escritorio (Vista 1A) y
+              smartphone responsivo (Vista 1B), evidenciando la validación RN-01
+              antes de habilitar el cierre y envío.
+            </p>
+            <!-- REEMPLAZAR_URL_PROTOTIPO_CU01_ESCRITORIO -->
+            <div class="visual-box">
+              <img
+                src="https://res.cloudinary.com/dfymlpent/image/upload/v1796849805/vista1adocente.png"
+                alt="Prototipo Vista 1A Escritorio y Vista 1B Móvil — Gestión del Docente (CU-01)"
+              />
+              <div class="caption">
+                Prototipo CU-01 — Gestión del Docente: carga de calificaciones y
+                asistencias (escritorio y móvil responsivo con alerta RN-01).
+              </div>
+            </div>
+            <div class="proto-link-bar">
+              <span>Prototipo CU-01 alojado en Google Sites</span>
+              <a
+                class="btn-link"
+                href="https://sites.google.com/d/15_N7EKOLtOQVm6UXbLfngjZEs-kXht6h/p/1Qh0XzIn_TER2UbribDV1W10NircxaCph/edit"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Ver en Google Sites de Prototipos</a
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== CU-02 ==================== -->
+        <div id="cu-02" class="cu-content">
+          <div class="card">
+            <h3>CU-02: Validar y Consolidar Registros</h3>
+            <div style="margin-bottom: 10px">
+              <span class="rn-pill"
+                >RN-02: Validación previa de Secretaría (100% para
+                reportes)</span
+              >
+              <span class="rn-pill"
+                >RN-03: Iteración de corrección (extensión a CU-03)</span
+              >
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width: 26%">Atributo de Especificación</th>
+                    <th>Detalle Formal del Caso de Uso</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>1. Nombre</strong></td>
+                    <td>CU-02: Validar y Consolidar Registros</td>
+                  </tr>
+                  <tr>
+                    <td><strong>2. Actor Principal (y Secundarios)</strong></td>
+                    <td>Actor Principal: Personal de Secretaría.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>3. Precondiciones</strong></td>
+                    <td>
+                      <ul>
+                        <li>
+                          El usuario del Personal de Secretaría posee sesión
+                          activa con permisos administrativos habilitados.
+                        </li>
+                        <li>
+                          Existen planillas trimestrales remitidas por los
+                          docentes en estado
+                          <span class="badge b-enviada"
+                            >Enviada a Secretaría</span
+                          >.
+                        </li>
+                      </ul>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>4. Postcondiciones (Garantía de Éxito)</strong>
+                    </td>
+                    <td>
+                      <ul>
+                        <li>
+                          La planilla revisada cambia su estado a
+                          <span class="badge b-validada"
+                            >Validada por Secretaría</span
+                          >
+                          y permanece bloqueada contra edición.
+                        </li>
+                        <li>
+                          El sistema consolida los datos del curso en el
+                          repositorio trimestral de la escuela y recalcula
+                          automáticamente los promedios generales, tasas de
+                          asistencia y porcentajes estadísticos.
+                        </li>
+                        <li>
+                          Queda registrado el usuario de Secretaría y la marca
+                          de tiempo de validación.
+                        </li>
+                      </ul>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong
+                        >5. Escenario Principal de Éxito (Flujo Básico)</strong
+                      >
+                    </td>
+                    <td>
+                      <ol>
+                        <li>
+                          El Personal de Secretaría accede al panel de control
+                          trimestral de recepción de planillas.
+                        </li>
+                        <li>
+                          El sistema muestra el listado general de grados,
+                          secciones y materias especiales con sus respectivos
+                          estados de entrega y porcentaje global de avance
+                          escolar.
+                        </li>
+                        <li>
+                          Secretaría selecciona una planilla para su auditoría
+                          administrativa.
+                        </li>
+                        <li>
+                          El sistema presenta el detalle completo de
+                          calificaciones, evaluaciones cualitativas,
+                          asistencias, observaciones pedagógicas y controles
+                          automáticos de consistencia.
+                        </li>
+                        <li>
+                          Secretaría verifica la coherencia formal, la
+                          correspondencia entre notas cuantitativas y conceptos
+                          cualitativos, y la integridad de los datos de todos
+                          los alumnos.
+                        </li>
+                        <li>
+                          Secretaría confirma la aprobación administrativa.
+                        </li>
+                        <li>
+                          El sistema actualiza el estado de la planilla a
+                          "Validada por Secretaría".
+                        </li>
+                        <li>
+                          El sistema ejecuta la consolidación de datos en el
+                          padrón trimestral y calcula automáticamente promedios
+                          por área/grado y porcentajes estadísticos de
+                          rendimiento y asistencia.
+                        </li>
+                        <li>
+                          El sistema actualiza el indicador de avance hacia el
+                          100% requerido por RN-02 y registra la pista de
+                          auditoría.
+                        </li>
+                      </ol>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong
+                        >6. Extensiones (Flujos Alternativos y
+                        Excepciones)</strong
+                      >
+                    </td>
+                    <td>
+                      <ul>
+                        <li>
+                          <strong
+                            >5a. Detección de anomalías, errores o
+                            inconsistencias en la planilla (Extensión hacia
+                            CU-03 / RN-03):</strong
+                          >
+                          1. Secretaría identifica incongruencias (por ejemplo,
+                          discordancia entre calificación numérica y conceptual,
+                          errores de carga de asistencias u observaciones
+                          incompletas). 2. Se invoca el caso de uso de extensión
+                          CU-03: Devolver Registros para Corrección para
+                          rechazar la planilla con observaciones obligatorias.
+                        </li>
+                        <li>
+                          <strong
+                            >8a. Error de integridad durante el recálculo
+                            estadístico:</strong
+                          >
+                          1. El sistema revierte el cambio de estado mediante
+                          rollback transaccional, conserva la planilla en estado
+                          "Enviada a Secretaría" y notifica la incidencia
+                          técnica para reintentar la consolidación.
+                        </li>
+                      </ul>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>7. Requisitos Especiales (No Funcionales)</strong>
+                    </td>
+                    <td>
+                      <ul>
+                        <li>
+                          <strong>Integridad y precisión de cálculo:</strong>
+                          Los promedios y porcentajes estadísticos deben
+                          calcularse con precisión decimal exacta y sin pérdida
+                          por redondeo intermedio.
+                        </li>
+                        <li>
+                          <strong>Auditabilidad:</strong> Trazabilidad completa
+                          de qué integrante de Secretaría validó cada planilla y
+                          en qué fecha/hora exacta.
+                        </li>
+                        <li>
+                          <strong>Control de concurrencia:</strong> Bloqueo
+                          optimista para evitar que dos operadores de Secretaría
+                          validen o devuelvan simultáneamente la misma planilla.
+                        </li>
+                      </ul>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong
+                        >8. Lista de Tecnología y Variaciones de Datos</strong
+                      >
+                    </td>
+                    <td>
+                      <ul>
+                        <li>
+                          <strong>Dispositivos soportados:</strong> Estaciones
+                          de trabajo PC de administración y notebooks
+                          institucionales mediante navegador web estándar.
+                        </li>
+                        <li>
+                          <strong>Protocolos y procesamiento:</strong>
+                          Comunicación HTTPS/TLS; procesamiento transaccional en
+                          base de datos relacional con agregaciones estadísticas
+                          automatizadas.
+                        </li>
+                        <li>
+                          <strong>Variaciones de datos:</strong> Indicadores
+                          consolidados por alumno, por sección/grado, por
+                          espacio curricular y globales de institución.
+                        </li>
+                      </ul>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h4>Contrato de Operación Asociado (CU-02)</h4>
+            <div class="contract-box">
+              <p>
+                <strong>Operación:</strong>
+                <code
+                  >validarPlanillaTrimestral (idPlanilla: Identificador)</code
+                >
+                · <strong>Referencias:</strong> CU-02
+              </p>
+              <p>
+                <strong>Precondiciones:</strong> El usuario se encuentra
+                autenticado con el rol <code>PersonalSecretaria</code> y cuenta
+                con permisos activos. La
+                <code>PlanillaTrimestral</code> referenciada existe en el
+                sistema y se encuentra en estado "Enviada".
+              </p>
+              <p><strong>Postcondiciones:</strong></p>
+              <ul>
+                <li>
+                  <strong>Modificación de atributos:</strong> El atributo
+                  <code>estado</code> de la <code>PlanillaTrimestral</code> fue
+                  modificado a "Validada"; se registró la
+                  <code>fechaValidacion</code> y la auditoría del operador.
+                </li>
+                <li>
+                  <strong>Actualización sistémica:</strong> Se actualizaron las
+                  métricas globales de avance trimestral en el tablero de
+                  control de Secretaría.
+                </li>
+              </ul>
+            </div>
+
+            <h4>Diagrama de Secuencia del Sistema (CU-02)</h4>
+            <!-- REEMPLAZAR_URL_DIAGRAMA_SECUENCIA_CU02 -->
+            <div class="visual-box">
+              <img
+                src="https://res.cloudinary.com/dfymlpent/image/upload/v1796849510/diagramadesecuencia2.png"
+                alt="Diagrama de Secuencia CU-02: Revisión y Validación de Planilla"
+              />
+              <div class="caption">
+                Diagrama de Secuencia del Sistema — CU-02: Revisión y Validación
+                de Planilla (actualización de indicadores para RN-02).
+              </div>
+            </div>
+
+            <h4>Prototipo No Operacional Correspondiente (CU-02)</h4>
+            <p>
+              Tablero de control administrativo (Vista 2A) consolidando las 18
+              planillas del período y detalle de auditoría en modo solo lectura
+              (Vista 2B).
+            </p>
+            <!-- REEMPLAZAR_URL_PROTOTIPO_CU02_TABLERO -->
+            <div class="visual-box">
+              <img
+                src="https://res.cloudinary.com/dfymlpent/image/upload/v1796850024/prototipo2a.png"
+                alt="Prototipo Vista 2A: Tablero de Control Administrativo (Dashboard - CU-02)"
+              />
+              <div class="caption">
+                Prototipo Vista 2A — Tablero de Control Administrativo
+                (Dashboard - CU-02).
+              </div>
+            </div>
+            <div class="proto-link-bar">
+              <span>Prototipo CU-02 alojado en Google Sites</span>
+              <a
+                class="btn-link"
+                href="https://sites.google.com/d/15_N7EKOLtOQVm6UXbLfngjZEs-kXht6h/p/1Qh0XzIn_TER2UbribDV1W10NircxaCph/edit"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Ver en Google Sites de Prototipos</a
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== CU-03 ==================== -->
+        <div id="cu-03" class="cu-content">
+          <div class="card">
+            <h3>CU-03: Devolver Registros para Corrección</h3>
+            <div style="margin-bottom: 10px">
+              <span class="rn-pill"
+                >RN-03: Iteración de corrección y observaciones
+                obligatorias</span
+              >
+              <span class="rn-pill"
+                >Extiende a CU-02 (&lt;&lt;extend&gt;&gt;)</span
+              >
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width: 26%">Atributo de Especificación</th>
+                    <th>Detalle Formal del Caso de Uso</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>1. Nombre</strong></td>
+                    <td>CU-03: Devolver Registros para Corrección</td>
+                  </tr>
+                  <tr>
+                    <td><strong>2. Actor Principal (y Secundarios)</strong></td>
+                    <td>Actor Principal: Personal de Secretaría.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>3. Precondiciones</strong></td>
+                    <td>
+                      <ul>
+                        <li>
+                          El Personal de Secretaría se encuentra auditando una
+                          planilla en el marco de CU-02 en estado
+                          <span class="badge b-enviada"
+                            >Enviada a Secretaría</span
+                          >.
+                        </li>
+                        <li>
+                          Se ha detectado al menos una anomalía, inconsistencia
+                          o error que impide su validación (RN-03).
+                        </li>
+                      </ul>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>4. Postcondiciones (Garantía de Éxito)</strong>
+                    </td>
+                    <td>
+                      <ul>
+                        <li>
+                          La planilla cambia su estado a
+                          <span class="badge b-devuelta"
+                            >Devuelta para corrección</span
+                          >.
+                        </li>
+                        <li>
+                          Se desbloquean los permisos de edición exclusivamente
+                          para el Docente titular asignado.
+                        </li>
+                        <li>
+                          Las observaciones obligatorias ingresadas por
+                          Secretaría quedan vinculadas a la planilla y
+                          registradas en el historial de auditoría.
+                        </li>
+                        <li>
+                          El Docente titular recibe una notificación formal
+                          detallando el motivo de la devolución (RN-03).
+                        </li>
+                      </ul>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong
+                        >5. Escenario Principal de Éxito (Flujo Básico)</strong
+                      >
+                    </td>
+                    <td>
+                      <ol>
+                        <li>La secretaria inicia la devolucion.</li>
+                        <li>
+                          El sistema despliega un formulario de rechazo que
+                          exige el ingreso de observaciones explicativas
+                          detalladas.
+                        </li>
+                        <li>
+                          Secretaría redacta las observaciones indicando con
+                          precisión los alumnos, campos o inconsistencias
+                          detectadas y confirma la devolución.
+                        </li>
+                        <li>
+                          El sistema verifica que el campo de observaciones
+                          obligatorias contenga texto válido y no esté vacío
+                          (RN-03).
+                        </li>
+                        <li>
+                          El sistema cambia el estado de la planilla a "Devuelta
+                          para corrección" y levanta el bloqueo de solo lectura
+                          para el Docente titular.
+                        </li>
+                        <li>
+                          El sistema registra la devolución en la bitácora de
+                          auditoría (operador de Secretaría, fecha/hora y
+                          motivo).
+                        </li>
+                        <li>
+                          El sistema dispara una notificación inmediata al
+                          Docente titular alertando sobre la devolución y
+                          adjuntando las observaciones registradas.
+                        </li>
+                      </ol>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong
+                        >6. Extensiones (Flujos Alternativos y
+                        Excepciones)</strong
+                      >
+                    </td>
+                    <td>
+                      <ul>
+                        <li>
+                          <strong
+                            >4a. Intento de devolución sin ingresar
+                            observaciones (Violación de RN-03):</strong
+                          >
+                          1. El sistema bloquea la confirmación de rechazo,
+                          muestra un mensaje de error indicando que las
+                          observaciones son obligatorias para orientar al
+                          docente y mantiene el formulario abierto.
+                        </li>
+                        <li>
+                          <strong>3a. Secretaría cancela la devolución:</strong>
+                          1. El sistema cierra el formulario sin modificar el
+                          estado "Enviada a Secretaría" y retorna a la vista de
+                          revisión de CU-02.
+                        </li>
+                        <li>
+                          <strong
+                            >7a. Falla en el envío de notificación externa
+                            (correo/push):</strong
+                          >
+                          1. El sistema completa el cambio de estado y
+                          desbloqueo de la planilla, registra la alerta de
+                          notificación pendiente en cola de reintento y muestra
+                          el aviso destacado en el panel principal del Docente
+                          al iniciar sesión.
+                        </li>
+                      </ul>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>7. Requisitos Especiales (No Funcionales)</strong>
+                    </td>
+                    <td>
+                      <ul>
+                        <li>
+                          <strong>Auditabilidad histórica:</strong> Conservación
+                          cronológica de todos los ciclos de envío y devolución
+                          entre Docente y Secretaría sin sobrescribir
+                          observaciones previas.
+                        </li>
+                        <li>
+                          <strong>Seguridad de acceso:</strong> El desbloqueo de
+                          edición debe restringirse estrictamente al Docente
+                          titular asignado al curso/materia.
+                        </li>
+                        <li>
+                          <strong>Usabilidad:</strong> Visualización clara de
+                          las observaciones de Secretaría tanto en PC como en
+                          dispositivos móviles del docente.
+                        </li>
+                      </ul>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong
+                        >8. Lista de Tecnología y Variaciones de Datos</strong
+                      >
+                    </td>
+                    <td>
+                      <ul>
+                        <li>
+                          <strong>Dispositivos soportados:</strong> PC de
+                          Secretaría para emisión; PC, tablet o smartphone del
+                          Docente para recepción y visualización.
+                        </li>
+                        <li>
+                          <strong>Protocolos y canales:</strong> HTTPS/TLS;
+                          notificaciones internas en plataforma y envío opcional
+                          vía SMTP institucional / notificaciones push.
+                        </li>
+                      </ul>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h4>Contrato de Operación Asociado (CU-03)</h4>
+            <div class="contract-box">
+              <p>
+                <strong>Operación:</strong>
+                <code
+                  >devolverPlanillaTrimestral (idPlanilla,
+                  observacionesSecretaria)</code
+                >
+                · <strong>Referencias:</strong> CU-03 / RN-03
+              </p>
+              <p>
+                <strong>Precondiciones:</strong> El usuario posee el rol
+                <code>PersonalSecretaria</code> autenticado. La
+                <code>PlanillaTrimestral</code> se encuentra en estado
+                "Enviada". El parámetro <code>observacionesSecretaria</code> no
+                es nulo ni vacío (Validación estricta RN-03).
+              </p>
+              <p><strong>Postcondiciones:</strong></p>
+              <ul>
+                <li>
+                  <strong>Modificación de atributos:</strong> El atributo
+                  <code>estado</code> de la <code>PlanillaTrimestral</code> fue
+                  modificado a "Devuelta"; el atributo
+                  <code>observacionesSecretaria</code> fue almacenado en la
+                  instancia.
+                </li>
+                <li>
+                  <strong>Formación de asociaciones:</strong> Se asoció una
+                  notificación pendiente con el Docente titular para su
+                  rectificación y reenvío.
+                </li>
+              </ul>
+            </div>
+
+            <h4>Diagrama de Secuencia del Sistema (CU-03)</h4>
+            <!-- REEMPLAZAR_URL_DIAGRAMA_SECUENCIA_CU03 -->
+            <div class="visual-box">
+              <img
+                src="https://res.cloudinary.com/dfymlpent/image/upload/v1796849518/diagramadesecuencia3.png"
+                alt="Diagrama de Secuencia CU-03: Devolución de Planilla con Observaciones (Corrección)"
+              />
+              <div class="caption">
+                Diagrama de Secuencia del Sistema — CU-03: Devolución de
+                Planilla con Observaciones (exigencia de justificación RN-03).
+              </div>
+            </div>
+
+            <h4>Prototipo No Operacional Correspondiente (CU-03)</h4>
+            <p>
+              Detalle de auditoría y diálogo de devolución con observaciones
+              obligatorias (Vista 2B) destacando alertas de coherencia (por
+              ejemplo, nota vs. concepto cualitativo) y exigiendo motivo textual
+              (RN-03).
+            </p>
+            <!-- REEMPLAZAR_URL_PROTOTIPO_CU03_AUDITORIA -->
+            <div class="visual-box">
+              <img
+                src="https://res.cloudinary.com/dfymlpent/image/upload/v1796850162/prototipo3.png"
+                alt="Prototipo Vista 2B: Detalle de Auditoría y Flujo de Devolución (CU-02 + CU-03)"
+              />
+              <div class="caption">
+                Prototipo Vista 2B — Detalle de Auditoría y Devolución con
+                Observaciones Obligatorias (RN-03).
+              </div>
+            </div>
+            <div class="proto-link-bar">
+              <span>Prototipo CU-03 alojado en Google Sites</span>
+              <a
+                class="btn-link"
+                href="https://sites.google.com/d/15_N7EKOLtOQVm6UXbLfngjZEs-kXht6h/p/1Qh0XzIn_TER2UbribDV1W10NircxaCph/edit"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Ver en Google Sites de Prototipos</a
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== CU-04 ==================== -->
+        <div id="cu-04" class="cu-content">
+          <div class="card">
+            <h3>CU-04: Generar Reportes Trimestrales e Institucionales</h3>
+            <div style="margin-bottom: 10px">
+              <span class="rn-pill"
+                >RN-02: 100% de planillas validadas previamente</span
+              >
+              <span class="rn-pill"
+                >RN-04: Formato oficial del Ministerio de Educación</span
+              >
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width: 26%">Atributo de Especificación</th>
+                    <th>Detalle Formal del Caso de Uso</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>1. Nombre</strong></td>
+                    <td>
+                      CU-04: Generar Reportes Trimestrales e Institucionales
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><strong>2. Actor Principal (y Secundarios)</strong></td>
+                    <td>Actor Principal: Personal de Secretaría.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>3. Precondiciones</strong></td>
+                    <td>
+                      <ul>
+                        <li>
+                          El Personal de Secretaría está autenticado en el
+                          sistema.
+                        </li>
+                        <li>
+                          <strong>Precondición crítica (RN-02):</strong> El 100%
+                          de las planillas docentes de todos los grados y
+                          materias especiales de la Escuela N.º 301
+                          correspondientes al período seleccionado deben
+                          encontrarse en estado
+                          <span class="badge b-validada"
+                            >Validada por Secretaría</span
+                          >.
+                        </li>
+                      </ul>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>4. Postcondiciones (Garantía de Éxito)</strong>
+                    </td>
+                    <td>
+                      <ul>
+                        <li>
+                          Se generan los paquetes de reportes estadísticos, de
+                          rendimiento por grado, nóminas con adaptaciones
+                          curriculares e informes oficiales ajustados al formato
+                          ministerial (RN-04).
+                        </li>
+                        <li>
+                          Los reportes quedan almacenados en estado "Pendiente
+                          de aprobación" y son remitidos digitalmente a la
+                          bandeja de Dirección / Vicedirección.
+                        </li>
+                        <li>
+                          Se registra la marca de tiempo de generación y
+                          remisión.
+                        </li>
+                      </ul>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong
+                        >5. Escenario Principal de Éxito (Flujo Básico)</strong
+                      >
+                    </td>
+                    <td>
+                      <ol>
+                        <li>
+                          El Personal de Secretaría accede al módulo de emisión
+                          de reportes institucionales y selecciona el período
+                          trimestral a procesar.
+                        </li>
+                        <li>
+                          El sistema verifica automáticamente que el 100% de las
+                          planillas de la escuela estén en estado "Validada por
+                          Secretaría" (RN-02).
+                        </li>
+                        <li>
+                          Secretaría selecciona los tipos de reportes a generar:
+                          estadísticas generales, rendimiento académico por
+                          grado/sección, nóminas con adaptaciones curriculares e
+                          informes ministeriales oficiales.
+                        </li>
+                        <li>
+                          El sistema compila los datos consolidados y estructura
+                          cada reporte respetando estrictamente las plantillas y
+                          campos exigidos por la supervisión del Ministerio de
+                          Educación (RN-04).
+                        </li>
+                        <li>
+                          El sistema presenta una vista previa completa en
+                          pantalla de los documentos generados.
+                        </li>
+                        <li>
+                          Secretaría revisa la vista previa, verifica la
+                          exactitud formal de los cuadros y remite los reportes
+                          a Dirección.
+                        </li>
+                        <li>
+                          El sistema cambia el estado del paquete de reportes a
+                          "Pendiente de aprobación", bloquea alteraciones no
+                          auditadas, lo pone a disposición de Dirección /
+                          Vicedirección y registra la operación.
+                        </li>
+                      </ol>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong
+                        >6. Extensiones (Flujos Alternativos y
+                        Excepciones)</strong
+                      >
+                    </td>
+                    <td>
+                      <ul>
+                        <li>
+                          <strong
+                            >2a. Existen planillas docentes pendientes de envío
+                            o validación (Violación de RN-02):</strong
+                          >
+                          1. El sistema bloquea la generación y remisión de
+                          reportes trimestrales. 2. El sistema exhibe un detalle
+                          con los grados o materias cuyas planillas aún no
+                          alcanzan el estado "Validada por Secretaría".
+                        </li>
+                        <li>
+                          <strong
+                            >1a. Gestión de reportes devueltos por Dirección con
+                            observaciones menores (desde CU-05):</strong
+                          >
+                          1. Secretaría visualiza las observaciones emitidas por
+                          Dirección / Vicedirección sobre el paquete de
+                          reportes. 2. Secretaría realiza los ajustes
+                          administrativos menores o revalidaciones necesarias y
+                          continúa en el paso 4 para regenerar y remitir
+                          nuevamente los reportes.
+                        </li>
+                        <li>
+                          <strong
+                            >5a. Detección de discrepancia formal en la vista
+                            previa:</strong
+                          >
+                          5a1. Secretaría cancela la remisión, retorna al panel
+                          de validación (CU-02) para subsanar el dato origen y
+                          reinicia la generación.
+                        </li>
+                      </ul>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>7. Requisitos Especiales (No Funcionales)</strong>
+                    </td>
+                    <td>
+                      <ul>
+                        <li>
+                          <strong>Conformidad normativa (RN-04):</strong> Las
+                          salidas deben cumplir estrictamente con la
+                          codificación, encabezados, tablas y nomenclatura
+                          vigentes del Ministerio de Educación de CABA.
+                        </li>
+                        <li>
+                          <strong>Integridad y trazabilidad:</strong> Cada
+                          paquete remitido debe conservar un identificador único
+                          de versión vinculado al conjunto exacto de planillas
+                          validadas que le dieron origen.
+                        </li>
+                        <li>
+                          <strong>Rendimiento:</strong> La compilación y
+                          generación de la vista previa del paquete completo
+                          institucional no debe superar los 10 segundos.
+                        </li>
+                      </ul>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong
+                        >8. Lista de Tecnología y Variaciones de Datos</strong
+                      >
+                    </td>
+                    <td>
+                      <ul>
+                        <li>
+                          <strong>Dispositivos soportados:</strong> Computadoras
+                          de escritorio de Secretaría con pantallas de
+                          resolución estándar para inspección de tablas
+                          extensas.
+                        </li>
+                        <li>
+                          <strong>Formatos de vista previa y salida:</strong>
+                          Visualización vectorial PDF/HTML en navegador;
+                          estructuras tabulares normalizadas conforme a esquemas
+                          ministeriales.
+                        </li>
+                        <li>
+                          <strong>Variaciones de reportes:</strong> Estadístico
+                          institucional, rendimiento desagregado por grado,
+                          nómina de alumnos con adaptaciones curriculares (PPI)
+                          e informe consolidado de supervisión.
+                        </li>
+                      </ul>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h4>Contrato de Operación Asociado (CU-04)</h4>
+            <div class="contract-box">
+              <p>
+                <strong>Operación:</strong>
+                <code
+                  >generarReportesInstitucionales (idPeriodoTrimestral:
+                  Identificador)</code
+                >
+                · <strong>Referencias:</strong> CU-04 / RN-02 / RN-04
+              </p>
+              <p>
+                <strong>Precondiciones:</strong> Usuario autenticado con rol
+                <code>PersonalSecretaria</code>. El 100% de las instancias de
+                <code>PlanillaTrimestral</code> activas para el Período
+                Trimestral se encuentran en estado "Validada" (Validación
+                estricta RN-02).
+              </p>
+              <p><strong>Postcondiciones:</strong></p>
+              <ul>
+                <li>
+                  <strong>Creación de instancias:</strong> Se crearon nuevas
+                  instancias de <code>ReporteInstitucional</code> (tipos:
+                  estadístico general, rendimiento por grado y nómina PPI).
+                </li>
+                <li>
+                  <strong>Modificación de atributos:</strong> Se asignaron la
+                  <code>fechaEmision</code> actual y el
+                  <code>estadoAprobacion</code> en "Pendiente de aprobación",
+                  formateados bajo el estándar ministerial oficial (RN-04).
+                </li>
+                <li>
+                  <strong>Formación de asociaciones:</strong> Se asociaron los
+                  nuevos reportes institucionales con el Período Trimestral y
+                  con la bandeja de revisión de <code>Direccion</code>.
+                </li>
+              </ul>
+            </div>
+
+            <h4>Diagrama de Secuencia del Sistema (CU-04)</h4>
+            <!-- REEMPLAZAR_URL_DIAGRAMA_SECUENCIA_CU04 -->
+            <div class="visual-box">
+              <img
+                src="https://res.cloudinary.com/dfymlpent/image/upload/v1796849530/diagramadesecuencia4.png"
+                alt="Diagrama de Secuencia CU-04: Control de Cierre Institucional y Emisión de Reportes"
+              />
+              <div class="caption">
+                Diagrama de Secuencia del Sistema — CU-04: Control de Cierre
+                Institucional y Emisión de Reportes (RN-02 y RN-04).
+              </div>
+            </div>
+
+            <h4>Prototipo No Operacional Correspondiente (CU-04)</h4>
+            <p>
+              Generador de reportes oficiales (Pantalla 3) mostrando el
+              indicador de completitud 100% (18 de 18 planillas validadas,
+              RN-02), selección de reportes y vista previa tabular ministerial
+              (RN-04).
+            </p>
+            <!-- REEMPLAZAR_URL_PROTOTIPO_CU04_REPORTES -->
+            <div class="visual-box">
+              <img
+                src="https://res.cloudinary.com/dfymlpent/image/upload/v1796850356/prototipo4.png"
+                alt="Prototipo Pantalla 3: Generador de Reportes Oficiales (CU-04)"
+              />
+              <div class="caption">
+                Prototipo Pantalla 3 — Generador de Reportes Oficiales (CU-04,
+                control RN-02 y formato ministerial RN-04).
+              </div>
+            </div>
+            <div class="proto-link-bar">
+              <span>Prototipo CU-04 alojado en Google Sites</span>
+              <a
+                class="btn-link"
+                href="https://sites.google.com/d/15_N7EKOLtOQVm6UXbLfngjZEs-kXht6h/p/1Qh0XzIn_TER2UbribDV1W10NircxaCph/edit"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Ver en Google Sites de Prototipos</a
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== CU-05 ==================== -->
+        <div id="cu-05" class="cu-content">
+          <div class="card">
+            <h3>CU-05: Revisar y Aprobar Reportes Finales</h3>
+            <div style="margin-bottom: 10px">
+              <span class="rn-pill">RN-02: Validación previa completa</span>
+              <span class="rn-pill"
+                >RN-04: Formato oficial, inmutabilidad y respaldo
+                ministerial</span
+              >
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width: 26%">Atributo de Especificación</th>
+                    <th>Detalle Formal del Caso de Uso</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>1. Nombre</strong></td>
+                    <td>CU-05: Revisar y Aprobar Reportes Finales</td>
+                  </tr>
+                  <tr>
+                    <td><strong>2. Actor Principal (y Secundarios)</strong></td>
+                    <td>Actor Principal: Dirección / Vicedirección.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>3. Precondiciones</strong></td>
+                    <td>
+                      <ul>
+                        <li>
+                          El usuario pertenece al rol directivo (Dirección o
+                          Vicedirección) y se encuentra autenticado en el
+                          sistema.
+                        </li>
+                        <li>
+                          Existe un paquete de reportes trimestrales remitido
+                          por Secretaría en estado "Pendiente de aprobación"
+                          (generado tras cumplir RN-02 y RN-04).
+                        </li>
+                      </ul>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>4. Postcondiciones (Garantía de Éxito)</strong>
+                    </td>
+                    <td>
+                      <ul>
+                        <li>
+                          Los reportes adquieren el estado definitivo
+                          <span class="badge b-aprobada"
+                            >Aprobado por Dirección</span
+                          >.
+                        </li>
+                        <li>
+                          El sistema registra la aprobación formal con identidad
+                          del directivo, marca de tiempo certificada y
+                          firma/sello digital de auditoría.
+                        </li>
+                        <li>
+                          Los reportes y sus registros asociados se vuelven
+                          estrictamente inmutables como respaldo formal
+                          institucional.
+                        </li>
+                        <li>
+                          Se habilita la exportación oficial en formatos PDF y
+                          CSV para su elevación a Supervisión Escolar y
+                          Ministerio de Educación.
+                        </li>
+                      </ul>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong
+                        >5. Escenario Principal de Éxito (Flujo Básico)</strong
+                      >
+                    </td>
+                    <td>
+                      <ol>
+                        <li>
+                          Dirección / Vicedirección accede al panel directivo y
+                          selecciona el paquete de reportes.
+                        </li>
+                        <li>
+                          El sistema despliega los reportes institucionales, los
+                          indicadores estadísticos por grado, las nóminas con
+                          adaptaciones curriculares y los anexos ministeriales.
+                        </li>
+                        <li>
+                          El directivo evalúa la adecuación pedagógica, la
+                          coherencia institucional de los resultados y el
+                          cumplimiento formal ministerial (RN-04).
+                        </li>
+                        <li>
+                          Dirección / Vicedirección selecciona la opción
+                          "Aprobar Formalmente Reportes Finales".
+                        </li>
+                        <li>
+                          El sistema solicita confirmación final advirtiendo que
+                          la aprobación cerrará el período de forma irreversible
+                          e inmutable.
+                        </li>
+                        <li>El directivo confirma la aprobación oficial.</li>
+                        <li>
+                          El sistema cambia el estado a "Aprobado por
+                          Dirección", estampa la marca de tiempo oficial y
+                          aplica el bloqueo de inmutabilidad sobre los reportes
+                          y planillas vinculadas.
+                        </li>
+                        <li>
+                          El sistema habilita los botones de descarga y
+                          exportación oficial en formatos PDF y CSV para
+                          Supervisión y Ministerio, y notifica a Secretaría.
+                        </li>
+                      </ol>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong
+                        >6. Extensiones (Flujos Alternativos y
+                        Excepciones)</strong
+                      >
+                    </td>
+                    <td>
+                      <ul>
+                        <li>
+                          <strong
+                            >3a. Detección de observaciones menores o necesidad
+                            de ajuste pedagógico/formal:</strong
+                          >
+                          1. Dirección / Vicedirección devuelve a Secretaría con
+                          observaciones e ingresa el detalle de los ajustes
+                          requeridos. 2. El sistema cambia el estado del paquete
+                          a "Devuelto a Secretaría", registra la observación en
+                          la bitácora de auditoría y notifica al Personal de
+                          Secretaría para su gestión en CU-04.
+                        </li>
+                        <li>
+                          <strong
+                            >6a. El directivo cancela la confirmación de
+                            aprobación:</strong
+                          >
+                          1. El sistema mantiene los reportes en estado
+                          "Pendiente de aprobación" sin aplicar el bloqueo de
+                          inmutabilidad.
+                        </li>
+                        <li>
+                          <strong
+                            >8a. Solicitud posterior de exportación de respaldo
+                            institucional:</strong
+                          >
+                          1. En cualquier momento posterior al cierre, Dirección
+                          / Vicedirección o Secretaría (en modo solo lectura)
+                          puede descargar copias idénticas en PDF/CSV
+                          verificables mediante suma de comprobación (hash).
+                        </li>
+                      </ul>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>7. Requisitos Especiales (No Funcionales)</strong>
+                    </td>
+                    <td>
+                      <ul>
+                        <li>
+                          <strong>Inmutabilidad institucional:</strong> Una vez
+                          aprobados, ningún rol (incluidos administradores
+                          técnicos) podrá modificar o eliminar el contenido de
+                          los reportes ni de las calificaciones consolidadas; se
+                          almacenará una huella criptográfica (SHA-256) para
+                          garantizar integridad documental.
+                        </li>
+                        <li>
+                          <strong>Auditabilidad legal y administrativa:</strong>
+                          Registro fehaciente de usuario directivo, rol,
+                          dirección IP/sesión y marca de tiempo sincronizada
+                          (NTP).
+                        </li>
+                        <li>
+                          <strong>Usabilidad responsiva:</strong> Posibilidad de
+                          revisión ejecutiva desde PC de Dirección o tablet
+                          institucional con visualización clara de indicadores y
+                          documentos.
+                        </li>
+                      </ul>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong
+                        >8. Lista de Tecnología y Variaciones de Datos</strong
+                      >
+                    </td>
+                    <td>
+                      <ul>
+                        <li>
+                          <strong>Dispositivos soportados:</strong> Computadoras
+                          de escritorio de Dirección/Vicedirección, notebooks y
+                          tablets institucionales.
+                        </li>
+                        <li>
+                          <strong>Formatos de exportación oficial:</strong>
+                          Documentos PDF (formato de impresión oficial con
+                          encabezados institucionales y marca de aprobación para
+                          Supervisión) y archivos CSV (codificación UTF-8 con
+                          delimitadores estandarizados para interoperabilidad
+                          con sistemas del Ministerio de Educación).
+                        </li>
+                        <li>
+                          <strong>Protocolos:</strong> HTTPS/TLS 1.3 con control
+                          de acceso basado en roles (RBAC) estricto.
+                        </li>
+                      </ul>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h4>Contrato de Operación Asociado (CU-05)</h4>
+            <div class="contract-box">
+              <p>
+                <strong>Operación:</strong>
+                <code
+                  >aprobarReportesOficiales (idReporte: Identificador,
+                  firmaDigital: Texto)</code
+                >
+                · <strong>Referencias:</strong> CU-05
+              </p>
+              <p>
+                <strong>Precondiciones:</strong> El usuario se encuentra
+                autenticado con rol directivo (<code
+                  >Direccion / Vicedirección</code
+                >). El <code>ReporteInstitucional</code> referenciado existe en
+                estado "Pendiente de aprobación".
+              </p>
+              <p><strong>Postcondiciones:</strong></p>
+              <ul>
+                <li>
+                  <strong>Modificación de atributos:</strong> El atributo
+                  <code>estadoAprobacion</code> del
+                  <code>ReporteInstitucional</code> fue modificado a "Aprobado
+                  Oficialmente"; se registró el sello y la firma digital
+                  institucional con carácter inmutable.
+                </li>
+                <li>
+                  <strong>Habilitación sistémica:</strong> Se habilitó la
+                  exportación oficial en formatos PDF y CSV para su elevación a
+                  la Supervisión Escolar externa y Ministerio de Educación.
+                </li>
+              </ul>
+            </div>
+
+            <h4>Diagrama de Secuencia del Sistema (CU-05)</h4>
+            <!-- REEMPLAZAR_URL_DIAGRAMA_SECUENCIA_CU05 -->
+            <div class="visual-box">
+              <img
+                src="https://res.cloudinary.com/dfymlpent/image/upload/v1796850414/diagramadeuso5.png"
+                alt="Diagrama de Secuencia CU-05: Aprobación Directiva y Oficialización Institucional"
+              />
+              <div class="caption">
+                Diagrama de Secuencia del Sistema — CU-05: Aprobación Directiva
+                y Oficialización Institucional (inmutabilidad RN-04).
+              </div>
+            </div>
+
+            <h4>Prototipo No Operacional Correspondiente (CU-05)</h4>
+            <p>
+              Bandeja de supervisión directiva (Vista 4A) y tablero ejecutivo de
+              visualización y aprobación oficial con firma/sello digital
+              inmutable y exportación PDF/CSV (Vista 4B).
+            </p>
+            <!-- REEMPLAZAR_URL_PROTOTIPO_CU05_EJECUTIVO -->
+            <div class="visual-box">
+              <img
+                src="https://res.cloudinary.com/dfymlpent/image/upload/v1796850499/prototipo5.png"
+                alt="Prototipo Vista 4B: Visualización Ejecutiva y Aprobación Oficial (CU-05)"
+              />
+              <div class="caption">
+                Prototipo Vista 4B — Visualización Ejecutiva y Aprobación
+                Oficial con Sello/Firma Digital (CU-05).
+              </div>
+            </div>
+            <div class="proto-link-bar">
+              <span>Prototipo CU-05 alojado en Google Sites</span>
+              <a
+                class="btn-link"
+                href="https://sites.google.com/d/15_N7EKOLtOQVm6UXbLfngjZEs-kXht6h/p/1Qh0XzIn_TER2UbribDV1W10NircxaCph/edit"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Ver en Google Sites de Prototipos</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================== -->
+      <!-- 6. MODELO DE DOMINIO                                       -->
+      <!-- ========================================================== -->
+      <section id="sec-dominio" class="section-panel">
+        <div class="section-banner">
+          <h2>6. Modelo de Dominio</h2>
+          <p>
+            Representación conceptual de las entidades del dominio
+            académico-administrativo de la Escuela N.º 301, sus atributos,
+            asociaciones y multiplicidades (Fase de Elaboración).
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Diagrama de Clases Conceptuales del Dominio</h3>
+          <!-- REEMPLAZAR_URL_DIAGRAMA_MODELO_DOMINIO -->
+          <div class="visual-box">
+            <img
+              src="https://res.cloudinary.com/dfymlpent/image/upload/v1796850539/modelodedominio.png"
+              alt="Modelo de Dominio — Sistema de Gestión de Registros Escolares (Escuela N.º 301)"
+            />
+            <div class="caption">
+              Modelo de Dominio — Sistema de Gestión de Registros Escolares
+              (Escuela N.º 301).
+            </div>
+          </div>
+
+          <h4>Síntesis Estructurada de Entidades, Atributos y Relaciones</h4>
+          <ul>
+            <li>
+              <strong>Institucion:</strong> <code>nombre</code>,
+              <code>numero</code>, <code>distritoEscolar</code>,
+              <code>nivelEducativo</code>. Matricula a <code>Alumno</code> (1 a
+              1..*), organiza <code>GradoSeccion</code> (1 a 1..*), emplea a
+              <code>Docente</code> (1 a 1..*) y
+              <code>PersonalSecretaria</code> (1 a 1..*), dirige/articula con
+              <code>DireccionVicedireccion</code> y establece
+              <code>PeriodoTrimestral</code> (1 a 1..*).
+            </li>
+            <li>
+              <strong>Docente &amp; GradoSeccion:</strong>
+              <code>Docente</code> (<code>cuil</code>, <code>apellido</code>,
+              <code>nombre</code>, <code>cargo</code>,
+              <code>areaEspecialidad</code>) enseña o tiene a cargo
+              <code>GradoSeccion</code> (<code>anioGrado</code>,
+              <code>division</code>, <code>turno</code>, <code>ciclo</code>) y
+              completa/gestiona instancias de <code>PlanillaTrimestral</code> (1
+              a 0..*).
+            </li>
+            <li>
+              <strong>Alumno y Evaluaciones:</strong>
+              <code>Alumno</code> (<code>dni</code>, <code>apellido</code>,
+              <code>nombre</code>, <code>legajo</code>,
+              <code>tieneAdaptacionCurricular</code>) pertenece a
+              <code>GradoSeccion</code> (1..* a 1) y se vincula con
+              <code>Asistencia</code> (<code>totalInasistencias</code>,
+              <code>totalPresentes</code>),
+              <code>ObservacionPedagogica</code> (<code>descripcion</code>,
+              <code>fechaRegistro</code>) y
+              <code>Calificacion</code> (<code>notaCuantitativa</code>,
+              <code>conceptoCualitativo</code>).
+            </li>
+            <li>
+              <strong>PlanillaTrimestral:</strong> <code>estado</code>,
+              <code>fechaEnvio</code>, <code>fechaValidacion</code>,
+              <code>observacionesSecretaria</code>, <code>areaCurricular</code>.
+              Estados válidos del dominio: <em>Borrador</em>, <em>Enviada</em>,
+              <em>Validada</em>, <em>Devuelta</em>. Es
+              auditada/validada/devuelta por <code>PersonalSecretaria</code> y
+              se enmarca en <code>PeriodoTrimestral</code>.
+            </li>
+            <li>
+              <strong
+                >ReporteInstitucional &amp; DireccionVicedireccion:</strong
+              >
+              <code>ReporteInstitucional</code> (<code>tipoReporte</code>,
+              <code>fechaEmision</code>, <code>estadoAprobacion</code>,
+              <code>fechaAprobacion</code>, <code>observacionesDireccion</code>)
+              resume la información consolidada del
+              <code>PeriodoTrimestral</code> y de las planillas, y es
+              revisado/aprobado por
+              <code>DireccionVicedireccion</code> (<code>cuil</code>,
+              <code>apellido</code>, <code>nombre</code>,
+              <code>rolDirectivo</code>). Tipos oficiales (RN-04):
+              <em>Estadístico</em>, <em>Rendimiento por Grado</em>,
+              <em>Nómina Adaptaciones (PPI)</em>,
+              <em>Consolidado Ministerial</em>.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ========================================================== -->
+      <!-- 7. TRANSICIÓN DE ESTADOS                                   -->
+      <!-- ========================================================== -->
+      <section id="sec-estados" class="section-panel">
+        <div class="section-banner">
+          <h2>7. Diagrama de Transición de Estados · PlanillaTrimestral</h2>
+          <p>
+            Ciclo de vida dinámico de una instancia de
+            <code>PlanillaTrimestral</code> desde su creación automática hasta
+            su consolidación y cierre formal del período.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Diagrama de Transición de Estados: PlanillaTrimestral</h3>
+          <!-- REEMPLAZAR_URL_DIAGRAMA_TRANSICION_ESTADOS -->
+          <div class="visual-box">
+            <img
+              src="https://res.cloudinary.com/dfymlpent/image/upload/v1796850571/diagramadetransicionde_estados.png"
+              alt="Diagrama de Transición de Estados: PlanillaTrimestral (Escuela N.º 301)"
+            />
+            <div class="caption">
+              Diagrama de Transición de Estados: PlanillaTrimestral — Sistema de
+              Gestión de Registros Escolares (Escuela N.º 301).
+            </div>
+          </div>
+
+          <h4>Estados, Eventos, Guardas y Reglas de Negocio</h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width: 18%">Estado / Subestado</th>
+                  <th style="width: 34%">Comportamiento / Actividades</th>
+                  <th style="width: 24%">Eventos y Guardas</th>
+                  <th style="width: 24%">Regla / Impacto</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <span class="badge b-borrador">Borrador</span><br /><small
+                      >Estado de Carga</small
+                    >
+                  </td>
+                  <td>
+                    El docente edita notas, asistencias y observaciones. Edición
+                    habilitada para el titular.
+                  </td>
+                  <td>
+                    Creación automática (vincular período, grado y docente);
+                    <code
+                      >cerrarYEnviarPlanilla() [RN-01: Completitud 100%]</code
+                    >; <code>corregirYReenviarPlanilla() [RN-01]</code>.
+                  </td>
+                  <td>
+                    <strong>RN-01:</strong> El envío es rechazado si faltan
+                    datos obligatorios de alumnos.
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <span class="badge b-enviada">Enviada</span><br /><small
+                      >Pendiente de Auditoría</small
+                    >
+                  </td>
+                  <td>
+                    Edición bloqueada para el docente. En poder del Personal de
+                    Secretaría.
+                  </td>
+                  <td>
+                    <code
+                      >validarPlanilla() [Suma al contador del 100% para
+                      RN-02]</code
+                    >;
+                    <code
+                      >devolverPlanilla() [Exige RN-03: Observaciones
+                      obligatorias]</code
+                    >.
+                  </td>
+                  <td>
+                    Aguarda revisión y consolidación o devolución trazable.
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <span class="badge b-validada">Validada</span><br /><small
+                      >Ciclo Operativo Consolidado</small
+                    >
+                  </td>
+                  <td>
+                    Bloqueo total de modificaciones. Habilita emisión de
+                    reportes (CU-04).
+                  </td>
+                  <td>Cierre formal del período hacia estado final.</td>
+                  <td>
+                    <strong>RN-02:</strong> Requiere 100% de planillas validadas
+                    en este estado para habilitar CU-04.
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <span class="badge b-devuelta">Devuelta</span><br /><small
+                      >En Corrección</small
+                    >
+                  </td>
+                  <td>
+                    Desbloqueo de edición para el docente. Visualización de
+                    observaciones de Secretaría.
+                  </td>
+                  <td>
+                    <code>reabrirParaEdicion()</code> hacia
+                    <code>Borrador</code>.
+                  </td>
+                  <td>
+                    <strong>RN-03:</strong> Secretaría debe registrar el motivo
+                    explícito del rechazo para notificar al docente.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================== -->
+      <!-- 8. INFORME DE VIABILIDAD                                   -->
+      <!-- ========================================================== -->
+      <section id="sec-viabilidad" class="section-panel">
+        <div class="section-banner">
+          <h2>8. Informe de Viabilidad y Planificación del Proyecto</h2>
+          <p>
+            Evaluación técnica, económica, operacional, estudio de riesgos,
+            calendario de 13 semanas y marco de seguimiento del Proceso
+            Unificado para la Escuela N.º 301.
+          </p>
+        </div>
+
+        <!-- 1. Viabilidad Técnica -->
+        <div class="card">
+          <h3>1. Viabilidad Técnica</h3>
+          <p>
+            Requiere centralizar el registro, validación y consolidación
+            trimestral de calificaciones, asistencias, observaciones pedagógicas
+            y nóminas de Proyecto Pedagógico Individual (PPI), reemplazando las
+            planillas manuales dispersas por una plataforma web institucional
+            con control de acceso por roles (Docente, Personal de Secretaría y
+            Dirección / Vicedirección).
+          </p>
+          <h4>1.1 Recursos de Hardware</h4>
+          <ul>
+            <li>
+              <strong>Monitores:</strong> Pantallas instaladas en los puestos de
+              trabajo para visualización de la plataforma, planillas de
+              seguimiento y reportes institucionales.
+            </li>
+            <li>
+              <strong>Periféricos:</strong> Dispositivos de entrada estándar
+              (mouse y teclado) para interacción y carga en terminales.
+            </li>
+            <li>
+              <strong>Notebooks:</strong> Equipos portátiles disponibles en la
+              escuela que pueden servir para brindarle 1 por docente para carga
+              diaria de manera ágil y descentralizada.
+            </li>
+            <li>
+              <strong>Conexión a Internet:</strong> Servicio de conectividad a
+              Internet activo en el establecimiento educativo, permitiendo el
+              acceso concurrente al sistema centralizado.
+            </li>
+          </ul>
+
+          <h4>1.2 Recursos de Software</h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width: 24%">Categoría</th>
+                  <th>Especificación de los Recursos de Software</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Sistema operativo</strong></td>
+                  <td>
+                    Sistemas operativos de escritorio vigentes en los equipos de
+                    la escuela (Windows 10/Windows 11 Pro o distribuciones Linux
+                    educativas) y sistema operativo Linux Server en el servidor
+                    de aplicaciones y base de datos.
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Lenguaje de programación</strong></td>
+                  <td>
+                    Stack de desarrollo web moderno (TypeScript/JavaScript o
+                    Python en backend y HTML5/CSS3/React en frontend) orientado
+                    a aplicaciones web responsivas accesible sin instalaciones
+                    locales complejas.
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Antivirus</strong></td>
+                  <td>
+                    Solución antivirus y protección endpoint
+                    corporativa/educativa activa en las terminales
+                    administrativas de Secretaría y Dirección para resguardar la
+                    integridad y confidencialidad de los datos de los alumnos.
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Base de Datos</strong></td>
+                  <td>
+                    Sistema Gestor de Base de Datos Relacional (RDBMS) Open
+                    Source (PostgreSQL o MySQL/MariaDB) para garantizar
+                    integridad referencial, transacciones atómicas en el cierre
+                    trimestral (RN-02) y trazabilidad histórica.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 2. Viabilidad Económica -->
+        <div class="card">
+          <h3>2. Viabilidad Económica (Valores en ARS)</h3>
+          <div class="grid-4" style="margin-bottom: 14px">
+            <div class="kpi-box">
+              <div class="kpi-label">2.1 Costos Hardware</div>
+              <div class="kpi-value">$ 4.080.000</div>
+              <div class="kpi-sub">PCs, impresora, servidor/NAS y red</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">2.2 Costos Software</div>
+              <div class="kpi-value">$ 195.000</div>
+              <div class="kpi-sub">
+                2×$45.000 + 3×$35.000 (Open Source en stack/DB/reportes)
+              </div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">2.3 Costos Desarrollo</div>
+              <div class="kpi-value">$ 6.900.000</div>
+              <div class="kpi-sub">13 semanas de ejecución</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">2.4 Costos Personal</div>
+              <div class="kpi-value">$ 6.400.000</div>
+              <div class="kpi-sub">
+                Excluido Ingeniero en Sistemas de Información
+              </div>
+            </div>
+          </div>
+
+          <h4>2.1 Estimación de Costos Hardware</h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Recursos de Hardware</th>
+                  <th>Costos ($)</th>
+                  <th>Proveedor</th>
+                  <th>Garantía / Soporte</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    Tecnologías de Entrada: 2 PC de escritorio estándar
+                    completas para puestos de Secretaría y Dirección ($ 750.000
+                    c/u)
+                  </td>
+                  <td>$ 1.500.000</td>
+                  <td>Proveedor oficial de equipamiento informático (CABA)</td>
+                  <td>12 meses de garantía oficial de fábrica</td>
+                </tr>
+                <tr>
+                  <td>
+                    Tecnologías de Salida: 1 impresora láser monocromática de
+                    red de alto rendimiento para emisión de reportes y actas
+                  </td>
+                  <td>$ 280.000</td>
+                  <td>Distribuidor autorizado de insumos e impresión</td>
+                  <td>12 meses de garantía y soporte técnico local</td>
+                </tr>
+                <tr>
+                  <td>
+                    Tecnologías de Procesamiento: Incluido en las estaciones de
+                    trabajo de Tecnologías de Entrada (PC y notebooks docentes)
+                  </td>
+                  <td>Incluido</td>
+                  <td>Incluido en Tecnologías de Entrada</td>
+                  <td>Incluido en Tecnologías de Entrada</td>
+                </tr>
+                <tr>
+                  <td>
+                    Tecnologías de Almacenamiento: 1 servidor institucional
+                    dedicado / unidad de respaldo NAS para base de datos
+                    centralizada
+                  </td>
+                  <td>$ 1.950.000</td>
+                  <td>Integrador de soluciones IT y servidores</td>
+                  <td>24 meses de garantía y soporte técnico on-site</td>
+                </tr>
+                <tr>
+                  <td>
+                    Tecnologías de Comunicaciones: Router empresarial, switch de
+                    red local y cableado estructurado para oficinas
+                    administrativas
+                  </td>
+                  <td>$ 350.000</td>
+                  <td>Integrador de redes y telecomunicaciones</td>
+                  <td>12 meses en equipamiento de red</td>
+                </tr>
+                <tr>
+                  <td><strong>Costo Total Hardware</strong></td>
+                  <td><strong>$ 4.080.000</strong></td>
+                  <td>—</td>
+                  <td>—</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4>2.2 Estimación de Costos del Software a Adquirir</h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Software</th>
+                  <th>Licencia ($)</th>
+                  <th>Cantidad</th>
+                  <th>Tiempo</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    Sistema operativo: Licencias Windows 11 Pro (terminales
+                    administrativas) / Linux Server (servidor)
+                  </td>
+                  <td>$45.000</td>
+                  <td>2</td>
+                  <td>Perpetua (pago único)</td>
+                </tr>
+                <tr>
+                  <td>
+                    Lenguaje de programación: Entorno de desarrollo y frameworks
+                    web Open Source
+                  </td>
+                  <td>$0</td>
+                  <td>1</td>
+                  <td>Sin costo de licencia</td>
+                </tr>
+                <tr>
+                  <td>
+                    Antivirus: Licencia antivirus institucional para puestos
+                    administrativos
+                  </td>
+                  <td>$35.000</td>
+                  <td>3</td>
+                  <td>Anual</td>
+                </tr>
+                <tr>
+                  <td>
+                    Motor de Base de Datos: PostgreSQL/MariaDB (Open Source)
+                  </td>
+                  <td>$0</td>
+                  <td>1</td>
+                  <td>Sin costo de licencia</td>
+                </tr>
+                <tr>
+                  <td>
+                    Librerías de Generación de Reportes: Componentes Open Source
+                    para exportación PDF y CSV (RN-04)
+                  </td>
+                  <td>$0</td>
+                  <td>1</td>
+                  <td>Sin costo de licencia</td>
+                </tr>
+                <tr>
+                  <td><strong>Costo Total Software</strong></td>
+                  <td colspan="3">
+                    <strong>$ 195.000</strong> (2 × $45.000 + 3 × $35.000)
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4>2.3 Estimación de Costos de Desarrollo</h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Rubro / Actividad de Desarrollo</th>
+                  <th>Descripción</th>
+                  <th>Duración</th>
+                  <th>Costos ($)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Relevamiento y Especificación de Requisitos</td>
+                  <td>
+                    Entrevistas institucionales, especificación de casos de uso
+                    (CU-01 a CU-05), reglas de negocio (RN-01 a RN-04) y
+                    prototipos
+                  </td>
+                  <td>3 semanas</td>
+                  <td>$ 1.400.000</td>
+                </tr>
+                <tr>
+                  <td>Diseño y Análisis Orientado a Objetos</td>
+                  <td>
+                    Modelo de Dominio, Diagramas de Secuencia del Sistema (DSS),
+                    Contratos de Operaciones y Diagrama de Transición de Estados
+                  </td>
+                  <td>3 semanas</td>
+                  <td>$ 1.600.000</td>
+                </tr>
+                <tr>
+                  <td>Construcción, Base de Datos y Reportes</td>
+                  <td>
+                    Desarrollo de módulos por rol, motor de validaciones
+                    trimestrales y generación de reportes tabulares oficiales
+                    (RN-04)
+                  </td>
+                  <td>5 semanas</td>
+                  <td>$ 2.800.000</td>
+                </tr>
+                <tr>
+                  <td>Pruebas, Despliegue y Capacitación</td>
+                  <td>
+                    Pruebas integrales de QA, puesta en marcha en servidor
+                    escolar y talleres de inducción para docentes y secretaría
+                  </td>
+                  <td>2 semanas</td>
+                  <td>$ 1.100.000</td>
+                </tr>
+                <tr>
+                  <td><strong>Costo Total Desarrollo</strong></td>
+                  <td>—</td>
+                  <td><strong>13 semanas</strong></td>
+                  <td><strong>$ 6.900.000</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4>2.4 Estimación de Costos del Personal</h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Equipo de Desarrollo / Participantes</th>
+                  <th>Costos ($)</th>
+                  <th>Cantidad</th>
+                  <th>Tiempo</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Gestor del proyecto</td>
+                  <td>$ 1.200.000</td>
+                  <td>1</td>
+                  <td>3 meses (dedicación parcial)</td>
+                </tr>
+                <tr>
+                  <td>Analistas de Sistemas</td>
+                  <td>$ 1.300.000</td>
+                  <td>1</td>
+                  <td>2 meses</td>
+                </tr>
+                <tr>
+                  <td>Programadores</td>
+                  <td>$ 1.400.000 (subtotal $ 2.800.000)</td>
+                  <td>2</td>
+                  <td>2 meses</td>
+                </tr>
+                <tr>
+                  <td>Arquitecto de Sistemas</td>
+                  <td>$ 1.100.000</td>
+                  <td>1</td>
+                  <td>1 mes</td>
+                </tr>
+                <tr>
+                  <td>
+                    Usuarios Finales: Usuarios del sistema de información
+                    (Docentes, Secretaría y Dirección en jornadas de
+                    relevamiento y capacitación interna)
+                  </td>
+                  <td>$ 0 (Horas institucionales asignadas)</td>
+                  <td>15</td>
+                  <td>2 semanas</td>
+                </tr>
+                <tr>
+                  <td><strong>Costo Total Personal</strong></td>
+                  <td colspan="3">
+                    <strong>$ 6.400.000</strong> (Excluido Ingeniero en Sistemas
+                    de Información)
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 3. Viabilidad Operacional -->
+        <div class="card">
+          <h3>3. Viabilidad Operacional</h3>
+          <ul>
+            <li>
+              <strong>Resolución de problemas operativos actuales:</strong>
+              Elimina la duplicación de carga en planillas físicas, evita la
+              pérdida de documentación entre aulas y secretaría, y automatiza el
+              control de datos faltantes antes del cierre trimestral (RN-01 y
+              RN-02).
+            </li>
+            <li>
+              <strong>Alineación con los roles institucionales:</strong> Respeta
+              la jerarquía y división de tareas vigente en la escuela: los
+              Docentes operan únicamente sobre sus grados asignados; Secretaría
+              centraliza la revisión y devolución trazable (RN-03); y Dirección
+              / Vicedirección cuentan con un tablero ejecutivo para auditar y
+              aprobar oficialmente los reportes (CU-05).
+            </li>
+            <li>
+              <strong>Predisposición y curva de aprendizaje:</strong> Favorable
+              predisposición del personal administrativo y docente detectada en
+              el relevamiento para adoptar herramientas digitales que reduzcan
+              la carga burocrática al cierre de cada trimestre, respaldada por
+              interfaz web intuitiva, manuales operativos breves por rol y
+              demostraciones prácticas previas al cierre del primer trimestre
+              sin interrumpir el dictado de clases.
+            </li>
+          </ul>
+        </div>
+
+        <!-- 4. Gestión del Proyecto: Riesgos y Gantt -->
+        <div class="card">
+          <h3>4. Gestión del Proyecto · Riesgos y Cronograma (13 Semanas)</h3>
+          <h4>4.1 Estudio de Riesgos del Proyecto</h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width: 18%">Tipo de Riesgo</th>
+                  <th>Posible Riesgo y Estrategia de Mitigación</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Tecnológico</strong></td>
+                  <td>
+                    Cortes de conectividad o suministro eléctrico durante el
+                    cierre trimestral: pérdida de conexión mientras los docentes
+                    cargan notas o Secretaría ejecuta la consolidación de
+                    reportes.<br /><strong>Mitigación:</strong> Guardado
+                    automático en estado Borrador, transacciones atómicas en
+                    base de datos para evitar estados inconsistentes y copias de
+                    seguridad diarias automatizadas.
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Personal</strong></td>
+                  <td>
+                    Resistencia al cambio o carga tardía por parte del cuerpo
+                    docente: demoras en el envío de planillas cerca de la fecha
+                    límite trimestral o errores iniciales de uso.<br /><strong
+                      >Mitigación:</strong
+                    >
+                    Habilitar alertas tempranas de vencimiento, realizar
+                    capacitaciones prácticas antes del primer cierre y brindar
+                    soporte presencial de Secretaría durante la primera semana
+                    de carga.
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Organizacional</strong></td>
+                  <td>
+                    Bloqueo del cierre institucional por planillas pendientes o
+                    devueltas: que el 100% de validación (RN-02) no se alcance a
+                    tiempo por demoras en la rectificación de planillas
+                    devueltas (CU-03).<br /><strong>Mitigación:</strong> Tablero
+                    de monitoreo en tiempo real para Secretaría y Dirección que
+                    identifique qué cursos están en estado Borrador, Enviada o
+                    Devuelta, permitiendo gestionar reclamos preventivos.
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Requerimientos</strong></td>
+                  <td>
+                    Modificaciones en normativas o formatos oficiales del
+                    Ministerio de Educación de CABA: cambios en la escala de
+                    calificación conceptual o en las columnas exigidas para las
+                    nóminas PPI (RN-04).<br /><strong>Mitigación:</strong>
+                    Parametrizar las escalas de notas y desacoplar las
+                    plantillas de generación de reportes PDF/CSV del núcleo
+                    lógico del sistema para facilitar ajustes rápidos.
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Herramientas</strong></td>
+                  <td>
+                    Incompatibilidad de navegadores o fallas en la exportación
+                    de reportes: problemas de visualización en equipos antiguos
+                    de la escuela o errores al generar archivos PDF/CSV
+                    oficiales.<br /><strong>Mitigación:</strong> Desarrollar
+                    bajo estándares web compatibles con versiones actuales de
+                    Chrome/Firefox/Edge y validar los módulos de exportación con
+                    pruebas de estrés previas a producción.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4>
+            4.2 Diagrama de Gantt · Planificación General de Ejecución (13
+            Semanas)
+          </h4>
+          <p style="font-size: 12px; color: var(--text-muted)">
+            Referencias:
+            <span class="badge b-enviada"
+              >Fase 1: Inicio y Relevamiento (S1–S3)</span
+            >
+            <span class="badge b-aprobada"
+              >Fase 2: Elaboración — Requisitos y Análisis (S4–S6)</span
+            >
+            <span class="badge b-validada">Fase 3: Construcción (S7–S11)</span>
+            <span class="badge b-borrador"
+              >Fase 4: Pruebas y Transición (S12–S13)</span
+            >
+          </p>
+          <div class="table-wrap">
+            <table class="gantt-table">
+              <thead>
+                <tr>
+                  <th>Fase / Tarea</th>
+                  <th>S1</th>
+                  <th>S2</th>
+                  <th>S3</th>
+                  <th>S4</th>
+                  <th>S5</th>
+                  <th>S6</th>
+                  <th>S7</th>
+                  <th>S8</th>
+                  <th>S9</th>
+                  <th>S10</th>
+                  <th>S11</th>
+                  <th>S12</th>
+                  <th>S13</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Fase 1: Inicio y Relevamiento</strong></td>
+                  <td><span class="g-bar g-f1"></span></td>
+                  <td><span class="g-bar g-f1"></span></td>
+                  <td><span class="g-bar g-f1"></span></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td>
+                    1.1 Relevamiento institucional Escuela N.º 301 y alcance
+                  </td>
+                  <td><span class="g-bar g-f1"></span></td>
+                  <td><span class="g-bar g-f1"></span></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td>1.2 Documento Visión, Glosario y Reglas de Negocio</td>
+                  <td></td>
+                  <td><span class="g-bar g-f1"></span></td>
+                  <td><span class="g-bar g-f1"></span></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td>
+                    <strong>Fase 2: Elaboración (Requisitos y Análisis)</strong>
+                  </td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td><span class="g-bar g-f2"></span></td>
+                  <td><span class="g-bar g-f2"></span></td>
+                  <td><span class="g-bar g-f2"></span></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td>2.1 Especificación de Casos de Uso y Prototipos</td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td><span class="g-bar g-f2"></span></td>
+                  <td><span class="g-bar g-f2"></span></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td>
+                    2.2 Modelo de Dominio, Secuencia (DSS), Contratos y Estados
+                  </td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td><span class="g-bar g-f2"></span></td>
+                  <td><span class="g-bar g-f2"></span></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td>2.3 Informe de Viabilidad, Riesgos y Planificación</td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td><span class="g-bar g-f2"></span></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td><strong>Fase 3: Construcción</strong></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td><span class="g-bar g-f3"></span></td>
+                  <td><span class="g-bar g-f3"></span></td>
+                  <td><span class="g-bar g-f3"></span></td>
+                  <td><span class="g-bar g-f3"></span></td>
+                  <td><span class="g-bar g-f3"></span></td>
+                  <td></td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td>3.1 Diseño de Base de Datos y Arquitectura por Roles</td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td><span class="g-bar g-f3"></span></td>
+                  <td><span class="g-bar g-f3"></span></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td>
+                    3.2 Desarrollo de Módulos (Docente, Secretaría y Dirección)
+                  </td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td><span class="g-bar g-f3"></span></td>
+                  <td><span class="g-bar g-f3"></span></td>
+                  <td><span class="g-bar g-f3"></span></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td>
+                    3.3 Módulo de Consolidación y Reportes Oficiales (RN-04)
+                  </td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td><span class="g-bar g-f3"></span></td>
+                  <td><span class="g-bar g-f3"></span></td>
+                  <td></td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td><strong>Fase 4: Pruebas y Transición</strong></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td><span class="g-bar g-f4"></span></td>
+                  <td><span class="g-bar g-f4"></span></td>
+                </tr>
+                <tr>
+                  <td>
+                    4.1 Pruebas Integrales (QA) y Validación de Reglas de
+                    Negocio
+                  </td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td><span class="g-bar g-f4"></span></td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td>
+                    4.2 Despliegue en Escuela N.º 301 y Capacitación a Usuarios
+                  </td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td><span class="g-bar g-f4"></span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 5. Marco de Desarrollo -->
+        <div class="card">
+          <h3>
+            5. Marco de Desarrollo · Matriz de Seguimiento del Proceso Unificado
+          </h3>
+          <p style="font-size: 12px; color: var(--text-muted)">
+            Distribución de disciplinas, artefactos y fases (<strong>c</strong>
+            = comenzar, <strong>r</strong> = refinar):
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Disciplinas</th>
+                  <th>Artefactos / Fases</th>
+                  <th>Inicio</th>
+                  <th>Elaboración</th>
+                  <th>Construcción</th>
+                  <th>Transición</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Modelado del negocio</td>
+                  <td>Modelo del dominio</td>
+                  <td></td>
+                  <td><strong>c</strong></td>
+                  <td></td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td>Requisitos</td>
+                  <td>Modelo de casos de uso (CU-01 a CU-05)</td>
+                  <td><strong>c</strong></td>
+                  <td><strong>r</strong></td>
+                  <td></td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td>Requisitos</td>
+                  <td>Visión</td>
+                  <td><strong>c</strong></td>
+                  <td><strong>r</strong></td>
+                  <td></td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td>Requisitos</td>
+                  <td>Especificación complementaria (RN-01 a RN-04)</td>
+                  <td><strong>c</strong></td>
+                  <td><strong>r</strong></td>
+                  <td></td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td>Requisitos</td>
+                  <td>Glosario</td>
+                  <td><strong>c</strong></td>
+                  <td><strong>r</strong></td>
+                  <td></td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td>Análisis y diseño</td>
+                  <td>Modelo del análisis (DSS, Contratos, Estados)</td>
+                  <td></td>
+                  <td><strong>c</strong></td>
+                  <td></td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td>Implementación</td>
+                  <td>Modelo de implementación</td>
+                  <td></td>
+                  <td><strong>c</strong></td>
+                  <td><strong>r</strong></td>
+                  <td><strong>r</strong></td>
+                </tr>
+                <tr>
+                  <td>Gestión de proyecto</td>
+                  <td>Plan de desarrollo</td>
+                  <td><strong>c</strong></td>
+                  <td><strong>r</strong></td>
+                  <td><strong>r</strong></td>
+                  <td><strong>r</strong></td>
+                </tr>
+                <tr>
+                  <td>Gestión de proyecto</td>
+                  <td>Informe de viabilidad</td>
+                  <td><strong>c</strong></td>
+                  <td><strong>r</strong></td>
+                  <td></td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td>Pruebas</td>
+                  <td>Modelo de prueba</td>
+                  <td></td>
+                  <td><strong>c</strong></td>
+                  <td><strong>r</strong></td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td>Entorno</td>
+                  <td>Marco de Desarrollo</td>
+                  <td><strong>c</strong></td>
+                  <td><strong>r</strong></td>
+                  <td></td>
+                  <td></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      (function () {
+        const navButtons = document.querySelectorAll('.nav-btn');
+        const sections = document.querySelectorAll('.section-panel');
+
+        navButtons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const targetId = btn.getAttribute('data-target');
+
+            navButtons.forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            sections.forEach((sec) => {
+              sec.classList.toggle('active', sec.id === targetId);
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        });
+
+        const cuButtons = document.querySelectorAll('.cu-tab-btn');
+        const cuContents = document.querySelectorAll('.cu-content');
+
+        cuButtons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const cuId = btn.getAttribute('data-cu');
+
+            cuButtons.forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            cuContents.forEach((content) => {
+              content.classList.toggle('active', content.id === cuId);
+            });
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

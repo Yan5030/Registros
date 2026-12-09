@@ -1,0 +1,1696 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prototipos UX/UI (Wireframes) - Sistema de Gestión de Registros Escolares - Escuela N° 301</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+
+    :root {
+      --navy-900: #0f172a;
+      --navy-800: #1e3a8a;
+      --navy-700: #1d4ed8;
+      --slate-bg: #f1f5f9;
+      --card-border: #cbd5e1;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--slate-bg);
+      color: #1e293b;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Wireframe / Blueprint subtle grid background for mockup frames */
+    .mockup-window {
+      background: #ffffff;
+      border: 1.5px solid #94a3b8;
+      border-radius: 0.75rem;
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -6px rgba(15, 23, 42, 0.05);
+      overflow: hidden;
+    }
+
+    .mockup-topbar {
+      background: #e2e8f0;
+      border-bottom: 1px solid #cbd5e1;
+      padding: 0.5rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: #475569;
+    }
+
+    /* Smartphone frame */
+    .phone-frame {
+      width: 375px;
+      max-width: 100%;
+      margin: 0 auto;
+      border: 10px solid #1e293b;
+      border-radius: 2.25rem;
+      background: #f8fafc;
+      box-shadow: 0 20px 35px -10px rgba(15, 23, 42, 0.25);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .phone-notch {
+      width: 130px;
+      height: 20px;
+      background: #1e293b;
+      border-bottom-left-radius: 12px;
+      border-bottom-right-radius: 12px;
+      margin: 0 auto;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 4px;
+    }
+
+    /* Print / PDF Export Mode */
+    @media print {
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+      }
+      #sticky-navbar, .no-print {
+        display: none !important;
+      }
+      .module-section {
+        display: block !important;
+        page-break-after: always;
+        break-after: page;
+        margin-bottom: 2rem !important;
+      }
+      .module-section:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+      .mockup-window {
+        box-shadow: none !important;
+        border: 1px solid #94a3b8 !important;
+      }
+      .phone-frame {
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- BARRA DE NAVEGACIÓN SUPERIOR FIJA -->
+  <header id="sticky-navbar" class="sticky top-0 z-50 bg-slate-900 text-white shadow-lg border-b border-slate-700">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between py-3 gap-3">
+        <!-- Identidad Institucional -->
+        <div class="flex items-center space-x-3">
+          <div class="bg-blue-700 p-2 rounded-lg border border-blue-500 flex items-center justify-center">
+            <i class="fa-solid fa-school text-white text-lg"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-blue-300">Prototipo UX/UI • Craig Larman / UML 2.5</span>
+              <span class="hidden sm:inline-block text-[10px] bg-slate-800 text-slate-300 px-2 py-0.5 rounded border border-slate-600 mono">v1.0 Walkthrough</span>
+            </div>
+            <h1 class="text-sm sm:text-base font-bold leading-tight text-white">Escuela N° 301 Capital Federal — Sistema de Registros Escolares</h1>
+          </div>
+        </div>
+
+        <!-- Acciones Globales -->
+        <div class="flex items-center gap-2">
+          <button onclick="toggleAllView()" id="btn-view-all" class="px-3 py-1.5 rounded-md text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 transition flex items-center gap-1.5">
+            <i class="fa-solid fa-layer-group"></i>
+            <span>Ver Todo Continuo</span>
+          </button>
+          <button onclick="printFullDocument()" class="px-3 py-1.5 rounded-md text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white shadow transition flex items-center gap-1.5">
+            <i class="fa-solid fa-file-pdf"></i>
+            <span>Imprimir / Exportar a PDF</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Pestañas de Navegación entre Módulos -->
+      <nav class="flex overflow-x-auto pb-2 gap-1.5 no-scrollbar" aria-label="Módulos del Prototipo">
+        <button onclick="selectTab('cu01')" id="tab-cu01" class="nav-tab active-tab px-3.5 py-2 rounded-t-md text-xs sm:text-sm font-semibold whitespace-nowrap transition flex items-center gap-2 bg-blue-800 text-white border-b-2 border-amber-400">
+          <span class="bg-blue-950 text-blue-200 px-1.5 py-0.5 rounded text-[11px] mono">CU-01</span>
+          <span>1. Docente (Notas y Asistencia)</span>
+        </button>
+        <button onclick="selectTab('cu02_03')" id="tab-cu02_03" class="nav-tab px-3.5 py-2 rounded-t-md text-xs sm:text-sm font-medium whitespace-nowrap transition flex items-center gap-2 text-slate-300 hover:bg-slate-800 hover:text-white">
+          <span class="bg-slate-800 text-slate-300 px-1.5 py-0.5 rounded text-[11px] mono">CU-02/03</span>
+          <span>2. Secretaría (Validación y Devolución)</span>
+        </button>
+        <button onclick="selectTab('cu04')" id="tab-cu04" class="nav-tab px-3.5 py-2 rounded-t-md text-xs sm:text-sm font-medium whitespace-nowrap transition flex items-center gap-2 text-slate-300 hover:bg-slate-800 hover:text-white">
+          <span class="bg-slate-800 text-slate-300 px-1.5 py-0.5 rounded text-[11px] mono">CU-04</span>
+          <span>3. Emisión de Reportes</span>
+        </button>
+        <button onclick="selectTab('cu05')" id="tab-cu05" class="nav-tab px-3.5 py-2 rounded-t-md text-xs sm:text-sm font-medium whitespace-nowrap transition flex items-center gap-2 text-slate-300 hover:bg-slate-800 hover:text-white">
+          <span class="bg-slate-800 text-slate-300 px-1.5 py-0.5 rounded text-[11px] mono">CU-05</span>
+          <span>4. Dirección (Aprobación Oficial)</span>
+        </button>
+        <button onclick="selectTab('matrix')" id="tab-matrix" class="nav-tab px-3.5 py-2 rounded-t-md text-xs sm:text-sm font-medium whitespace-nowrap transition flex items-center gap-2 text-amber-300 hover:bg-slate-800">
+          <i class="fa-solid fa-clipboard-check"></i>
+          <span>5. Matriz de Validación (Walkthrough)</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- CONTENEDOR PRINCIPAL -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-10">
+
+    <!-- ===================================================================== -->
+    <!-- MÓDULO 1: PROTOTIPO CU-01 - GESTIÓN DEL DOCENTE (PC + MÓVIL)          -->
+    <!-- ===================================================================== -->
+    <section id="sec-cu01" class="module-section space-y-6">
+      <!-- Encabezado de Sección Metodológica -->
+      <div class="bg-white border-l-4 border-blue-800 rounded-r-lg p-4 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 text-xs font-bold bg-blue-100 text-blue-900 rounded mono">CU-01</span>
+            <span class="px-2 py-0.5 text-xs font-bold bg-amber-100 text-amber-900 rounded mono">Valida RN-01</span>
+            <span class="text-xs font-semibold text-slate-500">Actor: Docente de Grado / Materias Especiales</span>
+          </div>
+          <h2 class="text-xl font-bold text-slate-900 mt-1">1. Prototipo CU-01: Gestión de Calificaciones y Asistencias (Diseño Responsivo)</h2>
+          <p class="text-sm text-slate-600 mt-0.5">Simulación interactiva de carga trimestral. Complete los campos faltantes en la fila 5 (<strong>Fernández, Joaquín</strong>) para observar cómo se levanta el bloqueo de <strong>RN-01</strong>.</p>
+        </div>
+        <!-- Selector de Vista Responsiva -->
+        <div class="flex items-center bg-slate-100 p-1 rounded-lg border border-slate-300 self-start md:self-center no-print">
+          <button onclick="setCu01Layout('both')" id="cu01-btn-both" class="px-3 py-1.5 rounded text-xs font-semibold bg-blue-800 text-white shadow-sm">
+            <i class="fa-solid fa-columns mr-1"></i> Lado a Lado
+          </button>
+          <button onclick="setCu01Layout('desktop')" id="cu01-btn-desktop" class="px-3 py-1.5 rounded text-xs font-semibold text-slate-700 hover:bg-slate-200">
+            <i class="fa-solid fa-desktop mr-1"></i> Vista 1A (PC)
+          </button>
+          <button onclick="setCu01Layout('mobile')" id="cu01-btn-mobile" class="px-3 py-1.5 rounded text-xs font-semibold text-slate-700 hover:bg-slate-200">
+            <i class="fa-solid fa-mobile-screen mr-1"></i> Vista 1B (Móvil)
+          </button>
+        </div>
+      </div>
+
+      <!-- Contenedor Grid Responsivo 1A y 1B -->
+      <div id="cu01-grid" class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+
+        <!-- VISTA 1A: ESCRITORIO / PC (8 columnas en modo lado a lado) -->
+        <div id="view-1a" class="xl:col-span-8 mockup-window">
+          <div class="mockup-topbar">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-red-400"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+              <span class="font-semibold text-slate-700 ml-2">Vista 1A — Escritorio / PC (1280px)</span>
+            </div>
+            <span class="mono text-[11px] bg-white px-2 py-0.5 rounded border border-slate-300">escuela301.bue.edu.ar/docente/planilla</span>
+          </div>
+
+          <!-- Header Interno de la App -->
+          <div class="bg-blue-950 text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-full bg-blue-800 border border-blue-500 flex items-center justify-center font-bold text-sm">LG</div>
+              <div>
+                <p class="text-xs text-blue-300">Escuela N° 301 D.E. 12 • Turno Mañana</p>
+                <p class="text-sm font-bold">Prof. Laura Gómez <span class="font-normal text-blue-200">— Docente de Grado</span></p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="bg-blue-900/80 border border-blue-700 rounded px-2.5 py-1">
+                <label class="block text-[10px] uppercase text-blue-300 font-semibold">Período Trimestral</label>
+                <select class="bg-transparent text-xs font-bold text-white focus:outline-none">
+                  <option class="text-slate-900" selected>1° Trimestre 2026</option>
+                  <option class="text-slate-900">2° Trimestre 2026</option>
+                  <option class="text-slate-900">3° Trimestre 2026</option>
+                </select>
+              </div>
+              <div class="bg-blue-900/80 border border-blue-700 rounded px-2.5 py-1">
+                <label class="block text-[10px] uppercase text-blue-300 font-semibold">Grado / Área Curricular</label>
+                <select class="bg-transparent text-xs font-bold text-white focus:outline-none">
+                  <option class="text-slate-900" selected>5° Grado "A" — Matemática</option>
+                  <option class="text-slate-900">5° Grado "A" — Prácticas del Lenguaje</option>
+                  <option class="text-slate-900">5° Grado "A" — Ciencias Naturales</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cuerpo de la Planilla -->
+          <div class="p-5 space-y-4">
+            <!-- Estado y Barra de Acción Rápida -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-semibold text-slate-500">Estado de Planilla:</span>
+                <span id="cu01-status-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-300">
+                  <i class="fa-solid fa-pen-to-square mr-1"></i> En Borrador (Incompleta)
+                </span>
+              </div>
+              <button onclick="autoCompleteRow5()" id="btn-simulate-fix" class="no-print text-xs font-semibold px-3 py-1 rounded bg-indigo-50 text-indigo-700 border border-indigo-300 hover:bg-indigo-100 transition">
+                <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Simular carga de datos faltantes (Fila 5)
+              </button>
+            </div>
+
+            <!-- BANNER DE ADVERTENCIA RN-01 -->
+            <div id="rn01-banner-pc" class="bg-red-50 border-l-4 border-red-600 p-3.5 rounded-r-md flex items-start gap-3">
+              <i class="fa-solid fa-triangle-exclamation text-red-600 text-lg mt-0.5"></i>
+              <div class="text-xs sm:text-sm text-red-900">
+                <p class="font-bold">Atención (RN-01): Faltan completar datos obligatorios en 1 alumno antes de cerrar y enviar la planilla.</p>
+                <p class="text-red-700 mt-0.5">Regla de Negocio RN-01: Todos los alumnos de la nómina deben registrar nota cuantitativa, concepto cualitativo, asistencias y observación pedagógica.</p>
+              </div>
+            </div>
+
+            <!-- BANNER DE ÉXITO CUANDO SE COMPLETA RN-01 -->
+            <div id="rn01-success-pc" class="hidden bg-emerald-50 border-l-4 border-emerald-600 p-3.5 rounded-r-md flex items-start gap-3">
+              <i class="fa-solid fa-circle-check text-emerald-600 text-lg mt-0.5"></i>
+              <div class="text-xs sm:text-sm text-emerald-900">
+                <p class="font-bold">Validación RN-01 Superada: 100% de los registros de la nómina están completos.</p>
+                <p class="text-emerald-700 mt-0.5">El botón "Cerrar y Enviar Planilla" se encuentra habilitado para su remisión a Secretaría.</p>
+              </div>
+            </div>
+
+            <!-- Tabla Estandarizada de Alumnos -->
+            <div class="overflow-x-auto border border-slate-300 rounded-lg">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-slate-800 text-white">
+                    <th class="py-2.5 px-2.5 font-semibold w-10 text-center">N°</th>
+                    <th class="py-2.5 px-3 font-semibold min-w-[145px]">Apellido y Nombre</th>
+                    <th class="py-2.5 px-2.5 font-semibold w-24 text-center">Nota (1-10)</th>
+                    <th class="py-2.5 px-2.5 font-semibold w-32">Concepto Cualitativo</th>
+                    <th class="py-2.5 px-2.5 font-semibold w-28 text-center">Asist. / Inasist.</th>
+                    <th class="py-2.5 px-3 font-semibold min-w-[180px]">Observaciones Pedagógicas</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200">
+                  <!-- Fila 1 -->
+                  <tr class="hover:bg-slate-50">
+                    <td class="py-2 px-2.5 text-center font-semibold text-slate-600">1</td>
+                    <td class="py-2 px-3 font-semibold text-slate-900">Álvarez, Mateo</td>
+                    <td class="py-2 px-2.5 text-center">
+                      <input type="number" min="1" max="10" value="9" class="w-14 text-center font-bold border border-slate-300 rounded py-1 bg-white">
+                    </td>
+                    <td class="py-2 px-2.5">
+                      <select class="w-full border border-slate-300 rounded py-1 px-1.5 bg-emerald-50 text-emerald-900 font-semibold">
+                        <option selected>Logrado</option>
+                        <option>En Proceso</option>
+                        <option>Pendiente</option>
+                      </select>
+                    </td>
+                    <td class="py-2 px-2.5 text-center">
+                      <div class="inline-flex items-center gap-1">
+                        <input type="number" value="44" class="w-11 text-center border border-slate-300 rounded py-1">
+                        <span class="text-slate-400">/</span>
+                        <input type="number" value="1" class="w-10 text-center border border-slate-300 rounded py-1">
+                      </div>
+                    </td>
+                    <td class="py-2 px-3">
+                      <input type="text" value="Excelente resolución de situaciones problemáticas." class="w-full border border-slate-300 rounded py-1 px-2 text-slate-700">
+                    </td>
+                  </tr>
+
+                  <!-- Fila 2 -->
+                  <tr class="hover:bg-slate-50">
+                    <td class="py-2 px-2.5 text-center font-semibold text-slate-600">2</td>
+                    <td class="py-2 px-3 font-semibold text-slate-900">Benítez, Sofía</td>
+                    <td class="py-2 px-2.5 text-center">
+                      <input type="number" min="1" max="10" value="8" class="w-14 text-center font-bold border border-slate-300 rounded py-1 bg-white">
+                    </td>
+                    <td class="py-2 px-2.5">
+                      <select class="w-full border border-slate-300 rounded py-1 px-1.5 bg-emerald-50 text-emerald-900 font-semibold">
+                        <option selected>Logrado</option>
+                        <option>En Proceso</option>
+                        <option>Pendiente</option>
+                      </select>
+                    </td>
+                    <td class="py-2 px-2.5 text-center">
+                      <div class="inline-flex items-center gap-1">
+                        <input type="number" value="43" class="w-11 text-center border border-slate-300 rounded py-1">
+                        <span class="text-slate-400">/</span>
+                        <input type="number" value="2" class="w-10 text-center border border-slate-300 rounded py-1">
+                      </div>
+                    </td>
+                    <td class="py-2 px-3">
+                      <input type="text" value="Participa activamente y fundamenta procedimientos." class="w-full border border-slate-300 rounded py-1 px-2 text-slate-700">
+                    </td>
+                  </tr>
+
+                  <!-- Fila 3 -->
+                  <tr class="hover:bg-slate-50">
+                    <td class="py-2 px-2.5 text-center font-semibold text-slate-600">3</td>
+                    <td class="py-2 px-3 font-semibold text-slate-900">Castro, Valentín</td>
+                    <td class="py-2 px-2.5 text-center">
+                      <input type="number" min="1" max="10" value="6" class="w-14 text-center font-bold border border-slate-300 rounded py-1 bg-white">
+                    </td>
+                    <td class="py-2 px-2.5">
+                      <select class="w-full border border-slate-300 rounded py-1 px-1.5 bg-amber-50 text-amber-900 font-semibold">
+                        <option>Logrado</option>
+                        <option selected>En Proceso</option>
+                        <option>Pendiente</option>
+                      </select>
+                    </td>
+                    <td class="py-2 px-2.5 text-center">
+                      <div class="inline-flex items-center gap-1">
+                        <input type="number" value="40" class="w-11 text-center border border-slate-300 rounded py-1">
+                        <span class="text-slate-400">/</span>
+                        <input type="number" value="5" class="w-10 text-center border border-slate-300 rounded py-1">
+                      </div>
+                    </td>
+                    <td class="py-2 px-3">
+                      <input type="text" value="Requiere acompañamiento en operaciones con fracciones." class="w-full border border-slate-300 rounded py-1 px-2 text-slate-700">
+                    </td>
+                  </tr>
+
+                  <!-- Fila 4 -->
+                  <tr class="hover:bg-slate-50">
+                    <td class="py-2 px-2.5 text-center font-semibold text-slate-600">4</td>
+                    <td class="py-2 px-3 font-semibold text-slate-900">Domínguez, Martina</td>
+                    <td class="py-2 px-2.5 text-center">
+                      <input type="number" min="1" max="10" value="10" class="w-14 text-center font-bold border border-slate-300 rounded py-1 bg-white">
+                    </td>
+                    <td class="py-2 px-2.5">
+                      <select class="w-full border border-slate-300 rounded py-1 px-1.5 bg-emerald-50 text-emerald-900 font-semibold">
+                        <option selected>Logrado</option>
+                        <option>En Proceso</option>
+                        <option>Pendiente</option>
+                      </select>
+                    </td>
+                    <td class="py-2 px-2.5 text-center">
+                      <div class="inline-flex items-center gap-1">
+                        <input type="number" value="45" class="w-11 text-center border border-slate-300 rounded py-1">
+                        <span class="text-slate-400">/</span>
+                        <input type="number" value="0" class="w-10 text-center border border-slate-300 rounded py-1">
+                      </div>
+                    </td>
+                    <td class="py-2 px-3">
+                      <input type="text" value="Desempeño sobresaliente y asistencia perfecta." class="w-full border border-slate-300 rounded py-1 px-2 text-slate-700">
+                    </td>
+                  </tr>
+
+                  <!-- FILA 5: INCOMPLETA RESALTADA EN ROJO (RN-01) -->
+                  <tr id="row-5-pc" class="bg-red-50/90 outline outline-2 outline-red-500">
+                    <td class="py-2.5 px-2.5 text-center font-bold text-red-700">5</td>
+                    <td class="py-2.5 px-3 font-bold text-red-950">
+                      Fernández, Joaquín
+                      <span id="row-5-tag" class="block text-[10px] font-semibold text-red-600"><i class="fa-solid fa-circle-exclamation"></i> Campos obligatorios faltantes</span>
+                    </td>
+                    <td class="py-2.5 px-2.5 text-center">
+                      <input type="number" id="input-nota-5" min="1" max="10" value="7" oninput="validateCu01()" class="w-14 text-center font-bold border-2 border-slate-400 rounded py-1 bg-white">
+                    </td>
+                    <td class="py-2.5 px-2.5">
+                      <select id="input-concepto-5" onchange="validateCu01()" class="w-full border-2 border-red-500 rounded py-1 px-1.5 bg-red-100 text-red-900 font-semibold">
+                        <option value="" selected>-- Seleccionar --</option>
+                        <option value="Logrado">Logrado</option>
+                        <option value="En Proceso">En Proceso</option>
+                        <option value="Pendiente">Pendiente</option>
+                      </select>
+                    </td>
+                    <td class="py-2.5 px-2.5 text-center">
+                      <div class="inline-flex items-center gap-1">
+                        <input type="number" value="41" class="w-11 text-center border border-slate-300 rounded py-1 bg-white">
+                        <span class="text-slate-400">/</span>
+                        <input type="number" value="4" class="w-10 text-center border border-slate-300 rounded py-1 bg-white">
+                      </div>
+                    </td>
+                    <td class="py-2.5 px-3">
+                      <input type="text" id="input-obs-5" oninput="validateCu01()" placeholder="Obligatorio completar observación..." class="w-full border-2 border-red-500 rounded py-1 px-2 bg-red-100/70 placeholder-red-500 text-slate-900">
+                    </td>
+                  </tr>
+
+                  <!-- Fila 6 -->
+                  <tr class="hover:bg-slate-50">
+                    <td class="py-2 px-2.5 text-center font-semibold text-slate-600">6</td>
+                    <td class="py-2 px-3 font-semibold text-slate-900">Giménez, Camila</td>
+                    <td class="py-2 px-2.5 text-center">
+                      <input type="number" min="1" max="10" value="8" class="w-14 text-center font-bold border border-slate-300 rounded py-1 bg-white">
+                    </td>
+                    <td class="py-2 px-2.5">
+                      <select class="w-full border border-slate-300 rounded py-1 px-1.5 bg-emerald-50 text-emerald-900 font-semibold">
+                        <option selected>Logrado</option>
+                        <option>En Proceso</option>
+                        <option>Pendiente</option>
+                      </select>
+                    </td>
+                    <td class="py-2 px-2.5 text-center">
+                      <div class="inline-flex items-center gap-1">
+                        <input type="number" value="42" class="w-11 text-center border border-slate-300 rounded py-1">
+                        <span class="text-slate-400">/</span>
+                        <input type="number" value="3" class="w-10 text-center border border-slate-300 rounded py-1">
+                      </div>
+                    </td>
+                    <td class="py-2 px-3">
+                      <input type="text" value="Buen dominio del cálculo mental y geometría." class="w-full border border-slate-300 rounded py-1 px-2 text-slate-700">
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Botones Inferiores -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-200">
+              <span class="text-xs text-slate-500"><i class="fa-regular fa-clock mr-1"></i> Último autoguardado: Hoy 14:22 hs</span>
+              <div class="flex items-center gap-3">
+                <button onclick="showToast('Borrador parcial guardado correctamente (Estado: En borrador).')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white border border-slate-400 text-slate-800 hover:bg-slate-100 transition">
+                  <i class="fa-regular fa-floppy-disk mr-1.5"></i> Guardar Borrador
+                </button>
+                <button id="btn-submit-cu01" disabled onclick="submitPlanillaCu01()" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-slate-300 text-slate-500 cursor-not-allowed transition flex items-center gap-1.5" title="Bloqueado por RN-01 hasta completar todos los registros">
+                  <i id="icon-submit-cu01" class="fa-solid fa-lock"></i>
+                  <span>Cerrar y Enviar Planilla</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- VISTA 1B: SMARTPHONE / MÓVIL (4 columnas en modo lado a lado) -->
+        <div id="view-1b" class="xl:col-span-4 flex flex-col items-center">
+          <div class="text-xs font-bold text-slate-600 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+            <i class="fa-solid fa-mobile-screen-button text-blue-800"></i>
+            <span>Vista 1B — Smartphone Responsivo (375px)</span>
+          </div>
+
+          <div class="phone-frame">
+            <div class="bg-blue-950 text-white pb-3">
+              <div class="phone-notch"></div>
+              <div class="px-4 pt-2 flex items-center justify-between text-[11px] text-blue-200">
+                <span>14:25</span>
+                <span><i class="fa-solid fa-wifi mr-1"></i><i class="fa-solid fa-battery-three-quarters"></i></span>
+              </div>
+              <div class="px-4 pt-2">
+                <p class="text-[11px] text-blue-300 font-semibold">Escuela N° 301 • Carga Móvil</p>
+                <h3 class="text-sm font-bold">5° Grado "A" — Matemática</h3>
+                <p class="text-[11px] text-blue-200">1° Trimestre 2026 • Prof. L. Gómez</p>
+              </div>
+            </div>
+
+            <!-- Contenido Móvil con Tarjetas Apiladas -->
+            <div class="p-3 space-y-3 max-h-[540px] overflow-y-auto bg-slate-100">
+              <!-- Alerta RN-01 Móvil -->
+              <div id="rn01-banner-mobile" class="bg-red-50 border border-red-400 rounded-lg p-2.5 text-[11px] text-red-900 flex items-start gap-2">
+                <i class="fa-solid fa-triangle-exclamation text-red-600 mt-0.5"></i>
+                <div>
+                  <span class="font-bold">RN-01:</span> Falta completar 1 alumno para habilitar el envío.
+                </div>
+              </div>
+
+              <!-- Tarjeta Alumno 1 (Compacta) -->
+              <div class="bg-white rounded-lg border border-slate-300 p-3 shadow-sm space-y-2">
+                <div class="flex justify-between items-center border-b border-slate-100 pb-1.5">
+                  <span class="text-xs font-bold text-slate-900">1. Álvarez, Mateo</span>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">Completo</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2 text-xs">
+                  <div>
+                    <label class="block text-[10px] text-slate-500 font-semibold">Nota (1-10)</label>
+                    <input type="text" readonly value="9" class="w-full mt-0.5 px-2.5 py-1.5 border border-slate-300 rounded font-bold text-center bg-slate-50">
+                  </div>
+                  <div>
+                    <label class="block text-[10px] text-slate-500 font-semibold">Concepto</label>
+                    <div class="mt-0.5 px-2.5 py-1.5 border border-emerald-300 rounded bg-emerald-50 text-emerald-900 font-semibold text-center">Logrado</div>
+                  </div>
+                </div>
+                <div class="text-[11px] text-slate-600 bg-slate-50 p-2 rounded border border-slate-200">
+                  <span class="font-semibold">Asist:</span> 44 P / 1 A • <span class="italic">"Excelente resolución..."</span>
+                </div>
+              </div>
+
+              <!-- Tarjeta Alumno 5 (Incompleta - Destacada en Rojo) -->
+              <div id="mobile-card-5" class="bg-red-50 rounded-lg border-2 border-red-500 p-3 shadow-sm space-y-2.5">
+                <div class="flex justify-between items-center border-b border-red-200 pb-1.5">
+                  <span class="text-xs font-bold text-red-950">5. Fernández, Joaquín</span>
+                  <span id="mobile-card-5-badge" class="text-[10px] font-bold px-2 py-0.5 rounded bg-red-600 text-white">Incompleto</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2 text-xs">
+                  <div>
+                    <label class="block text-[10px] text-red-800 font-semibold">Nota (1-10)</label>
+                    <input type="number" value="7" readonly class="w-full mt-0.5 px-2.5 py-2 border border-slate-400 rounded font-bold text-center bg-white">
+                  </div>
+                  <div>
+                    <label class="block text-[10px] text-red-800 font-semibold">Concepto *</label>
+                    <div id="mobile-concepto-5" class="mt-0.5 px-2 py-2 border-2 border-red-500 rounded bg-red-100 text-red-800 font-bold text-center text-[11px]">Seleccionar...</div>
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-[10px] text-red-800 font-semibold">Observación Pedagógica *</label>
+                  <div id="mobile-obs-5" class="mt-0.5 px-2.5 py-2 border-2 border-red-500 rounded bg-red-100 text-red-700 text-[11px]">Campo obligatorio vacío</div>
+                </div>
+              </div>
+
+              <!-- Tarjeta Alumno 6 -->
+              <div class="bg-white rounded-lg border border-slate-300 p-3 shadow-sm">
+                <div class="flex justify-between items-center">
+                  <span class="text-xs font-bold text-slate-900">6. Giménez, Camila</span>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">Nota: 8 • Logrado</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Barra Inferior Táctil Fija en Smartphone -->
+            <div class="bg-white border-t border-slate-300 p-3 grid grid-cols-2 gap-2">
+              <button onclick="showToast('Borrador guardado desde dispositivo móvil.')" class="py-2.5 px-2 rounded-lg border border-slate-400 text-slate-800 font-bold text-xs text-center">
+                Guardar Borrador
+              </button>
+              <button id="btn-submit-mobile" disabled onclick="submitPlanillaCu01()" class="py-2.5 px-2 rounded-lg bg-slate-300 text-slate-500 font-bold text-xs text-center cursor-not-allowed">
+                <i class="fa-solid fa-lock mr-1"></i> Enviar Planilla
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MÓDULO 2: PROTOTIPO CU-02 Y CU-03 - PANEL DE SECRETARÍA               -->
+    <!-- ===================================================================== -->
+    <section id="sec-cu02_03" class="module-section space-y-6">
+      <div class="bg-white border-l-4 border-indigo-700 rounded-r-lg p-4 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 text-xs font-bold bg-indigo-100 text-indigo-900 rounded mono">CU-02</span>
+            <span class="px-2 py-0.5 text-xs font-bold bg-rose-100 text-rose-900 rounded mono">CU-03 &lt;&lt;extend&gt;&gt;</span>
+            <span class="px-2 py-0.5 text-xs font-bold bg-amber-100 text-amber-900 rounded mono">Valida RN-03</span>
+            <span class="text-xs font-semibold text-slate-500">Actor: Personal de Secretaría</span>
+          </div>
+          <h2 class="text-xl font-bold text-slate-900 mt-1">2. Prototipo CU-02 y CU-03: Panel de Secretaría (Validación y Devolución)</h2>
+          <p class="text-sm text-slate-600 mt-0.5">Flujo conectado entre el <strong>Tablero Administrativo (Vista 2A)</strong> y la <strong>Auditoría con Devolución Obligatoria RN-03 (Vista 2B)</strong>.</p>
+        </div>
+        <div class="flex items-center bg-slate-100 p-1 rounded-lg border border-slate-300 self-start md:self-center no-print">
+          <button onclick="setCu02View('both')" id="cu02-btn-both" class="px-3 py-1.5 rounded text-xs font-semibold bg-indigo-800 text-white">Ambas Vistas</button>
+          <button onclick="setCu02View('2a')" id="cu02-btn-2a" class="px-3 py-1.5 rounded text-xs font-semibold text-slate-700 hover:bg-slate-200">Vista 2A (Tablero)</button>
+          <button onclick="setCu02View('2b')" id="cu02-btn-2b" class="px-3 py-1.5 rounded text-xs font-semibold text-slate-700 hover:bg-slate-200">Vista 2B (Auditoría)</button>
+        </div>
+      </div>
+
+      <!-- VISTA 2A: TABLERO DE CONTROL ADMINISTRATIVO (DASHBOARD CU-02) -->
+      <div id="view-2a" class="mockup-window">
+        <div class="mockup-topbar">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-red-400"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+            <span class="font-semibold text-slate-700 ml-2">Vista 2A — Tablero de Control Administrativo (Dashboard - CU-02)</span>
+          </div>
+          <span class="mono text-[11px] bg-white px-2 py-0.5 rounded border border-slate-300">Sra. Marta Ríos • Secretaría Escolar</span>
+        </div>
+
+        <div class="p-5 space-y-5">
+          <!-- 5 Tarjetas Métricas Superiores -->
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+            <div class="bg-slate-50 border border-slate-300 rounded-lg p-3.5">
+              <p class="text-xs font-semibold text-slate-500 uppercase">Total Planillas</p>
+              <p class="text-2xl font-extrabold text-slate-900 mt-1">18</p>
+              <p class="text-[11px] text-slate-500 mt-0.5">1° Trimestre 2026</p>
+            </div>
+            <div class="bg-emerald-50 border border-emerald-300 rounded-lg p-3.5">
+              <p class="text-xs font-semibold text-emerald-800 uppercase">Validadas</p>
+              <p class="text-2xl font-extrabold text-emerald-700 mt-1">14</p>
+              <p class="text-[11px] text-emerald-700 mt-0.5">77.8% del total</p>
+            </div>
+            <div class="bg-blue-50 border border-blue-300 rounded-lg p-3.5">
+              <p class="text-xs font-semibold text-blue-800 uppercase">Enviadas Pendientes</p>
+              <p class="text-2xl font-extrabold text-blue-700 mt-1">2</p>
+              <p class="text-[11px] text-blue-700 mt-0.5">Requieren auditoría</p>
+            </div>
+            <div class="bg-rose-50 border border-rose-300 rounded-lg p-3.5">
+              <p class="text-xs font-semibold text-rose-800 uppercase">Devueltas</p>
+              <p class="text-2xl font-extrabold text-rose-700 mt-1">1</p>
+              <p class="text-[11px] text-rose-700 mt-0.5">En corrección (RN-03)</p>
+            </div>
+            <div class="bg-amber-50 border border-amber-300 rounded-lg p-3.5 col-span-2 sm:col-span-1">
+              <p class="text-xs font-semibold text-amber-800 uppercase">En Borrador</p>
+              <p class="text-2xl font-extrabold text-amber-700 mt-1">1</p>
+              <p class="text-[11px] text-amber-700 mt-0.5">En carga docente</p>
+            </div>
+          </div>
+
+          <!-- Tabla General de Grados y Materias Especiales -->
+          <div class="overflow-x-auto border border-slate-300 rounded-lg">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-800 text-white">
+                  <th class="py-2.5 px-3 font-semibold">Grado / Área Curricular</th>
+                  <th class="py-2.5 px-3 font-semibold">Docente Titular</th>
+                  <th class="py-2.5 px-3 font-semibold">Fecha de Envío</th>
+                  <th class="py-2.5 px-3 font-semibold">Estado</th>
+                  <th class="py-2.5 px-3 font-semibold text-right">Acción Administrativa</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr class="hover:bg-slate-50">
+                  <td class="py-2.5 px-3 font-bold text-slate-900">1° Grado "A" — Áreas Integradas</td>
+                  <td class="py-2.5 px-3 text-slate-700">Prof. Carolina Méndez</td>
+                  <td class="py-2.5 px-3 text-slate-600 mono">12/05/2026 10:15</td>
+                  <td class="py-2.5 px-3"><span class="px-2.5 py-0.5 rounded-full font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">Validada</span></td>
+                  <td class="py-2.5 px-3 text-right">
+                    <button onclick="showToast('Planilla 1° Grado A ya validada y consolidada.')" class="px-3 py-1 rounded border border-slate-300 text-slate-600 hover:bg-slate-100 font-semibold">Ver Consolidado</button>
+                  </td>
+                </tr>
+                <tr class="bg-blue-50/60 hover:bg-blue-50">
+                  <td class="py-2.5 px-3 font-bold text-blue-950">4° Grado "B" — Ciencias Sociales</td>
+                  <td class="py-2.5 px-3 text-slate-800 font-medium">Prof. Marcos Pereyra</td>
+                  <td class="py-2.5 px-3 text-slate-700 mono">14/05/2026 09:40</td>
+                  <td class="py-2.5 px-3"><span class="px-2.5 py-0.5 rounded-full font-bold bg-blue-100 text-blue-800 border border-blue-300">Enviada</span></td>
+                  <td class="py-2.5 px-3 text-right">
+                    <button onclick="scrollToView2B()" class="px-3 py-1 rounded bg-indigo-700 text-white hover:bg-indigo-600 font-bold shadow-sm">
+                      <i class="fa-solid fa-magnifying-glass mr-1"></i> Auditar / Revisar
+                    </button>
+                  </td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="py-2.5 px-3 font-bold text-slate-900">5° Grado "A" — Matemática</td>
+                  <td class="py-2.5 px-3 text-slate-700">Prof. Laura Gómez</td>
+                  <td class="py-2.5 px-3 text-slate-400 italic">Sin envío definitivo</td>
+                  <td class="py-2.5 px-3"><span class="px-2.5 py-0.5 rounded-full font-bold bg-amber-100 text-amber-800 border border-amber-300">En Borrador</span></td>
+                  <td class="py-2.5 px-3 text-right">
+                    <span class="text-slate-400 italic">Aguardando cierre docente</span>
+                  </td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="py-2.5 px-3 font-bold text-slate-900">6° Grado "B" — Prácticas del Lenguaje</td>
+                  <td class="py-2.5 px-3 text-slate-700">Prof. Esteban Salgado</td>
+                  <td class="py-2.5 px-3 text-slate-700 mono">14/05/2026 11:05</td>
+                  <td class="py-2.5 px-3"><span class="px-2.5 py-0.5 rounded-full font-bold bg-blue-100 text-blue-800 border border-blue-300">Enviada</span></td>
+                  <td class="py-2.5 px-3 text-right">
+                    <button onclick="scrollToView2B()" class="px-3 py-1 rounded bg-indigo-700 text-white hover:bg-indigo-600 font-bold shadow-sm">
+                      <i class="fa-solid fa-magnifying-glass mr-1"></i> Auditar / Revisar
+                    </button>
+                  </td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="py-2.5 px-3 font-bold text-slate-900">Educación Física (1° a 7° Grado)</td>
+                  <td class="py-2.5 px-3 text-slate-700">Prof. Diego Villalba</td>
+                  <td class="py-2.5 px-3 text-slate-600 mono">13/05/2026 16:20</td>
+                  <td class="py-2.5 px-3"><span class="px-2.5 py-0.5 rounded-full font-bold bg-rose-100 text-rose-800 border border-rose-300">Devuelta</span></td>
+                  <td class="py-2.5 px-3 text-right">
+                    <button onclick="showToast('Observación enviada al Prof. Villalba el 13/05.')" class="px-3 py-1 rounded border border-rose-300 text-rose-700 hover:bg-rose-50 font-semibold">Ver Observación</button>
+                  </td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="py-2.5 px-3 font-bold text-slate-900">Inglés — Lengua Extranjera (4° a 7°)</td>
+                  <td class="py-2.5 px-3 text-slate-700">Prof. Natalia Ferreyra</td>
+                  <td class="py-2.5 px-3 text-slate-600 mono">11/05/2026 15:10</td>
+                  <td class="py-2.5 px-3"><span class="px-2.5 py-0.5 rounded-full font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">Validada</span></td>
+                  <td class="py-2.5 px-3 text-right">
+                    <button onclick="showToast('Planilla Inglés validada.')" class="px-3 py-1 rounded border border-slate-300 text-slate-600 hover:bg-slate-100 font-semibold">Ver Consolidado</button>
+                  </td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="py-2.5 px-3 font-bold text-slate-900">Educación Musical (1° a 7° Grado)</td>
+                  <td class="py-2.5 px-3 text-slate-700">Prof. Julián Acosta</td>
+                  <td class="py-2.5 px-3 text-slate-600 mono">12/05/2026 12:00</td>
+                  <td class="py-2.5 px-3"><span class="px-2.5 py-0.5 rounded-full font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">Validada</span></td>
+                  <td class="py-2.5 px-3 text-right">
+                    <button onclick="showToast('Planilla Educación Musical validada.')" class="px-3 py-1 rounded border border-slate-300 text-slate-600 hover:bg-slate-100 font-semibold">Ver Consolidado</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- VISTA 2B: DETALLE DE AUDITORÍA Y FLUJO DE DEVOLUCIÓN (CU-02 + CU-03) -->
+      <div id="view-2b" class="mockup-window">
+        <div class="mockup-topbar">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-red-400"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+            <span class="font-semibold text-slate-700 ml-2">Vista 2B — Detalle de Auditoría y Flujo de Devolución (CU-02 + CU-03)</span>
+          </div>
+          <span class="mono text-[11px] bg-indigo-100 text-indigo-900 px-2 py-0.5 rounded font-bold">Solo Lectura • Auditoría</span>
+        </div>
+
+        <div class="p-5 space-y-4">
+          <!-- Cabecera de Planilla Auditada + Cálculos Automáticos del Sistema -->
+          <div class="bg-slate-50 border border-slate-300 rounded-lg p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-indigo-700">Planilla en Revisión Administrativa</span>
+              <h3 class="text-lg font-bold text-slate-900">4° Grado "B" — Ciencias Sociales <span class="text-sm font-normal text-slate-600">(Prof. Marcos Pereyra)</span></h3>
+              <p class="text-xs text-slate-500 mt-0.5">Enviada el 14/05/2026 a las 09:40 hs • 24 alumnos matriculados</p>
+            </div>
+            <!-- Resumen Automático Calculado (CU-02) -->
+            <div class="flex flex-wrap gap-3">
+              <div class="bg-white border border-slate-300 rounded-md px-3.5 py-2 text-center">
+                <span class="block text-[10px] font-bold uppercase text-slate-500">Promedio General</span>
+                <span class="text-lg font-extrabold text-blue-900">7.83</span>
+              </div>
+              <div class="bg-white border border-slate-300 rounded-md px-3.5 py-2 text-center">
+                <span class="block text-[10px] font-bold uppercase text-slate-500">Asistencia Media</span>
+                <span class="text-lg font-extrabold text-emerald-700">94.5%</span>
+              </div>
+              <div class="bg-rose-50 border border-rose-300 rounded-md px-3.5 py-2 text-center">
+                <span class="block text-[10px] font-bold uppercase text-rose-700">Alertas Coherencia</span>
+                <span class="text-lg font-extrabold text-rose-700">1 detectada</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tabla de Solo Lectura con Fila Destacada por Inconsistencia -->
+          <div class="overflow-x-auto border border-slate-300 rounded-lg">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-800 text-white">
+                  <th class="py-2 px-3 w-10 text-center">N°</th>
+                  <th class="py-2 px-3">Apellido y Nombre</th>
+                  <th class="py-2 px-3 text-center">Nota Cargada</th>
+                  <th class="py-2 px-3">Concepto Cualitativo</th>
+                  <th class="py-2 px-3 text-center">Asistencia</th>
+                  <th class="py-2 px-3">Observaciones Pedagógicas</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr>
+                  <td class="py-2 px-3 text-center text-slate-600">1</td>
+                  <td class="py-2 px-3 font-semibold">Acosta, Lucía</td>
+                  <td class="py-2 px-3 text-center font-bold">9</td>
+                  <td class="py-2 px-3"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold">Logrado</span></td>
+                  <td class="py-2 px-3 text-center">97.7% (44/45)</td>
+                  <td class="py-2 px-3 text-slate-600">Excelente comprensión de cartografía urbana.</td>
+                </tr>
+                <!-- FILA CON INCONSISTENCIA DETECTADA -->
+                <tr class="bg-rose-50 outline outline-2 outline-rose-500">
+                  <td class="py-2.5 px-3 text-center font-bold text-rose-700">2</td>
+                  <td class="py-2.5 px-3 font-bold text-rose-950">
+                    Pérez, Juan
+                    <span class="block text-[10px] font-bold text-rose-700"><i class="fa-solid fa-triangle-exclamation"></i> Inconsistencia Nota vs. Concepto</span>
+                  </td>
+                  <td class="py-2.5 px-3 text-center font-extrabold text-rose-700 text-sm">4</td>
+                  <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 border border-rose-500 font-bold">Logrado</span></td>
+                  <td class="py-2.5 px-3 text-center">88.8% (40/45)</td>
+                  <td class="py-2.5 px-3 text-slate-800">Debe reforzar contenidos de circuitos productivos.</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3 text-center text-slate-600">3</td>
+                  <td class="py-2 px-3 font-semibold">Rojas, Martina</td>
+                  <td class="py-2 px-3 text-center font-bold">8</td>
+                  <td class="py-2 px-3"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold">Logrado</span></td>
+                  <td class="py-2 px-3 text-center">95.5% (43/45)</td>
+                  <td class="py-2 px-3 text-slate-600">Muy buena exposición oral grupal.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Botones de Decisión (CU-02 vs CU-03) -->
+          <div class="flex flex-wrap items-center justify-end gap-3 pt-2">
+            <button onclick="showToast('Planilla validada y consolidada (CU-02).')" class="px-4 py-2.5 rounded-lg text-xs sm:text-sm font-bold bg-emerald-700 hover:bg-emerald-600 text-white shadow flex items-center gap-2">
+              <i class="fa-solid fa-circle-check"></i>
+              <span>Validar Planilla (CU-02)</span>
+            </button>
+            <button onclick="toggleRejectPanel()" class="px-4 py-2.5 rounded-lg text-xs sm:text-sm font-bold bg-rose-700 hover:bg-rose-600 text-white shadow flex items-center gap-2">
+              <i class="fa-solid fa-rotate-left"></i>
+              <span>Devolver para Corrección (CU-03)</span>
+            </button>
+          </div>
+
+          <!-- COMPONENTE DESPLEGABLE OBLIGATORIO (RN-03) VISIBLE POR DEFECTO -->
+          <div id="reject-panel-rn03" class="bg-rose-50 border-2 border-rose-400 rounded-xl p-4 space-y-3 shadow-inner">
+            <div class="flex items-center justify-between border-b border-rose-200 pb-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 bg-rose-700 text-white text-[11px] font-bold rounded mono">CU-03 • RN-03</span>
+                <h4 class="text-sm font-bold text-rose-950">Devolución de Planilla con Observaciones Obligatorias</h4>
+              </div>
+              <span class="text-xs font-semibold text-rose-700">Destino: Prof. Marcos Pereyra</span>
+            </div>
+            <div>
+              <label for="obs-rechazo" class="block text-xs font-bold text-rose-900 mb-1">
+                Motivo de rechazo / Observaciones para el docente <span class="text-red-600">* (Campo Obligatorio - RN-03)</span>
+              </label>
+              <textarea id="obs-rechazo" rows="2" class="w-full rounded-lg border-2 border-rose-300 bg-white p-2.5 text-xs sm:text-sm text-slate-900 font-medium focus:outline-none focus:border-rose-600">Revisar inconsistencia en alumno Pérez, Juan: nota numérica 4 no coincide con concepto "Logrado".</textarea>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <p class="text-[11px] text-rose-800"><i class="fa-solid fa-bell mr-1"></i> Al confirmar, el estado cambiará a <strong>"Devuelta para corrección"</strong> y se desbloqueará la edición para el docente.</p>
+              <button onclick="confirmReturnCu03()" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-rose-800 hover:bg-rose-900 text-white shadow transition">
+                <i class="fa-solid fa-paper-plane mr-1.5"></i> Confirmar Devolución y Notificar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MÓDULO 3: PROTOTIPO CU-04 - EMISIÓN DE REPORTES TRIMESTRALES          -->
+    <!-- ===================================================================== -->
+    <section id="sec-cu04" class="module-section space-y-6">
+      <div class="bg-white border-l-4 border-emerald-700 rounded-r-lg p-4 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 text-xs font-bold bg-emerald-100 text-emerald-900 rounded mono">CU-04</span>
+            <span class="px-2 py-0.5 text-xs font-bold bg-amber-100 text-amber-900 rounded mono">Valida RN-02 y RN-04</span>
+            <span class="text-xs font-semibold text-slate-500">Actor: Personal de Secretaría</span>
+          </div>
+          <h2 class="text-xl font-bold text-slate-900 mt-1">3. Prototipo CU-04: Emisión de Reportes Trimestrales e Institucionales</h2>
+          <p class="text-sm text-slate-600 mt-0.5">Control de precondición 100% de validación (<strong>RN-02</strong>) y generación bajo estructura ministerial oficial CABA (<strong>RN-04</strong>).</p>
+        </div>
+        <!-- Toggle Interactivo para Demostrar RN-02 -->
+        <div class="no-print">
+          <button onclick="toggleRn02Simulation()" id="btn-toggle-rn02" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-amber-100 text-amber-900 border border-amber-400 hover:bg-amber-200 transition flex items-center gap-2">
+            <i class="fa-solid fa-sliders"></i>
+            <span>Simular estado incompleto (94% - 17/18)</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="mockup-window">
+        <div class="mockup-topbar">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-red-400"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+            <span class="font-semibold text-slate-700 ml-2">Pantalla 3 — Generador de Reportes Oficiales (CU-04)</span>
+          </div>
+          <span class="mono text-[11px] bg-white px-2 py-0.5 rounded border border-slate-300">1° Trimestre 2026 • Escuela N° 301 D.E. 12</span>
+        </div>
+
+        <div class="p-5 space-y-6">
+          <!-- BLOQUE SUPERIOR: CONTROL DE CIERRE ESCOLAR (RN-02) -->
+          <div id="rn02-control-box" class="bg-emerald-50 border-2 border-emerald-400 rounded-xl p-4 space-y-3 transition-all">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-800">Bloque Superior — Control de Cierre Escolar (RN-02)</span>
+                <h3 class="text-base font-bold text-slate-900">Indicador de Completitud Global de Planillas Docentes</h3>
+              </div>
+              <span id="rn02-seal" class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-700 text-white shadow-sm flex items-center gap-1.5">
+                <i class="fa-solid fa-circle-check"></i> Habilitado para emisión de reportes
+              </span>
+            </div>
+
+            <!-- Barra de Progreso -->
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-xs font-bold">
+                <span id="rn02-progress-label" class="text-emerald-900">18 de 18 planillas docentes validadas por Secretaría</span>
+                <span id="rn02-progress-pct" class="text-emerald-800 mono text-sm">100%</span>
+              </div>
+              <div class="w-full bg-slate-200 rounded-full h-3.5 overflow-hidden border border-slate-300">
+                <div id="rn02-progress-bar" class="bg-emerald-600 h-full rounded-full transition-all duration-300" style="width: 100%"></div>
+              </div>
+            </div>
+
+            <p id="rn02-note" class="text-xs text-emerald-900 bg-white/80 p-2.5 rounded border border-emerald-200">
+              <i class="fa-solid fa-shield-halved mr-1 text-emerald-700"></i>
+              <strong>Regla RN-02 cumplida:</strong> El 100% de las planillas de grado y materias especiales están validadas. Si el porcentaje fuera inferior al 100%, los botones de emisión y remisión permanecerían bloqueados.
+            </p>
+          </div>
+
+          <!-- BLOQUE INFERIOR: GENERADOR DE REPORTES OFICIALES (RN-04) -->
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold uppercase tracking-wider text-slate-700">Bloque Inferior — Selección de Reportes Oficiales (Formato Ministerial RN-04)</h3>
+              <span class="text-xs text-slate-500">Seleccione los reportes a compilar</span>
+            </div>
+
+            <!-- 4 Tarjetas Seleccionables -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <label class="cursor-pointer border-2 border-blue-700 bg-blue-50/60 rounded-lg p-3 flex items-start gap-2.5">
+                <input type="checkbox" checked class="mt-1 rounded text-blue-700">
+                <div>
+                  <span class="block text-xs font-bold text-slate-900">1. Estadístico Institucional Trimestral</span>
+                  <span class="block text-[11px] text-slate-600 mt-0.5">Promedios, aprobación y asistencia por ciclo.</span>
+                </div>
+              </label>
+
+              <label class="cursor-pointer border-2 border-blue-700 bg-blue-50/60 rounded-lg p-3 flex items-start gap-2.5">
+                <input type="checkbox" checked class="mt-1 rounded text-blue-700">
+                <div>
+                  <span class="block text-xs font-bold text-slate-900">2. Rendimiento Académico por Grado</span>
+                  <span class="block text-[11px] text-slate-600 mt-0.5">Desagregado por sección y espacio curricular.</span>
+                </div>
+              </label>
+
+              <label class="cursor-pointer border-2 border-blue-700 bg-blue-50/60 rounded-lg p-3 flex items-start gap-2.5">
+                <input type="checkbox" checked class="mt-1 rounded text-blue-700">
+                <div>
+                  <span class="block text-xs font-bold text-slate-900">3. Nómina con Adaptaciones (PPI)</span>
+                  <span class="block text-[11px] text-slate-600 mt-0.5">Seguimiento de trayectorias con proyecto pedagógico.</span>
+                </div>
+              </label>
+
+              <label class="cursor-pointer border-2 border-blue-700 bg-blue-50/60 rounded-lg p-3 flex items-start gap-2.5">
+                <input type="checkbox" checked class="mt-1 rounded text-blue-700">
+                <div>
+                  <span class="block text-xs font-bold text-slate-900">4. Planilla Consolidada Ministerio (CABA)</span>
+                  <span class="block text-[11px] text-slate-600 mt-0.5">Estructura formal para Supervisión Escolar (RN-04).</span>
+                </div>
+              </label>
+            </div>
+
+            <!-- Área de Vista Previa Tabular Oficial (RN-04) -->
+            <div class="border-2 border-slate-400 rounded-lg overflow-hidden bg-white">
+              <div class="bg-slate-100 border-b border-slate-300 px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Ministerio de Educación — Gobierno de la Ciudad Autónoma de Buenos Aires</p>
+                  <h4 class="text-sm font-extrabold text-slate-900">ESCUELA PRIMARIA COMÚN N° 301 D.E. 12 • ANEXO CONSOLIDADO TRIMESTRAL (RN-04)</h4>
+                </div>
+                <span class="mono text-[11px] bg-white px-2.5 py-1 rounded border border-slate-300 font-semibold">FORM. MIN-EDU-301-T1</span>
+              </div>
+
+              <div class="p-4 overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr class="bg-slate-200 text-slate-900 border-y border-slate-400">
+                      <th class="py-2 px-3 font-bold">Grado / Sección</th>
+                      <th class="py-2 px-3 text-center font-bold">Matrícula</th>
+                      <th class="py-2 px-3 text-center font-bold">Prom. Lengua</th>
+                      <th class="py-2 px-3 text-center font-bold">Prom. Matemática</th>
+                      <th class="py-2 px-3 text-center font-bold">Prom. Cs. Soc/Nat</th>
+                      <th class="py-2 px-3 text-center font-bold">% Asistencia</th>
+                      <th class="py-2 px-3 text-center font-bold">Alumnos PPI</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200">
+                    <tr>
+                      <td class="py-2 px-3 font-semibold">1° Grado "A" y "B"</td>
+                      <td class="py-2 px-3 text-center">48</td>
+                      <td class="py-2 px-3 text-center">8.40</td>
+                      <td class="py-2 px-3 text-center">8.25</td>
+                      <td class="py-2 px-3 text-center">8.55</td>
+                      <td class="py-2 px-3 text-center">94.8%</td>
+                      <td class="py-2 px-3 text-center">2</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 px-3 font-semibold">2° Grado "A" y "B"</td>
+                      <td class="py-2 px-3 text-center">50</td>
+                      <td class="py-2 px-3 text-center">8.10</td>
+                      <td class="py-2 px-3 text-center">7.95</td>
+                      <td class="py-2 px-3 text-center">8.30</td>
+                      <td class="py-2 px-3 text-center">93.9%</td>
+                      <td class="py-2 px-3 text-center">3</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 px-3 font-semibold">4° Grado "A" y "B"</td>
+                      <td class="py-2 px-3 text-center">49</td>
+                      <td class="py-2 px-3 text-center">7.90</td>
+                      <td class="py-2 px-3 text-center">7.75</td>
+                      <td class="py-2 px-3 text-center">7.85</td>
+                      <td class="py-2 px-3 text-center">94.2%</td>
+                      <td class="py-2 px-3 text-center">2</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 px-3 font-semibold">5° Grado "A" y "B"</td>
+                      <td class="py-2 px-3 text-center">52</td>
+                      <td class="py-2 px-3 text-center">8.05</td>
+                      <td class="py-2 px-3 text-center">7.92</td>
+                      <td class="py-2 px-3 text-center">8.20</td>
+                      <td class="py-2 px-3 text-center">93.1%</td>
+                      <td class="py-2 px-3 text-center">4</td>
+                    </tr>
+                    <tr class="bg-slate-100 font-bold border-t-2 border-slate-400">
+                      <td class="py-2 px-3">TOTAL INSTITUCIONAL (1° a 7°)</td>
+                      <td class="py-2 px-3 text-center">342</td>
+                      <td class="py-2 px-3 text-center">8.14</td>
+                      <td class="py-2 px-3 text-center">8.02</td>
+                      <td class="py-2 px-3 text-center">8.29</td>
+                      <td class="py-2 px-3 text-center">93.8%</td>
+                      <td class="py-2 px-3 text-center">14</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Botón Principal de Remisión -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+              <span class="text-xs text-slate-600"><i class="fa-solid fa-file-shield mr-1 text-blue-700"></i> Estructura verificada según normativa de Supervisión Escolar CABA.</span>
+              <button id="btn-remitir-direccion" onclick="showToast('Paquete de reportes remitido a Dirección en estado: Pendiente de aprobación.')" class="px-5 py-2.5 rounded-lg text-xs sm:text-sm font-bold bg-blue-800 hover:bg-blue-700 text-white shadow-md transition flex items-center gap-2">
+                <i class="fa-solid fa-paper-plane"></i>
+                <span>Vista Previa / Remitir a Dirección</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MÓDULO 4: PROTOTIPO CU-05 - APROBACIÓN DIRECTIVA                      -->
+    <!-- ===================================================================== -->
+    <section id="sec-cu05" class="module-section space-y-6">
+      <div class="bg-white border-l-4 border-slate-900 rounded-r-lg p-4 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 text-xs font-bold bg-slate-200 text-slate-900 rounded mono">CU-05</span>
+            <span class="px-2 py-0.5 text-xs font-bold bg-amber-100 text-amber-900 rounded mono">Valida RN-04 e Inmutabilidad</span>
+            <span class="text-xs font-semibold text-slate-500">Actor: Dirección / Vicedirección</span>
+          </div>
+          <h2 class="text-xl font-bold text-slate-900 mt-1">4. Prototipo CU-05: Supervisión y Aprobación Oficial Directiva</h2>
+          <p class="text-sm text-slate-600 mt-0.5">Bandeja ejecutiva (<strong>Vista 4A</strong>) y tablero de indicadores con firma/sello digital inmutable y exportación PDF/CSV (<strong>Vista 4B</strong>).</p>
+        </div>
+      </div>
+
+      <!-- VISTA 4A: BANDEJA DE SUPERVISIÓN DIRECTIVA -->
+      <div class="mockup-window">
+        <div class="mockup-topbar">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-red-400"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+            <span class="font-semibold text-slate-700 ml-2">Vista 4A — Bandeja de Supervisión Directiva (CU-05)</span>
+          </div>
+          <span class="mono text-[11px] bg-white px-2 py-0.5 rounded border border-slate-300">Prof. Ricardo Benítez • Director Escuela N° 301</span>
+        </div>
+
+        <div class="p-5">
+          <div class="overflow-x-auto border border-slate-300 rounded-lg">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-900 text-white">
+                  <th class="py-2.5 px-3 font-semibold">ID Paquete</th>
+                  <th class="py-2.5 px-3 font-semibold">Período Evaluado</th>
+                  <th class="py-2.5 px-3 font-semibold">Fecha y Hora de Remisión</th>
+                  <th class="py-2.5 px-3 font-semibold">Operador Secretaría</th>
+                  <th class="py-2.5 px-3 font-semibold">Estado</th>
+                  <th class="py-2.5 px-3 font-semibold text-right">Acción Directiva</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr class="bg-amber-50/50">
+                  <td class="py-3 px-3 font-bold mono text-slate-900">PKG-2026-T1</td>
+                  <td class="py-3 px-3 font-bold text-slate-900">1° Trimestre 2026 (18/18 planillas)</td>
+                  <td class="py-3 px-3 mono text-slate-700">15/05/2026 11:30 hs</td>
+                  <td class="py-3 px-3 text-slate-700">Sra. Marta Ríos — Secretaría</td>
+                  <td class="py-3 px-3">
+                    <span id="pkg-status-badge" class="px-2.5 py-0.5 rounded-full font-bold bg-amber-100 text-amber-900 border border-amber-400">
+                      Pendiente de Aprobación
+                    </span>
+                  </td>
+                  <td class="py-3 px-3 text-right">
+                    <a href="#view-4b" class="inline-block px-3.5 py-1.5 rounded bg-slate-900 hover:bg-slate-800 text-white font-bold shadow-sm">
+                      <i class="fa-solid fa-file-signature mr-1"></i> Evaluar Paquete
+                    </a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- VISTA 4B: VISUALIZACIÓN EJECUTIVA Y APROBACIÓN OFICIAL -->
+      <div id="view-4b" class="mockup-window">
+        <div class="mockup-topbar">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-red-400"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+            <span class="font-semibold text-slate-700 ml-2">Vista 4B — Visualización Ejecutiva y Aprobación Oficial (CU-05)</span>
+          </div>
+          <span class="mono text-[11px] bg-white px-2 py-0.5 rounded border border-slate-300">PKG-2026-T1 • Evaluación Directiva</span>
+        </div>
+
+        <div class="p-5 space-y-6">
+          <!-- KPIs Directivos -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-blue-950 text-white rounded-xl p-4 shadow-sm">
+              <span class="text-xs text-blue-300 font-semibold uppercase">Promedio Institucional</span>
+              <p class="text-3xl font-extrabold mt-1">8.15</p>
+              <span class="text-[11px] text-emerald-300"><i class="fa-solid fa-arrow-trend-up mr-1"></i> +0.22 vs. año anterior</span>
+            </div>
+            <div class="bg-white border border-slate-300 rounded-xl p-4 shadow-sm">
+              <span class="text-xs text-slate-500 font-semibold uppercase">Tasa Promoción Parcial</span>
+              <p class="text-3xl font-extrabold text-emerald-700 mt-1">96.4%</p>
+              <span class="text-[11px] text-slate-500">330 de 342 alumnos</span>
+            </div>
+            <div class="bg-white border border-slate-300 rounded-xl p-4 shadow-sm">
+              <span class="text-xs text-slate-500 font-semibold uppercase">Asistencia Global</span>
+              <p class="text-3xl font-extrabold text-blue-800 mt-1">93.8%</p>
+              <span class="text-[11px] text-slate-500">Meta institucional: &ge; 90%</span>
+            </div>
+            <div class="bg-white border border-slate-300 rounded-xl p-4 shadow-sm">
+              <span class="text-xs text-slate-500 font-semibold uppercase">Alumnos con PPI</span>
+              <p class="text-3xl font-extrabold text-indigo-800 mt-1">14</p>
+              <span class="text-[11px] text-slate-500">100% con seguimiento activo</span>
+            </div>
+          </div>
+
+          <!-- Gráfico de Barras SVG + Verificación Normativa RN-04 -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <!-- Gráfico de Barras Promedio General por Grado (1° a 7°) -->
+            <div class="lg:col-span-7 bg-slate-50 border border-slate-300 rounded-xl p-4 flex flex-col justify-between">
+              <div>
+                <h4 class="text-sm font-bold text-slate-900">Promedio General por Grado (1° a 7° Grado — 1° Trimestre 2026)</h4>
+                <p class="text-xs text-slate-500">Consolidado sobre 18 planillas validadas</p>
+              </div>
+              <div class="mt-4">
+                <svg viewBox="0 0 500 190" class="w-full h-auto" role="img" aria-label="Gráfico de barras de promedio general por grado de 1° a 7°">
+                  <!-- Líneas guía horizontales -->
+                  <line x1="40" y1="20" x2="480" y2="20" stroke="#cbd5e1" stroke-dasharray="3,3" />
+                  <text x="32" y="24" text-anchor="end" font-size="10" fill="#64748b">10</text>
+                  <line x1="40" y1="55" x2="480" y2="55" stroke="#cbd5e1" stroke-dasharray="3,3" />
+                  <text x="32" y="59" text-anchor="end" font-size="10" fill="#64748b">8</text>
+                  <line x1="40" y1="90" x2="480" y2="90" stroke="#cbd5e1" stroke-dasharray="3,3" />
+                  <text x="32" y="94" text-anchor="end" font-size="10" fill="#64748b">6</text>
+                  <line x1="40" y1="125" x2="480" y2="125" stroke="#cbd5e1" stroke-dasharray="3,3" />
+                  <text x="32" y="129" text-anchor="end" font-size="10" fill="#64748b">4</text>
+                  <line x1="40" y1="160" x2="480" y2="160" stroke="#64748b" stroke-width="1.5" />
+
+                  <!-- Barras 1° a 7° -->
+                  <!-- 1°: 8.40 -->
+                  <rect x="58" y="48" width="36" height="112" rx="3" fill="#1e3a8a" />
+                  <text x="76" y="42" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f172a">8.40</text>
+                  <text x="76" y="176" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155">1° G°</text>
+
+                  <!-- 2°: 8.12 -->
+                  <rect x="118" y="53" width="36" height="107" rx="3" fill="#1d4ed8" />
+                  <text x="136" y="47" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f172a">8.12</text>
+                  <text x="136" y="176" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155">2° G°</text>
+
+                  <!-- 3°: 8.20 -->
+                  <rect x="178" y="51.5" width="36" height="108.5" rx="3" fill="#1e3a8a" />
+                  <text x="196" y="45.5" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f172a">8.20</text>
+                  <text x="196" y="176" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155">3° G°</text>
+
+                  <!-- 4°: 7.83 -->
+                  <rect x="238" y="58" width="36" height="102" rx="3" fill="#2563eb" />
+                  <text x="256" y="52" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f172a">7.83</text>
+                  <text x="256" y="176" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155">4° G°</text>
+
+                  <!-- 5°: 8.05 -->
+                  <rect x="298" y="54" width="36" height="106" rx="3" fill="#1e3a8a" />
+                  <text x="316" y="48" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f172a">8.05</text>
+                  <text x="316" y="176" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155">5° G°</text>
+
+                  <!-- 6°: 8.15 -->
+                  <rect x="358" y="52.5" width="36" height="107.5" rx="3" fill="#1d4ed8" />
+                  <text x="376" y="46.5" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f172a">8.15</text>
+                  <text x="376" y="176" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155">6° G°</text>
+
+                  <!-- 7°: 8.30 -->
+                  <rect x="418" y="50" width="36" height="110" rx="3" fill="#0f172a" />
+                  <text x="436" y="44" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f172a">8.30</text>
+                  <text x="436" y="176" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155">7° G°</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Verificación Normativa RN-04 -->
+            <div class="lg:col-span-5 bg-white border border-slate-300 rounded-xl p-4 flex flex-col justify-between space-y-3">
+              <div>
+                <span class="text-xs font-bold uppercase text-emerald-700">Auditoría Normativa Previa</span>
+                <h4 class="text-sm font-bold text-slate-900 mt-0.5">Verificación de Cumplimiento (RN-02 y RN-04)</h4>
+                <ul class="mt-3 space-y-2.5 text-xs text-slate-700">
+                  <li class="flex items-start gap-2">
+                    <i class="fa-solid fa-square-check text-emerald-600 text-sm mt-0.5"></i>
+                    <span><strong>100% de planillas docentes validadas</strong> previamente por Secretaría Escolar (RN-02).</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <i class="fa-solid fa-square-check text-emerald-600 text-sm mt-0.5"></i>
+                    <span><strong>Estructura tabular oficial</strong> conforme a disposiciones de Supervisión Ministerio de Educación CABA (RN-04).</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <i class="fa-solid fa-square-check text-emerald-600 text-sm mt-0.5"></i>
+                    <span><strong>Nóminas PPI y trayectorias asistidas</strong> verificadas y conciliadas con legajos.</span>
+                  </li>
+                </ul>
+              </div>
+              <div class="bg-amber-50 border border-amber-300 rounded-lg p-3 text-xs text-amber-950">
+                <p class="font-bold"><i class="fa-solid fa-lock mr-1 text-amber-700"></i> Aviso de Inmutabilidad Institucional:</p>
+                <p class="mt-1">Al aprobar, el período queda cerrado de forma <strong>inmutable</strong> y se habilita la exportación <strong>PDF/CSV oficial</strong> para Supervisión y Ministerio.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel de Firma Digital Confirmada (Se muestra al hacer clic en Aprobar) -->
+          <div id="official-seal-box" class="hidden bg-emerald-50 border-2 border-emerald-600 rounded-xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-emerald-700 text-white flex items-center justify-center text-lg">
+                  <i class="fa-solid fa-stamp"></i>
+                </div>
+                <div>
+                  <h4 class="text-sm font-extrabold text-emerald-950">REPORTE OFICIAL APROBADO E INMUTABLE — PERÍODO CERRADO</h4>
+                  <p class="text-xs text-emerald-800">Firmado digitalmente por: <strong>Prof. Ricardo Benítez (Director)</strong> • Timestamp: <span class="mono">2026-05-15T14:38:12-03:00</span></p>
+                  <p class="text-[11px] mono text-emerald-700 mt-0.5">Hash SHA-256: 9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="showToast('Descargando paquete oficial en PDF con sello institucional...')" class="px-3.5 py-2 rounded-lg bg-red-700 hover:bg-red-600 text-white text-xs font-bold shadow flex items-center gap-1.5">
+                  <i class="fa-solid fa-file-pdf"></i> Exportar PDF Oficial
+                </button>
+                <button onclick="showToast('Exportando archivo CSV UTF-8 para carga ministerial...')" class="px-3.5 py-2 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-white text-xs font-bold shadow flex items-center gap-1.5">
+                  <i class="fa-solid fa-file-csv"></i> Exportar CSV Ministerio
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Botones de Acción Directiva -->
+          <div id="director-actions-bar" class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-200">
+            <button onclick="toggleDirectorReturnBox()" class="px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold bg-white border border-slate-400 text-slate-800 hover:bg-slate-100 transition flex items-center gap-2">
+              <i class="fa-solid fa-reply"></i>
+              <span>Devolver con Observaciones a Secretaría</span>
+            </button>
+
+            <button onclick="approveOfficialPackage()" class="px-5 py-2.5 rounded-lg text-xs sm:text-sm font-bold bg-emerald-700 hover:bg-emerald-600 text-white shadow-md transition flex items-center gap-2">
+              <i class="fa-solid fa-certificate"></i>
+              <span>Aprobación Oficial con Sello / Firma Digital</span>
+            </button>
+          </div>
+
+          <!-- Campo Desplegable de Observaciones Menores a Secretaría -->
+          <div id="director-return-box" class="hidden bg-slate-100 border border-slate-400 rounded-lg p-4 space-y-2.5">
+            <label class="block text-xs font-bold text-slate-800">Observaciones menores para Secretaría (Ajuste previo al cierre):</label>
+            <textarea rows="2" placeholder="Ej.: Verificar orden alfabético en anexo de nómina PPI de 5° Grado..." class="w-full rounded border border-slate-300 bg-white p-2 text-xs text-slate-900"></textarea>
+            <div class="flex justify-end">
+              <button onclick="showToast('Paquete devuelto a Secretaría con observaciones menores (CU-05 -> CU-04).')" class="px-3.5 py-1.5 rounded bg-slate-800 text-white text-xs font-bold">
+                Remitir Observación a Secretaría
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MÓDULO 5: MATRIZ DE VALIDACIÓN DE REQUERIMIENTOS (WALKTHROUGH)        -->
+    <!-- ===================================================================== -->
+    <section id="sec-matrix" class="module-section space-y-6">
+      <div class="bg-white border-l-4 border-amber-500 rounded-r-lg p-4 shadow-sm">
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 text-xs font-bold bg-amber-100 text-amber-900 rounded mono">Artefacto de Trazabilidad</span>
+          <span class="text-xs font-semibold text-slate-500">Sesión de Recorrido (Walkthrough) — Escuela N° 301 Capital Federal</span>
+        </div>
+        <h2 class="text-xl font-bold text-slate-900 mt-1">5. Matriz de Validación de Requerimientos (Walkthrough)</h2>
+        <p class="text-sm text-slate-600 mt-0.5">Instrumento formal de verificación entre los prototipos de media fidelidad, los Casos de Uso (UML 2.5 / Larman) y las Reglas de Negocio institucionales.</p>
+      </div>
+
+      <div class="mockup-window">
+        <div class="mockup-topbar">
+          <span class="font-semibold text-slate-700"><i class="fa-solid fa-table-list mr-1.5 text-blue-800"></i> Matriz de Trazabilidad y Criterios de Aceptación Visual</span>
+          <span class="mono text-[11px] bg-white px-2 py-0.5 rounded border border-slate-300">CU-01 a CU-05 • RN-01 a RN-04</span>
+        </div>
+
+        <div class="p-5 overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-900 text-white">
+                <th class="py-3 px-3 font-bold w-44">1. Pantalla / Artefacto de Prototipo</th>
+                <th class="py-3 px-3 font-bold w-36">2. Caso de Uso Asociado</th>
+                <th class="py-3 px-3 font-bold w-36">3. Regla de Negocio Validada</th>
+                <th class="py-3 px-3 font-bold w-40">4. Actor Participante en Walkthrough</th>
+                <th class="py-3 px-3 font-bold">5. Criterio de Aceptación Visual (Validación con Usuario)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-3 font-bold text-slate-900">
+                  Vista 1A (Escritorio/PC) y Vista 1B (Smartphone Responsivo)
+                </td>
+                <td class="py-3 px-3">
+                  <span class="px-2 py-0.5 rounded bg-blue-100 text-blue-900 font-bold mono">CU-01</span>
+                  <span class="block text-[11px] text-slate-600 mt-1">Gestionar Registro de Calificaciones y Asistencias</span>
+                </td>
+                <td class="py-3 px-3">
+                  <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 font-bold mono">RN-01</span>
+                  <span class="block text-[11px] text-slate-600 mt-1">Obligatoriedad de registros completos</span>
+                </td>
+                <td class="py-3 px-3 font-semibold text-slate-800">
+                  Docente de Grado y Docente de Materias Especiales
+                </td>
+                <td class="py-3 px-3 text-slate-700 leading-relaxed">
+                  El docente confirma que puede cargar notas (1-10), conceptos, asistencias y observaciones tanto en PC como en tarjetas táctiles móviles; visualiza el resaltado rojo y banner de alerta cuando falta completar un alumno y verifica que el botón <em>"Cerrar y Enviar Planilla"</em> permanece bloqueado hasta completar el 100% de la nómina.
+                </td>
+              </tr>
+
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-3 font-bold text-slate-900">
+                  Vista 2A: Tablero de Control Administrativo (Dashboard)
+                </td>
+                <td class="py-3 px-3">
+                  <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-900 font-bold mono">CU-02</span>
+                  <span class="block text-[11px] text-slate-600 mt-1">Validar y Consolidar Registros</span>
+                </td>
+                <td class="py-3 px-3">
+                  <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-800 font-bold mono">Control de Estado</span>
+                  <span class="block text-[11px] text-slate-600 mt-1">Trazabilidad previa a RN-02</span>
+                </td>
+                <td class="py-3 px-3 font-semibold text-slate-800">
+                  Personal de Secretaría
+                </td>
+                <td class="py-3 px-3 text-slate-700 leading-relaxed">
+                  Secretaría confirma que las tarjetas métricas superiores reflejan el estado global de las 18 planillas de la escuela y que la tabla distingue claramente por etiquetas de color las planillas <em>Validadas</em>, <em>Enviadas</em>, <em>Devueltas</em> y <em>En Borrador</em> con acceso directo a auditoría.
+                </td>
+              </tr>
+
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-3 font-bold text-slate-900">
+                  Vista 2B: Detalle de Auditoría y Panel de Devolución
+                </td>
+                <td class="py-3 px-3">
+                  <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-900 font-bold mono">CU-02</span> + <span class="px-2 py-0.5 rounded bg-rose-100 text-rose-900 font-bold mono">CU-03</span>
+                  <span class="block text-[11px] text-slate-600 mt-1">Devolver Registros para Corrección</span>
+                </td>
+                <td class="py-3 px-3">
+                  <span class="px-2 py-0.5 rounded bg-rose-100 text-rose-900 font-bold mono">RN-03</span>
+                  <span class="block text-[11px] text-slate-600 mt-1">Iteración de corrección con observaciones</span>
+                </td>
+                <td class="py-3 px-3 font-semibold text-slate-800">
+                  Personal de Secretaría (y Docente como receptor)
+                </td>
+                <td class="py-3 px-3 text-slate-700 leading-relaxed">
+                  Secretaría verifica que la planilla se visualiza en modo solo lectura con promedios calculados automáticamente, resalta inconsistencias (ej. nota 4 con concepto "Logrado") y exige completar el campo obligatorio de observaciones antes de confirmar la devolución y notificar al docente.
+                </td>
+              </tr>
+
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-3 font-bold text-slate-900">
+                  Pantalla 3: Emisión de Reportes Trimestrales (Bloques Superior e Inferior)
+                </td>
+                <td class="py-3 px-3">
+                  <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 font-bold mono">CU-04</span>
+                  <span class="block text-[11px] text-slate-600 mt-1">Generar Reportes Trimestrales e Institucionales</span>
+                </td>
+                <td class="py-3 px-3">
+                  <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 font-bold mono">RN-02</span> y <span class="px-2 py-0.5 rounded bg-blue-100 text-blue-900 font-bold mono">RN-04</span>
+                  <span class="block text-[11px] text-slate-600 mt-1">Validación 100% y Formato Ministerial</span>
+                </td>
+                <td class="py-3 px-3 font-semibold text-slate-800">
+                  Personal de Secretaría
+                </td>
+                <td class="py-3 px-3 text-slate-700 leading-relaxed">
+                  Secretaría valida que la generación y remisión de reportes permanece bloqueada mientras el indicador global sea menor al 100% (RN-02), y que al alcanzar 18/18 planillas validadas permite previsualizar y remitir los 4 reportes oficiales bajo la estructura tabular del Ministerio de Educación CABA (RN-04).
+                </td>
+              </tr>
+
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-3 font-bold text-slate-900">
+                  Vista 4A (Bandeja) y Vista 4B (Visualización Ejecutiva y Firma)
+                </td>
+                <td class="py-3 px-3">
+                  <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-900 font-bold mono">CU-05</span>
+                  <span class="block text-[11px] text-slate-600 mt-1">Revisar y Aprobar Reportes Finales</span>
+                </td>
+                <td class="py-3 px-3">
+                  <span class="px-2 py-0.5 rounded bg-blue-100 text-blue-900 font-bold mono">RN-04</span> e <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-900 font-bold mono">Inmutabilidad</span>
+                </td>
+                <td class="py-3 px-3 font-semibold text-slate-800">
+                  Dirección / Vicedirección
+                </td>
+                <td class="py-3 px-3 text-slate-700 leading-relaxed">
+                  Dirección/Vicedirección confirma que puede evaluar KPIs institucionales y promedios por grado, devolver con observaciones menores si fuera necesario, o ejecutar la aprobación oficial con sello/firma digital, verificando el aviso de inmutabilidad y la habilitación inmediata de exportación oficial PDF y CSV.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- TOAST DE NOTIFICACIÓN INTERACTIVA -->
+  <div id="toast-notification" class="fixed bottom-5 right-5 z-50 hidden max-w-md bg-slate-900 text-white px-4 py-3 rounded-lg shadow-xl border border-slate-700 flex items-center gap-3 text-xs sm:text-sm">
+    <i class="fa-solid fa-circle-info text-blue-400 text-base"></i>
+    <span id="toast-message">Mensaje de sistema</span>
+  </div>
+
+  <script>
+    let isAllView = false;
+    let rn02Complete = true;
+
+    // Navegación entre pestañas
+    function selectTab(tabId) {
+      isAllView = false;
+      document.getElementById('btn-view-all').classList.remove('bg-blue-700', 'text-white');
+      document.getElementById('btn-view-all').classList.add('bg-slate-800', 'text-slate-200');
+
+      const sections = document.querySelectorAll('.module-section');
+      sections.forEach(sec => sec.classList.add('hidden'));
+
+      const target = document.getElementById('sec-' + tabId);
+      if (target) target.classList.remove('hidden');
+
+      const tabs = document.querySelectorAll('.nav-tab');
+      tabs.forEach(t => {
+        t.classList.remove('bg-blue-800', 'text-white', 'border-b-2', 'border-amber-400', 'font-semibold');
+        t.classList.add('text-slate-300', 'font-medium');
+      });
+
+      const activeTab = document.getElementById('tab-' + tabId);
+      if (activeTab) {
+        activeTab.classList.add('bg-blue-800', 'text-white', 'border-b-2', 'border-amber-400', 'font-semibold');
+        activeTab.classList.remove('text-slate-300', 'font-medium');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Modo Ver Todo Continuo
+    function toggleAllView() {
+      isAllView = !isAllView;
+      const sections = document.querySelectorAll('.module-section');
+      const btn = document.getElementById('btn-view-all');
+
+      if (isAllView) {
+        sections.forEach(sec => sec.classList.remove('hidden'));
+        btn.classList.remove('bg-slate-800', 'text-slate-200');
+        btn.classList.add('bg-blue-700', 'text-white');
+        document.querySelectorAll('.nav-tab').forEach(t => {
+          t.classList.remove('bg-blue-800', 'border-b-2', 'border-amber-400');
+        });
+      } else {
+        selectTab('cu01');
+      }
+    }
+
+    // Imprimir / Exportar a PDF desplegando todas las vistas
+    function printFullDocument() {
+      const sections = document.querySelectorAll('.module-section');
+      sections.forEach(sec => sec.classList.remove('hidden'));
+      setTimeout(() => {
+        window.print();
+      }, 150);
+    }
+
+    // Layout Responsivo CU-01 (Lado a Lado / PC / Móvil)
+    function setCu01Layout(mode) {
+      const v1a = document.getElementById('view-1a');
+      const v1b = document.getElementById('view-1b');
+      ['both', 'desktop', 'mobile'].forEach(m => {
+        const b = document.getElementById('cu01-btn-' + m);
+        b.classList.remove('bg-blue-800', 'text-white');
+        b.classList.add('text-slate-700');
+      });
+      const activeBtn = document.getElementById('cu01-btn-' + mode);
+      activeBtn.classList.add('bg-blue-800', 'text-white');
+      activeBtn.classList.remove('text-slate-700');
+
+      if (mode === 'both') {
+        v1a.classList.remove('hidden', 'xl:col-span-12');
+        v1a.classList.add('xl:col-span-8');
+        v1b.classList.remove('hidden', 'xl:col-span-12');
+        v1b.classList.add('xl:col-span-4');
+      } else if (mode === 'desktop') {
+        v1a.classList.remove('hidden', 'xl:col-span-8');
+        v1a.classList.add('xl:col-span-12');
+        v1b.classList.add('hidden');
+      } else {
+        v1a.classList.add('hidden');
+        v1b.classList.remove('hidden', 'xl:col-span-4');
+        v1b.classList.add('xl:col-span-12');
+      }
+    }
+
+    // Validación interactiva RN-01 en CU-01
+    function validateCu01() {
+      const nota = document.getElementById('input-nota-5').value.trim();
+      const concepto = document.getElementById('input-concepto-5').value.trim();
+      const obs = document.getElementById('input-obs-5').value.trim();
+      const isComplete = nota !== '' && concepto !== '' && obs !== '';
+
+      const row5 = document.getElementById('row-5-pc');
+      const tag5 = document.getElementById('row-5-tag');
+      const bannerPc = document.getElementById('rn01-banner-pc');
+      const successPc = document.getElementById('rn01-success-pc');
+      const bannerMob = document.getElementById('rn01-banner-mobile');
+      const btnSubmit = document.getElementById('btn-submit-cu01');
+      const iconSubmit = document.getElementById('icon-submit-cu01');
+      const btnSubmitMob = document.getElementById('btn-submit-mobile');
+      const statusBadge = document.getElementById('cu01-status-badge');
+
+      // Elementos móviles sincronizados
+      const mobCard = document.getElementById('mobile-card-5');
+      const mobBadge = document.getElementById('mobile-card-5-badge');
+      const mobConc = document.getElementById('mobile-concepto-5');
+      const mobObs = document.getElementById('mobile-obs-5');
+
+      if (isComplete) {
+        row5.classList.remove('bg-red-50/90', 'outline', 'outline-2', 'outline-red-500');
+        row5.classList.add('bg-emerald-50/40');
+        tag5.innerHTML = '<i class="fa-solid fa-check text-emerald-600"></i> Registro completo';
+        tag5.className = 'block text-[10px] font-semibold text-emerald-700';
+
+        document.getElementById('input-concepto-5').className = 'w-full border border-emerald-400 rounded py-1 px-1.5 bg-emerald-50 text-emerald-900 font-semibold';
+        document.getElementById('input-obs-5').className = 'w-full border border-slate-300 rounded py-1 px-2 bg-white text-slate-700';
+
+        bannerPc.classList.add('hidden');
+        successPc.classList.remove('hidden');
+        bannerMob.className = 'bg-emerald-50 border border-emerald-400 rounded-lg p-2.5 text-[11px] text-emerald-900 flex items-start gap-2';
+        bannerMob.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-600 mt-0.5"></i><div><span class="font-bold">RN-01 OK:</span> Nómina completa. Listo para enviar.</div>';
+
+        btnSubmit.disabled = false;
+        btnSubmit.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-blue-800 hover:bg-blue-700 text-white shadow cursor-pointer transition flex items-center gap-1.5';
+        iconSubmit.className = 'fa-solid fa-paper-plane';
+
+        btnSubmitMob.disabled = false;
+        btnSubmitMob.className = 'py-2.5 px-2 rounded-lg bg-blue-800 text-white font-bold text-xs text-center cursor-pointer';
+        btnSubmitMob.innerHTML = '<i class="fa-solid fa-paper-plane mr-1"></i> Enviar Planilla';
+
+        statusBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-100 text-blue-800 border border-blue-300';
+        statusBadge.innerHTML = '<i class="fa-solid fa-check-double mr-1"></i> Completa (Lista para enviar)';
+
+        // Sync Mobile Card 5
+        mobCard.className = 'bg-white rounded-lg border border-emerald-400 p-3 shadow-sm space-y-2.5';
+        mobBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800';
+        mobBadge.textContent = 'Completo';
+        mobConc.className = 'mt-0.5 px-2 py-2 border border-emerald-300 rounded bg-emerald-50 text-emerald-900 font-semibold text-center text-[11px]';
+        mobConc.textContent = concepto;
+        mobObs.className = 'mt-0.5 px-2.5 py-2 border border-slate-300 rounded bg-slate-50 text-slate-700 text-[11px]';
+        mobObs.textContent = obs;
+      }
+    }
+
+    function autoCompleteRow5() {
+      document.getElementById('input-concepto-5').value = 'En Proceso';
+      document.getElementById('input-obs-5').value = 'Avanza satisfactoriamente; reforzar cálculo escrito.';
+      validateCu01();
+      showToast('Datos completados en Fila 5. Validación RN-01 superada.');
+    }
+
+    function submitPlanillaCu01() {
+      const statusBadge = document.getElementById('cu01-status-badge');
+      statusBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-900 border border-emerald-400';
+      statusBadge.innerHTML = '<i class="fa-solid fa-lock mr-1"></i> Enviada a Secretaría (Bloqueada)';
+      showToast('Planilla cerrada y enviada a Secretaría. Edición bloqueada según CU-01.');
+    }
+
+    // Vistas CU-02 / CU-03
+    function setCu02View(mode) {
+      const v2a = document.getElementById('view-2a');
+      const v2b = document.getElementById('view-2b');
+      ['both', '2a', '2b'].forEach(m => {
+        const b = document.getElementById('cu02-btn-' + m);
+        b.classList.remove('bg-indigo-800', 'text-white');
+        b.classList.add('text-slate-700');
+      });
+      const active = document.getElementById('cu02-btn-' + mode);
+      active.classList.add('bg-indigo-800', 'text-white');
+      active.classList.remove('text-slate-700');
+
+      v2a.classList.toggle('hidden', mode === '2b');
+      v2b.classList.toggle('hidden', mode === '2a');
+    }
+
+    function scrollToView2B() {
+      setCu02View('both');
+      document.getElementById('view-2b').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function toggleRejectPanel() {
+      const panel = document.getElementById('reject-panel-rn03');
+      panel.classList.toggle('hidden');
+    }
+
+    function confirmReturnCu03() {
+      const obs = document.getElementById('obs-rechazo').value.trim();
+      if (!obs) {
+        showToast('ERROR (RN-03): Debe ingresar observaciones obligatorias antes de devolver la planilla.');
+        return;
+      }
+      showToast('Planilla devuelta al Prof. Marcos Pereyra (Estado: Devuelta para corrección) y notificación enviada.');
+    }
+
+    // Simulación RN-02 en CU-04
+    function toggleRn02Simulation() {
+      rn02Complete = !rn02Complete;
+      const box = document.getElementById('rn02-control-box');
+      const seal = document.getElementById('rn02-seal');
+      const label = document.getElementById('rn02-progress-label');
+      const pct = document.getElementById('rn02-progress-pct');
+      const bar = document.getElementById('rn02-progress-bar');
+      const note = document.getElementById('rn02-note');
+      const btnEmitir = document.getElementById('btn-remitir-direccion');
+      const toggleBtn = document.getElementById('btn-toggle-rn02');
+
+      if (rn02Complete) {
+        box.className = 'bg-emerald-50 border-2 border-emerald-400 rounded-xl p-4 space-y-3 transition-all';
+        seal.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-700 text-white shadow-sm flex items-center gap-1.5';
+        seal.innerHTML = '<i class="fa-solid fa-circle-check"></i> Habilitado para emisión de reportes';
+        label.className = 'text-emerald-900';
+        label.textContent = '18 de 18 planillas docentes validadas por Secretaría';
+        pct.className = 'text-emerald-800 mono text-sm';
+        pct.textContent = '100%';
+        bar.className = 'bg-emerald-600 h-full rounded-full transition-all duration-300';
+        bar.style.width = '100%';
+        note.className = 'text-xs text-emerald-900 bg-white/80 p-2.5 rounded border border-emerald-200';
+        note.innerHTML = '<i class="fa-solid fa-shield-halved mr-1 text-emerald-700"></i> <strong>Regla RN-02 cumplida:</strong> El 100% de las planillas de grado y materias especiales están validadas.';
+
+        btnEmitir.disabled = false;
+        btnEmitir.className = 'px-5 py-2.5 rounded-lg text-xs sm:text-sm font-bold bg-blue-800 hover:bg-blue-700 text-white shadow-md transition flex items-center gap-2 cursor-pointer';
+        btnEmitir.innerHTML = '<i class="fa-solid fa-paper-plane"></i> <span>Vista Previa / Remitir a Dirección</span>';
+
+        toggleBtn.innerHTML = '<i class="fa-solid fa-sliders"></i> <span>Simular estado incompleto (94% - 17/18)</span>';
+      } else {
+        box.className = 'bg-red-50 border-2 border-red-400 rounded-xl p-4 space-y-3 transition-all';
+        seal.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-red-700 text-white shadow-sm flex items-center gap-1.5';
+        seal.innerHTML = '<i class="fa-solid fa-lock"></i> Bloqueado por RN-02 (Falta 1 planilla)';
+        label.className = 'text-red-900';
+        label.textContent = '17 de 18 planillas docentes validadas (Pendiente: 5° Grado "A" - Matemática)';
+        pct.className = 'text-red-800 mono text-sm';
+        pct.textContent = '94.4%';
+        bar.className = 'bg-red-600 h-full rounded-full transition-all duration-300';
+        bar.style.width = '94.4%';
+        note.className = 'text-xs text-red-900 bg-white/90 p-2.5 rounded border border-red-300';
+        note.innerHTML = '<i class="fa-solid fa-triangle-exclamation mr-1 text-red-600"></i> <strong>Bloqueo RN-02 activo:</strong> Ningún reporte trimestral puede generarse ni remitirse a Dirección hasta validar el 100% de las planillas docentes.';
+
+        btnEmitir.disabled = true;
+        btnEmitir.className = 'px-5 py-2.5 rounded-lg text-xs sm:text-sm font-bold bg-slate-300 text-slate-500 cursor-not-allowed flex items-center gap-2';
+        btnEmitir.innerHTML = '<i class="fa-solid fa-lock"></i> <span>Emisión Bloqueada (RN-02)</span>';
+
+        toggleBtn.innerHTML = '<i class="fa-solid fa-rotate-left"></i> <span>Restaurar estado 100% (18/18 validadas)</span>';
+      }
+    }
+
+    // CU-05 Aprobación Directiva
+    function approveOfficialPackage() {
+      document.getElementById('official-seal-box').classList.remove('hidden');
+      const badge = document.getElementById('pkg-status-badge');
+      badge.className = 'px-2.5 py-0.5 rounded-full font-bold bg-emerald-100 text-emerald-900 border border-emerald-400';
+      badge.innerHTML = '<i class="fa-solid fa-lock mr-1"></i> Aprobado e Inmutable';
+      showToast('Aprobación oficial registrada con sello digital. Exportación PDF/CSV habilitada.');
+    }
+
+    function toggleDirectorReturnBox() {
+      document.getElementById('director-return-box').classList.toggle('hidden');
+    }
+
+    // Toast Helper
+    let toastTimeout;
+    function showToast(msg) {
+      const toast = document.getElementById('toast-notification');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 4200);
+    }
+
+    // Inicializar en vista completa continua para que al abrir se aprecien los prototipos o navegar por pestañas
+    window.addEventListener('DOMContentLoaded', () => {
+      // Inicia mostrando el módulo CU-01 activo; el usuario puede cambiar por pestañas o pulsar "Ver Todo Continuo"
+      selectTab('cu01');
+    });
+  </script>
+</body>
+</html>
