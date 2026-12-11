@@ -553,8 +553,11 @@
         <button class="nav-btn" data-target="sec-estados">
           7. Transición de Estados
         </button>
+        <button class="nav-btn" data-target="sec-modelo-analisis">
+          8. Modelo de Análisis
+        </button>
         <button class="nav-btn" data-target="sec-viabilidad">
-          8. Informe de Viabilidad
+          9. Informe de Viabilidad
         </button>
       </div>
     </nav>
@@ -1279,7 +1282,7 @@
           <!-- REEMPLAZAR_URL_DIAGRAMA_CASOS_DE_USO -->
           <div class="visual-box">
             <img
-              src="https://res.cloudinary.com/dfymlpent/image/upload/v1796850840/diagramacasosdeuso.png"
+              src="https://res.cloudinary.com/dfymlpent/image/upload/v1797017746/diagramacasosdeusodef.jpg"
               alt="Diagrama General de Casos de Uso (UML 2.5) — Escuela N.º 301"
             />
             <div class="caption">
@@ -1635,7 +1638,7 @@
             <!-- REEMPLAZAR_URL_DIAGRAMA_SECUENCIA_CU01 -->
             <div class="visual-box">
               <img
-                src="https://res.cloudinary.com/dfymlpent/image/upload/v1796849469/diagramadesecuencia1.png"
+                src="https://res.cloudinary.com/dfymlpent/image/upload/v1797017915/dssCU1def.png"
                 alt="Diagrama de Secuencia CU-01: Carga y Envío de Planilla de Calificaciones y Asistencias"
               />
               <div class="caption">
@@ -1931,7 +1934,7 @@
             <!-- REEMPLAZAR_URL_DIAGRAMA_SECUENCIA_CU02 -->
             <div class="visual-box">
               <img
-                src="https://res.cloudinary.com/dfymlpent/image/upload/v1796849510/diagramadesecuencia2.png"
+                src="https://res.cloudinary.com/dfymlpent/image/upload/v1797018052/dssCU2def.png"
                 alt="Diagrama de Secuencia CU-02: Revisión y Validación de Planilla"
               />
               <div class="caption">
@@ -2216,7 +2219,7 @@
             <!-- REEMPLAZAR_URL_DIAGRAMA_SECUENCIA_CU03 -->
             <div class="visual-box">
               <img
-                src="https://res.cloudinary.com/dfymlpent/image/upload/v1796849518/diagramadesecuencia3.png"
+                src="https://res.cloudinary.com/dfymlpent/image/upload/v1797018360/dssCu3def.png"
                 alt="Diagrama de Secuencia CU-03: Devolución de Planilla con Observaciones (Corrección)"
               />
               <div class="caption">
@@ -2525,7 +2528,7 @@
             <!-- REEMPLAZAR_URL_DIAGRAMA_SECUENCIA_CU04 -->
             <div class="visual-box">
               <img
-                src="https://res.cloudinary.com/dfymlpent/image/upload/v1796849530/diagramadesecuencia4.png"
+                src="https://res.cloudinary.com/dfymlpent/image/upload/v1797018409/dssCU4def.png"
                 alt="Diagrama de Secuencia CU-04: Control de Cierre Institucional y Emisión de Reportes"
               />
               <div class="caption">
@@ -2829,7 +2832,7 @@
             <!-- REEMPLAZAR_URL_DIAGRAMA_SECUENCIA_CU05 -->
             <div class="visual-box">
               <img
-                src="https://res.cloudinary.com/dfymlpent/image/upload/v1796850414/diagramadeuso5.png"
+                src="https://res.cloudinary.com/dfymlpent/image/upload/v1797018617/dssCU5def.png"
                 alt="Diagrama de Secuencia CU-05: Aprobación Directiva y Oficialización Institucional"
               />
               <div class="caption">
@@ -3086,12 +3089,616 @@
         </div>
       </section>
 
+<!-- ========================================================== -->
+<!-- 6. MODELO DE ANÁLISIS                                      -->
+<!-- ========================================================== -->
+
+<section id="sec-modelo-analisis" class="section-panel">
+
+  <div class="section-banner">
+    <h2>8. Modelo de Análisis</h2>
+    <p>
+      Desarrollo del modelo de análisis orientado a objetos para los cinco
+      casos de uso del Sistema de Gestión de Registros Escolares de la
+      Escuela N.º 301. Se identifican actores, elementos de borde,
+      control y entidades, junto con sus responsabilidades dentro
+      de cada caso de uso.
+    </p>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- 6.1. DESARROLLO DEL MODELO DE ANÁLISIS                   -->
+  <!-- ======================================================== -->
+
+  <div class="card">
+    <h3>8.1. Desarrollo del Modelo de Análisis</h3>
+    <p>
+      El modelo de análisis describe cómo colaboran los elementos
+      del sistema para realizar las funcionalidades definidas en
+      los casos de uso. Se distinguen los estereotipos Actor,
+      Borde, Control y Entidad.
+    </p>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- CU-01                                                     -->
+  <!-- ======================================================== -->
+
+  <div class="card">
+    <h3>8.1.1. CU-01: Gestionar los registros de calificaciones y asistencias</h3>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Esterotipo</th>
+            <th>Elemento</th>
+            <th>Responsabilidades en el Caso de Uso</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Actor</td>
+            <td>:Docente</td>
+            <td>
+              Selecciona período y curso/área curricular; carga notas,
+              conceptos, asistencias y observaciones; solicita guardado
+              en borrador o cierre definitivo.
+            </td>
+          </tr>
+          <tr>
+            <td>Borde</td>
+            <td>:UI Planilla Trimestral</td>
+            <td>
+              Despliega la planilla estandarizada (PC y móvil); captura
+              datos; exhibe alertas ante valores inválidos o campos
+              vacíos (RN-01) y pide confirmación de envío.
+            </td>
+          </tr>
+          <tr>
+            <td>Borde</td>
+            <td>:Servicio de Notificaciones</td>
+            <td>
+              Interfaz de salida que emite el aviso formal hacia
+              Secretaría cuando la planilla pasa al estado Enviada.
+            </td>
+          </tr>
+          <tr>
+            <td>Control</td>
+            <td>:Coordinador de Registro Académico</td>
+            <td>
+              Recupera/crea la planilla; valida rangos reglamentarios;
+              guarda borradores; verifica completitud del 100% de la
+              nómina (RN-01); cambia estado a Enviada, bloquea edición
+              docente, registra auditoría y notifica.
+            </td>
+          </tr>
+          <tr>
+            <td>Entidad</td>
+            <td>:PeriodoTrimestral / :GradoSeccion / :Alumno</td>
+            <td>
+              Verifican vigencia del trimestre, identifican el curso
+              asignado y proveen la nómina activa de alumnos matriculados.
+            </td>
+          </tr>
+          <tr>
+            <td>Entidad</td>
+            <td>:PlanillaTrimestral</td>
+            <td>
+              Mantiene el estado (Borrador, Enviada, Devuelta),
+              fechaEnvio, areaCurricular y observaciones previas.
+            </td>
+          </tr>
+          <tr>
+            <td>Entidad</td>
+            <td>:Calificacion / :Asistencia / :ObservacionPedagogica</td>
+            <td>
+              Almacenan notaCuantitativa (1 a 10), conceptoCualitativo,
+              totalPresentes, totalInasistencias y descripción
+              pedagógica por alumno.
+            </td>
+          </tr>
+          <tr>
+            <td>Entidad</td>
+            <td>:RegistroAuditoria</td>
+            <td>
+              Registra usuario autor, acción ejecutada y marca temporal
+              de guardado parcial o envío definitivo.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- IMAGEN CU-01: REEMPLAZAR POR URL DE CLOUDINARY -->
+    <div class="visual-box">
+      <img
+        src="https://res.cloudinary.com/dfymlpent/image/upload/v1797021274/1.jpg"
+        alt="Modelo de análisis CU-01: Gestionar registros de calificaciones y asistencias"
+      />
+      <div class="caption">
+        Figura. Modelo de análisis del CU-01: Gestionar los registros
+        de calificaciones y asistencias.
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- CU-02                                                     -->
+  <!-- ======================================================== -->
+
+  <div class="card">
+    <h3>8.1.2. CU-02: Validar y Consolidar Registros</h3>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Estereotipo</th>
+            <th>Elemento</th>
+            <th>Responsabilidades en el Caso de Uso</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Actor</td>
+            <td>:PersonalSecretaria</td>
+            <td>
+              Accede al tablero de recepción trimestral, selecciona
+              planillas enviadas, audita coherencia formal y confirma
+              la validación (o dispara la devolución).
+            </td>
+          </tr>
+          <tr>
+            <td>Borde</td>
+            <td>:UI Tablero Control Secretaría / :UI Auditoría de Planilla</td>
+            <td>
+              Exponen el avance porcentual hacia el 100% (RN-02) y
+              el detalle completo en solo lectura de notas, conceptos,
+              asistencias y alertas de consistencia.
+            </td>
+          </tr>
+          <tr>
+            <td>Control</td>
+            <td>:Coordinador de Validación y Consolidación</td>
+            <td>
+              Filtra planillas Enviadas; verifica correspondencia
+              nota-concepto; cambia estado a Validada; consolida
+              promedios y tasas; recalcula cierre global (RN-02)
+              y registra auditoría. Ante anomalías delega al
+              coordinador de CU-03.
+            </td>
+          </tr>
+          <tr>
+            <td>Control</td>
+            <td>:Coordinador de Devolución (CU-03)</td>
+            <td>
+              Recibe el flujo extendido (&lt;&lt;extend&gt;&gt;)
+              cuando Secretaría rechaza la planilla por
+              inconsistencias detectadas (RN-03).
+            </td>
+          </tr>
+          <tr>
+            <td>Entidad</td>
+            <td>:PeriodoTrimestral / :PlanillaTrimestral</td>
+            <td>
+              Actualizan el indicador global de cierre y cambian
+              el estado de la planilla a Validada con marca temporal
+              fechaValidacion.
+            </td>
+          </tr>
+          <tr>
+            <td>Entidad</td>
+            <td>:Alumno / :Calificacion / :Asistencia / :ObservacionPedagogica</td>
+            <td>
+              Proveen los registros académicos consolidados para
+              auditoría formal y cálculo estadístico de promedios
+              y porcentajes de asistencia.
+            </td>
+          </tr>
+          <tr>
+            <td>Entidad</td>
+            <td>:RegistroAuditoria</td>
+            <td>
+              Registra identidad del operador de Secretaría y sello
+              de tiempo de validación.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- IMAGEN CU-02: REEMPLAZAR POR URL DE CLOUDINARY -->
+    <div class="visual-box">
+      <img
+        src="https://res.cloudinary.com/dfymlpent/image/upload/v1797021277/2.jpg"
+        alt="Modelo de análisis CU-02: Validar y Consolidar Registros"
+      />
+      <div class="caption">
+        Figura. Modelo de análisis del CU-02: Validar y Consolidar Registros.
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- CU-03                                                     -->
+  <!-- ======================================================== -->
+
+  <div class="card">
+    <h3>8.1.3. CU-03: Devolver Registros para Corrección</h3>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Estereotipo</th>
+            <th>Elemento</th>
+            <th>Responsabilidades en el Caso de Uso</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Actor</td>
+            <td>:PersonalSecretaria</td>
+            <td>
+              Inicia el rechazo de una planilla con anomalías,
+              redacta las observaciones explicativas obligatorias
+              (RN-03) y confirma la devolución.
+            </td>
+          </tr>
+          <tr>
+            <td>Borde</td>
+            <td>:UI Modal Devolución Observaciones</td>
+            <td>
+              Despliega el formulario de rechazo; valida texto
+              no vacío (RN-03), exhibe error si falta justificación
+              y confirma el envío.
+            </td>
+          </tr>
+          <tr>
+            <td>Borde</td>
+            <td>:Servicio de Notificaciones</td>
+            <td>
+              Emite la notificación inmediata (o encola reintento)
+              hacia el Docente titular con el detalle de las
+              observaciones.
+            </td>
+          </tr>
+          <tr>
+            <td>Control</td>
+            <td>:Coordinador de Devolución</td>
+            <td>
+              Verifica el cumplimiento de RN-03; cambia estado de
+              la planilla a Devuelta; desbloquea edición exclusivamente
+              para el docente titular; registra historial cronológico
+              en auditoría y dispara la notificación.
+            </td>
+          </tr>
+          <tr>
+            <td>Entidad</td>
+            <td>:PlanillaTrimestral / :Docente</td>
+            <td>
+              Actualizan estado a Devuelta, almacenan
+              observacionesSecretaria y restituyen permisos de
+              edición al docente titular.
+            </td>
+          </tr>
+          <tr>
+            <td>Entidad</td>
+            <td>:RegistroAuditoria / :Notificacion</td>
+            <td>
+              Conservan la bitácora histórica de ciclos de devolución
+              sin sobrescribir motivos previos y registran la alerta
+              pendiente/enviada.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- IMAGEN CU-03: REEMPLAZAR POR URL DE CLOUDINARY -->
+    <div class="visual-box">
+      <img
+        src="https://res.cloudinary.com/dfymlpent/image/upload/v1797021281/3.jpg"
+        alt="Modelo de análisis CU-03: Devolver Registros para Corrección"
+      />
+      <div class="caption">
+        Figura. Modelo de análisis del CU-03: Devolver Registros para Corrección.
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- CU-04                                                     -->
+  <!-- ======================================================== -->
+
+  <div class="card">
+    <h3>8.1.4. CU-04: Generar Reportes Trimestrales e Institucionales</h3>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Estereotipo</th>
+            <th>Elemento</th>
+            <th>Responsabilidades en el Caso de Uso</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Actor</td>
+            <td>:PersonalSecretaria</td>
+            <td>
+              Selecciona el período trimestral y los tipos de reportes
+              oficiales; revisa la vista previa tabular y remite
+              el paquete a Dirección.
+            </td>
+          </tr>
+          <tr>
+            <td>Borde</td>
+            <td>:UI Generador de Reportes / :Servicio de Notificaciones</td>
+            <td>
+              Muestra indicador de completitud del 100% (RN-02),
+              despliega vista previa ministerial, ejecuta remisión
+              y notifica a Dirección.
+            </td>
+          </tr>
+          <tr>
+            <td>Control</td>
+            <td>:Coordinador de Emisión de Reportes</td>
+            <td>
+              Verifica el 100% de planillas validadas (RN-02);
+              compila notas, asistencias y nóminas PPI; estructura
+              cuadros conforme a normativa CABA (RN-04); genera
+              el paquete en estado Pendiente de aprobación y
+              registra auditoría.
+            </td>
+          </tr>
+          <tr>
+            <td>Entidad</td>
+            <td>:PeriodoTrimestral / :PlanillaTrimestral / :GradoSeccion</td>
+            <td>
+              Delimitan el período, validan completitud institucional
+              (RN-02) y proveen agrupación por grado y división.
+            </td>
+          </tr>
+          <tr>
+            <td>Entidad</td>
+            <td>:Alumno / :Calificacion / :Asistencia</td>
+            <td>
+              Proveen matrícula, alumnos con adaptaciones curriculares
+              (PPI), calificaciones y asistencias consolidadas.
+            </td>
+          </tr>
+          <tr>
+            <td>Entidad</td>
+            <td>:PaqueteReportes / :ReporteInstitucional / :RegistroAuditoria</td>
+            <td>
+              Materializan el paquete versionado, los informes
+              ministeriales generados y la marca temporal de remisión.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- IMAGEN CU-04: REEMPLAZAR POR URL DE CLOUDINARY -->
+    <div class="visual-box">
+      <img
+        src="https://res.cloudinary.com/dfymlpent/image/upload/v1797021283/4.jpg"
+        alt="Modelo de análisis CU-04: Generar Reportes Trimestrales e Institucionales"
+      />
+      <div class="caption">
+        Figura. Modelo de análisis del CU-04: Generar Reportes
+        Trimestrales e Institucionales.
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- CU-05                                                     -->
+  <!-- ======================================================== -->
+
+  <div class="card">
+    <h3>8.1.5. CU-05: Revisar y Aprobar Reportes Finales</h3>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Estereotipo</th>
+            <th>Elemento</th>
+            <th>Responsabilidades en el Caso de Uso</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Actor</td>
+            <td>:DireccionVicedireccion</td>
+            <td>
+              Evalúa indicadores institucionales y cumplimiento
+              normativo (RN-04), aprueba con firma/sello digital
+              (o devuelve a Secretaría) y descarga PDF/CSV oficiales.
+            </td>
+          </tr>
+          <tr>
+            <td>Borde</td>
+            <td>:UI Bandeja y Panel Directivo / :Exportador Oficial PDF/CSV</td>
+            <td>
+              Exhiben KPIs por grado, capturan aprobación/devolución
+              y generan archivos PDF institucionales y CSV UTF-8
+              para Supervisión y Ministerio.
+            </td>
+          </tr>
+          <tr>
+            <td>Borde</td>
+            <td>:Servicio de Notificaciones</td>
+            <td>
+              Comunica a Personal de Secretaría el cierre oficial
+              aprobado o la devolución del paquete con observaciones.
+            </td>
+          </tr>
+          <tr>
+            <td>Control</td>
+            <td>:Coordinador de Aprobación Directiva</td>
+            <td>
+              Recupera reportes pendientes; estampa identidad
+              directiva, marca temporal y huella criptográfica
+              (SHA-256); aplica bloqueo de inmutabilidad; habilita
+              exportación oficial y notifica.
+            </td>
+          </tr>
+          <tr>
+            <td>Entidad</td>
+            <td>:DireccionVicedireccion / :PaqueteReportes</td>
+            <td>
+              Validan autoridad directiva y actualizan el paquete
+              a Aprobado por Dirección con sello digital inmutable.
+            </td>
+          </tr>
+          <tr>
+            <td>Entidad</td>
+            <td>:ReporteInstitucional / :PlanillaTrimestral</td>
+            <td>
+              Cambian estadoAprobacion a Aprobado y quedan
+              inmovilizados contra cualquier modificación histórica.
+            </td>
+          </tr>
+          <tr>
+            <td>Entidad</td>
+            <td>:RegistroAuditoria / :Notificacion</td>
+            <td>
+              Registran sello digital, huella SHA-256, marca
+              temporal certificada y aviso enviado a Secretaría.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- IMAGEN CU-05: REEMPLAZAR POR URL DE CLOUDINARY -->
+    <div class="visual-box">
+      <img
+        src="https://res.cloudinary.com/dfymlpent/image/upload/v1797021286/5.jpg"
+        alt="Modelo de análisis CU-05: Revisar y Aprobar Reportes Finales"
+      />
+      <div class="caption">
+        Figura. Modelo de análisis del CU-05: Revisar y Aprobar Reportes Finales.
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- 6.2. NUEVOS CONCEPTOS DESCUBIERTOS                        -->
+  <!-- ======================================================== -->
+
+  <div class="card">
+    <h3>8.2. Nuevos Conceptos Descubiertos</h3>
+    <h4>8.2.1. Nuevos Conceptos Incorporados al Modelo de Dominio</h4>
+
+    <p>
+      A partir del desarrollo del Modelo de Análisis se identifican
+      nuevos conceptos que permiten representar responsabilidades
+      y funcionalidades transversales del sistema.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Nueva Clase Conceptual</th>
+            <th>Atributos Identificados</th>
+            <th>Justificación desde el Modelo de Análisis</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>PaqueteReportes</strong></td>
+            <td>
+              codigoPaquete, fechaRemision, estadoPaquete,
+              selloDigital
+            </td>
+            <td>
+              Agrupa los ReporteInstitucional emitidos en un cierre
+              trimestral (CU-04) para su revisión o aprobación
+              en bloque por Dirección (CU-05).
+            </td>
+          </tr>
+          <tr>
+            <td><strong>RegistroAuditoria</strong></td>
+            <td>
+              accion, fechaHora, usuarioResponsable, rolUsuario,
+              detalle, hashIntegridad
+            </td>
+            <td>
+              Asegura historial cronológico inalterable de envíos,
+              devoluciones sucesivas (CU-03) y sello criptográfico
+              SHA-256 de cierre (CU-05).
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Notificacion</strong></td>
+            <td>
+              tipoEvento, mensaje, fechaCreacion, estadoEnvio, leida
+            </td>
+            <td>
+              Persiste las alertas internas y en cola de reintento
+              intercambiadas entre Docente, Secretaría y Dirección
+              (CU-01, CU-03, CU-04, CU-05).
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Sesion</strong></td>
+            <td>
+              usuarioAutenticado, rolActivo, fechaInicio, activa
+            </td>
+            <td>
+              Respalda las precondiciones de autenticación y control
+              de acceso basado en roles (RBAC) transversales a
+              todos los Casos de Uso.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- 6.2.2. NUEVO MODELO DE DOMINIO                            -->
+  <!-- ======================================================== -->
+
+  <div class="card">
+    <h3>8.2.2. Nuevo Modelo de Dominio</h3>
+
+    <p>
+      Representación conceptual actualizada del dominio académico-
+      administrativo, incorporando las nuevas clases identificadas
+      durante el análisis: PaqueteReportes, RegistroAuditoria,
+      Notificacion y Sesion, junto con sus relaciones y multiplicidades.
+    </p>
+
+    <!-- IMAGEN NUEVO MODELO DE DOMINIO:
+         REEMPLAZAR POR LA URL DE CLOUDINARY DEL DIAGRAMA FINAL -->
+    <div class="visual-box">
+      <img
+        src="https://res.cloudinary.com/dfymlpent/image/upload/v1797018866/modelodedominiodef.png"
+        alt="Nuevo Modelo de Dominio del Sistema de Gestión de Registros Escolares"
+      />
+      <div class="caption">
+        Figura. Nuevo Modelo de Dominio — Sistema de Gestión de
+        Registros Escolares (Escuela N.º 301).
+      </div>
+    </div>
+  </div>
+
+</section>
+
       <!-- ========================================================== -->
       <!-- 8. INFORME DE VIABILIDAD                                   -->
       <!-- ========================================================== -->
       <section id="sec-viabilidad" class="section-panel">
         <div class="section-banner">
-          <h2>8. Informe de Viabilidad y Planificación del Proyecto</h2>
+          <h2>9. Informe de Viabilidad y Planificación del Proyecto</h2>
           <p>
             Evaluación técnica, económica, operacional, estudio de riesgos,
             calendario de 13 semanas y marco de seguimiento del Proceso
